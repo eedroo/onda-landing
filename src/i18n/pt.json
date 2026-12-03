@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "sobre": "Sobre nós",
+    "solutions": "Solutions",
+    "metodo": "Método",
+    "faq": "FAQ",
+    "agendar": "Agendar reunião"
+  },
+  "footer": {
+    "sobre": "Sobre nós",
+    "solutions": "Solutions",
+    "metodo": "Método",
+    "creative": "Creative.Onda",
+    "contacto": "Contacto",
+    "copy": "©2026 Onda · Lisboa, Portugal"
+  },
+  "languageSwitcher": {
+    "pt": "PT",
+    "en": "EN",
+    "label": "Mudar idioma"
+  },
+  "seo": {
+    "home": {
+      "title": "Onda — Transformação Digital · Lisboa",
+      "description": "A Onda transforma processos empresariais em sistemas digitais mais simples, organizados e eficientes através de websites, software personalizado, automação e IA."
+    }
+  },
+  "hero": {
+    "eyebrow": "Transformação Digital · Lisboa",
+    "h1Line1": "Transformamos negócios",
+    "h1Line2": "em sistemas que",
+    "h1Em": "trabalham melhor.",
+    "sub": "Criamos websites, sistemas personalizados e automações que transformam processos empresariais em estruturas digitais mais simples, organizadas e eficientes.",
+    "ctaPrimary": "Transformar o meu negócio",
+    "ctaGhost": "Conhecer Solutions",
+    "scroll": "scroll"
+  }
+}

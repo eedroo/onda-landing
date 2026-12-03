@@ -1,0 +1,167 @@
+// Pré-renderização real via react-dom/server (renderToString) — SEM
+// browser headless. Decisão deliberada: um Playwright/Chromium a correr
+// no build da Vercel é um risco de infraestrutura (binário pode não
+// existir ou faltar bibliotecas de sistema no ambiente de build), e
+// `npm run build` tem de funcionar sempre em produção. renderToString usa
+// só o próprio React, zero dependências novas de runtime.
+//
+// Processo:
+//   1. (já correu) `vite build` gerou o bundle cliente em dist/
+//   2. `vite build --ssr src/entry-server.jsx` gera um bundle Node em
+//      dist-ssr/, capaz de correr renderToString() fora do browser
+//   3. este script usa esse bundle para gerar o HTML real de cada rota
+//      publicada e escreve-o em dist/<rota>/index.html, a partir do
+//      index.html original como molde (mantém os mesmos <script> tags,
+//      por isso o React volta a assumir o controlo ao montar no browser)
+//   4. valida conteúdo mínimo por rota — build falha (exit 1) se faltar
+//
+// /agendar fica deliberadamente de fora: mostra disponibilidade em tempo
+// real da Google Calendar API — pré-renderizar guardaria uma fotografia
+// desatualizada dos horários livres. Mantém-se exatamente como está.
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { execSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.join(__dirname, '..')
+const DIST = path.join(ROOT, 'dist')
+const DIST_SSR = path.join(ROOT, 'dist-ssr')
+const SITE_URL = 'https://onda.work'
+
+// Lidas diretamente do disco (não importadas) para este script correr em
+// Node puro, sem passar pelo bundler — são os MESMOS ficheiros que
+// src/i18n/*.json e src/components/Seo.jsx usam no cliente; a fonte de
+// verdade do texto é uma só, só a forma de o ler aqui é diferente.
+async function loadJson(relPath) {
+  const raw = await readFile(path.join(ROOT, relPath), 'utf-8')
+  return JSON.parse(raw)
+}
+
+function assertNonEmpty(label, value, minLength = 1) {
+  if (!value || String(value).trim().length < minLength) {
+    throw new Error(`Pré-renderização falhou para "${label}": valor ausente ou demasiado curto (${JSON.stringify(value)})`)
+  }
+}
+
+function stripTags(html) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function buildHead({ title, description, canonicalPath, altPath, lang, jsonLdList }) {
+  const canonical = SITE_URL + canonicalPath
+  const alternates = [{ hreflang: lang === 'en' ? 'en' : 'pt', href: canonical }]
+  if (altPath) alternates.push({ hreflang: lang === 'en' ? 'pt' : 'en', href: SITE_URL + altPath })
+  alternates.push({ hreflang: 'x-default', href: lang === 'en' && altPath ? SITE_URL + altPath : canonical })
+
+  const tags = [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${description}">`,
+    `<link rel="canonical" href="${canonical}">`,
+    ...alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}">`),
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${description}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Onda">`,
+    `<meta property="og:locale" content="${lang === 'en' ? 'en_US' : 'pt_PT'}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${title}">`,
+    `<meta name="twitter:description" content="${description}">`,
+    ...jsonLdList.map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`),
+  ]
+  // Só entra no HTML se a variável existir — ver .env.example.
+  if (process.env.GOOGLE_SITE_VERIFICATION) {
+    tags.push(`<meta name="google-site-verification" content="${process.env.GOOGLE_SITE_VERIFICATION}">`)
+  }
+  return tags.join('\n    ')
+}
+
+function jsonLdFor(lang) {
+  const org = {
+    '@context': 'https://schema.org', '@type': 'Organization', name: 'Onda', url: SITE_URL,
+    description: lang === 'en'
+      ? 'Onda turns business processes into simpler, more organised and efficient digital systems through websites, custom software, automation and AI.'
+      : 'A Onda transforma processos empresariais em sistemas digitais mais simples, organizados e eficientes através de websites, software personalizado, automação e IA.',
+  }
+  const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Onda', url: SITE_URL, inLanguage: lang === 'en' ? 'en' : 'pt-PT' }
+  return [org, site]
+}
+
+// O index.html original (saído do `vite build`) já tem um <title> e uma
+// meta description estáticos — removê-los antes de injetar os
+// específicos de cada rota/idioma, para não duplicar.
+function stripDefaultHead(template) {
+  return template
+    .replace(/\s*<title>.*?<\/title>/i, '')
+    .replace(/\s*<meta name="description"[^>]*>/i, '')
+}
+
+async function writeRoute({ pristineTemplate, appHtml, head, routePath, minTextLength, label }) {
+  const cleaned = stripDefaultHead(pristineTemplate)
+  const withHead = cleaned.replace('</head>', `    ${head}\n  </head>`)
+  const withApp = withHead.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
+
+  const visibleText = stripTags(withApp)
+  if (visibleText.length < minTextLength) {
+    throw new Error(`Pré-renderização falhou para "${label}": só ${visibleText.length} caracteres de texto visível (mínimo ${minTextLength})`)
+  }
+
+  const outDir = routePath === '/' ? DIST : path.join(DIST, routePath.replace(/^\//, '').replace(/\/$/, ''))
+  await mkdir(outDir, { recursive: true })
+  await writeFile(path.join(outDir, 'index.html'), withApp)
+  console.log(`✓ ${routePath} — "${label}" (${visibleText.length} caracteres de texto visível)`)
+}
+
+async function main() {
+  console.log('→ a compilar bundle de servidor (vite build --ssr)…')
+  execSync('npx vite build --ssr src/entry-server.jsx --outDir dist-ssr', { cwd: ROOT, stdio: 'inherit' })
+
+  const { renderApp } = await import(path.join(DIST_SSR, 'entry-server.js') + `?t=${Date.now()}`)
+  const pt = await loadJson('src/i18n/pt.json')
+  const en = await loadJson('src/i18n/en.json')
+
+  // Lido UMA ÚNICA VEZ, antes de qualquer escrita — dist/index.html é um
+  // dos ficheiros de saída, por isso não se pode voltar a ler do disco
+  // entre rotas (a primeira escrita já o teria substituído).
+  const pristineTemplate = await readFile(path.join(DIST, 'index.html'), 'utf-8')
+
+  const appHtmlPt = renderApp('/')
+  const appHtmlEn = renderApp('/en/')
+  const appHtml404 = renderApp('/__prerender_404_probe__')
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: appHtmlPt,
+    head: buildHead({ title: pt.seo.home.title, description: pt.seo.home.description, canonicalPath: '/', altPath: '/en/', lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: '/', minTextLength: 1500, label: pt.seo.home.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: appHtmlEn,
+    head: buildHead({ title: en.seo.home.title, description: en.seo.home.description, canonicalPath: '/en/', altPath: '/', lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: '/en/', minTextLength: 1500, label: en.seo.home.title,
+  })
+
+  // 404 — ficheiro especial que a Vercel serve automaticamente, com
+  // estado HTTP 404 real, para qualquer path sem correspondência.
+  const html404 = stripDefaultHead(pristineTemplate)
+    .replace('</head>', `    <title>Página não encontrada — Onda</title>\n    <meta name="robots" content="noindex">\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${appHtml404}</div>`)
+  await writeFile(path.join(DIST, '404.html'), html404)
+  console.log('✓ 404.html gerado')
+
+  await rm(DIST_SSR, { recursive: true, force: true })
+  console.log('\nPré-renderização concluída.')
+}
+
+main().catch((err) => {
+  console.error('\n✗ PRÉ-RENDERIZAÇÃO FALHOU — build interrompido.')
+  console.error(err.message)
+  process.exit(1)
+})

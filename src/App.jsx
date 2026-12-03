@@ -1,5 +1,35 @@
-import OndaLanding from './OndaLanding.jsx'
+import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { LanguageProvider } from './i18n/LanguageProvider.jsx'
+import { initAnalytics, trackPageview } from './analytics.js'
+import { detectLangFromPath } from './i18n/LanguageProvider.jsx'
+import Home from './pages/Home.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+function PageviewTracker() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    trackPageview(pathname, detectLangFromPath(pathname))
+  }, [pathname])
+  return null
+}
 
 export default function App() {
-  return <OndaLanding />
+  useEffect(() => {
+    initAnalytics()
+  }, [])
+
+  return (
+    <BrowserRouter>
+      <LanguageProvider>
+        <PageviewTracker />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/en" element={<Home />} />
+          <Route path="/en/" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </LanguageProvider>
+    </BrowserRouter>
+  )
 }

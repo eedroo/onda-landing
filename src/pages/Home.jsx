@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { useLanguage } from "../i18n/LanguageProvider.jsx";
+import Header from "../components/Header.jsx";
+import Footer from "../components/Footer.jsx";
+import FaqAccordion from "../components/FaqAccordion.jsx";
+import ContactForm from "../components/ContactForm.jsx";
+import Seo from "../components/Seo.jsx";
+import StructuredData, { organizationJsonLd, websiteJsonLd } from "../components/StructuredData.jsx";
+import { trackEvent } from "../analytics.js";
 
 /* ─────────────────────────────────────────────
    GLOBAL STYLES
@@ -80,6 +88,53 @@ const css = `
     color: var(--black);
     border-color: var(--offwhite);
   }
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+  .nav-lang-desktop {
+    color: rgba(240,238,232,0.55); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-lang-desktop:hover { color: var(--offwhite); }
+
+  /* ── MOBILE NAV (hambúrguer) ── */
+  .mobile-nav-toggle {
+    display: none;
+    flex-direction: column; justify-content: center; gap: 5px;
+    width: 2.5rem; height: 2.5rem;
+    background: transparent; border: none; cursor: pointer;
+    padding: 0; z-index: 101;
+  }
+  .mobile-nav-toggle-bar {
+    display: block; width: 100%; height: 1.5px;
+    background: var(--offwhite); border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .mobile-nav-overlay {
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(8,8,8,0.98); backdrop-filter: blur(12px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-nav-links {
+    list-style: none; display: flex; flex-direction: column;
+    align-items: center; gap: 1.75rem;
+  }
+  .mobile-nav-links a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--offwhite); text-decoration: none;
+  }
+  .mobile-nav-lang {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem;
+    letter-spacing: 0.04em; border: 0.5px solid var(--border);
+    padding: 0.5rem 1.25rem; border-radius: 99px;
+  }
 
   /* ── HERO ── */
   #hero {
@@ -92,6 +147,14 @@ const css = `
     pointer-events: none;
     z-index: 0;
   }
+  /* NOTA: foi testado aqui um mask-image em #hero-canvas como rede de
+     segurança adicional, mas mask-image não tem efeito sobre o conteúdo
+     WebGL de um <canvas> acelerado por GPU (o CSS aplica-se, confirmado
+     via getComputedStyle, mas os pixels desenhados pelo WebGL ignoram-no).
+     A solução real está inteiramente em HeroCanvas: posição (baseX),
+     crescimento por scroll (scrollScaleMult) e a zona de exclusão
+     HERO_TEXT_SAFE_X. Não reintroduzir mask-image à espera que proteja
+     este canvas — não protege. */
   .hero-content {
     position: relative; z-index: 2;
     padding: 0 2.5rem;
@@ -547,9 +610,22 @@ const css = `
   .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-in.visible { opacity: 1; transform: translateY(0); }
 
+  /* Visualmente oculto, mas presente no texto extraído por leitores de
+     ecrã e crawlers — usado para repor o espaço que um <br/> não dá ao
+     innerText/textContent entre linhas de um título. */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
     .nav-links { display: none; }
+    .nav-lang-desktop { display: none; }
+    .mobile-nav-toggle { display: flex; }
+    .nav-logo { font-size: 1.5rem; }
+    .nav-right { gap: 0.75rem; }
+    .nav-cta { padding: 0.5rem 1rem; font-size: 0.82rem; }
     section { padding: 5rem 1.5rem; }
     .hero-content { padding: 0 1.5rem; }
     .problema-grid, .dif-grid, .creative-inner { grid-template-columns: 1fr; }
@@ -561,11 +637,32 @@ const css = `
     footer { flex-direction: column; gap: 2rem; text-align: center; }
     .footer-links { flex-wrap: wrap; justify-content: center; }
   }
+
+  /* Ecrãs muito estreitos (360px e afins): "Agendar reunião" perde o
+     texto e fica só o ícone de calendário, para nunca sobrepor o
+     logótipo nem o hambúrguer — testado explicitamente a 360px. */
+  @media (max-width: 400px) {
+    nav { padding: 0.85rem 1rem; }
+    .nav-logo { font-size: 1.25rem; }
+    .nav-right { gap: 0.5rem; }
+    .nav-cta {
+      padding: 0; width: 2.25rem; height: 2.25rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0; border-radius: 50%;
+    }
+    .nav-cta::before { content: '📅'; font-size: 1.05rem; }
+    .mobile-nav-toggle { width: 2.25rem; height: 2.25rem; }
+  }
 `;
 
 /* ─────────────────────────────────────────────
    THREE.JS HERO CANVAS
 ───────────────────────────────────────────── */
+// Nenhum objeto que varra para a esquerda (dirX -1) pode entrar em coordenadas
+// de mundo abaixo disto — é onde começa a zona de texto do Hero. Ver nota
+// completa junto ao array `objects`.
+const HERO_TEXT_SAFE_X = 1.3;
+
 function HeroCanvas() {
   const canvasRef = useRef(null);
 
@@ -591,29 +688,38 @@ function HeroCanvas() {
       dir Y: +1 = sobe no scroll, -1 = desce no scroll
       baseScale: tamanho inicial
       scrollScaleMult: quanto cresce por unidade de scroll normalizada
+
+      Zona de exclusão de texto: .hero-content ocupa até ~860px a partir da
+      esquerda (padding + max-width), ou seja, quase toda a metade
+      esquerda do ecrã em larguras desktop (1024–1440px+). Por isso
+      qualquer objeto precisa de baseX ≳ +1.3 (considerando o seu próprio
+      raio) para ficar fora do texto — "mais à esquerda" NÃO é mais seguro,
+      é o oposto. A esfera e o torus-knot (antes em -3.0/-1.8, dentro da
+      zona de texto) foram movidos para o lado direito, juntando-se ao
+      cluster que já lá estava (torus, icosaedro, octaedro).
     */
     const objects = [
       {
         mesh: new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.35, 24, 80), aMat()),
-        baseX: 3.2, baseY: 0.3, baseScale: 1.0,
-        dirX: -1, dirY: 1,
-        speed: 0.0006, phase: 0, maxOp: 0.26, scrollScaleMult: 0.9,
+        baseX: 3.8, baseY: 0.3, baseScale: 1.0,
+        dirX: 0, dirY: 1,
+        speed: 0.0006, phase: 0, maxOp: 0.26, scrollScaleMult: 0.45,
       },
       {
         mesh: new THREE.Mesh(new THREE.SphereGeometry(0.9, 24, 24), wMat()),
-        baseX: -3.0, baseY: -0.5, baseScale: 1.0,
+        baseX: 3.6, baseY: -2.3, baseScale: 1.0,
         dirX: 1, dirY: -1,
         speed: 0.0009, phase: 1.3, maxOp: 0.32, scrollScaleMult: 0.7,
       },
       {
         mesh: new THREE.Mesh(new THREE.IcosahedronGeometry(0.7, 1), aMat()),
-        baseX: 2.0, baseY: 2.2, baseScale: 0.9,
-        dirX: -1, dirY: 1,
-        speed: 0.0007, phase: 2.1, maxOp: 0.26, scrollScaleMult: 1.1,
+        baseX: 2.6, baseY: 2.2, baseScale: 0.9,
+        dirX: 0, dirY: 1,
+        speed: 0.0007, phase: 2.1, maxOp: 0.26, scrollScaleMult: 0.5,
       },
       {
         mesh: new THREE.Mesh(new THREE.TorusKnotGeometry(0.55, 0.18, 100, 16), wMat()),
-        baseX: -1.8, baseY: -2.0, baseScale: 0.9,
+        baseX: 4.6, baseY: 1.6, baseScale: 0.9,
         dirX: 1, dirY: -1,
         speed: 0.0005, phase: 0.7, maxOp: 0.32, scrollScaleMult: 0.8,
       },
@@ -668,7 +774,15 @@ function HeroCanvas() {
         const moveX = o.dirX * scrollNorm * 4.5;   /* cruza a tela horizontalmente */
         const moveY = o.dirY * scrollNorm * 3.5;   /* sobe ou desce */
 
-        o.mesh.position.x = o.baseX + floatX + moveX;
+        /* Zona de exclusão de texto: objetos que varrem para a esquerda
+           (dirX -1) não podem ultrapassar este limite enquanto varrem —
+           ficam "a repousar" na borda da zona segura em vez de continuar
+           por cima do texto. Flutuação e rotação continuam a animar
+           normalmente, por isso não há um "congelar" abrupto. */
+        let targetX = o.baseX + floatX + moveX;
+        if (o.dirX < 0) targetX = Math.max(HERO_TEXT_SAFE_X, targetX);
+
+        o.mesh.position.x = targetX;
         o.mesh.position.y = o.baseY + floatY + moveY;
 
         /* Escala cresce com o scroll */
@@ -1060,16 +1174,15 @@ function PlanosBento() {
 /* ─────────────────────────────────────────────
    FAQ ITEM
 ───────────────────────────────────────────── */
-function FaqItem({ q, a }) {
-  const [open, setOpen] = useState(false);
+// Quebra de linha visual que não concatena palavras no texto extraído
+// (leitores de ecrã, crawlers, innerText) — usar em vez de <br /> solto
+// em qualquer título/parágrafo partido em várias linhas.
+function LineBreak() {
   return (
-    <div className={`faq-item${open ? ' open' : ''}`} onClick={() => setOpen(!open)}>
-      <div className="faq-q">
-        {q}
-        <span className="faq-toggle">+</span>
-      </div>
-      <div className="faq-a">{a}</div>
-    </div>
+    <>
+      <br />
+      <span className="sr-only"> </span>
+    </>
   );
 }
 
@@ -1097,67 +1210,65 @@ function useNavScroll() {
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
-export default function OndaLanding() {
+const FAQS = [
+  { q: 'Quanto custa trabalhar com a Onda?', a: 'Depende do tipo de solução. Temos serviços com preços definidos, como a nossa presença digital e websites, e projetos personalizados de software, automação e IA que são orçamentados de acordo com a complexidade. Os projetos começam em €249 + IVA para websites e €99 + IVA/mês para presença digital.' },
+  { q: 'A Onda trabalha apenas com empresas de Lisboa?', a: 'Não. A Onda está sediada em Lisboa e trabalha com empresas em Portugal e noutros mercados através de processos digitais.' },
+  { q: 'Vocês fazem apenas websites?', a: 'Não. Websites são apenas uma das nossas soluções. Desenvolvemos também software personalizado, sistemas internos, automações e soluções com IA.' },
+  { q: 'Preciso saber exatamente o que a minha empresa precisa antes de contactar a Onda?', a: 'Não. Aliás, preferimos que não. Começamos por compreender o problema e a forma como a empresa funciona. A partir daí, identificamos a solução mais adequada.' },
+  { q: 'Quanto tempo demora um projeto?', a: 'Depende do projeto. Uma landing page pode ser desenvolvida rapidamente, enquanto sistemas personalizados exigem diagnóstico, planeamento, desenvolvimento e testes. O prazo é definido antes do início do projeto.' },
+  { q: 'A Onda trabalha com manutenção depois do projeto?', a: 'Sim. Depois da implementação, podemos continuar a acompanhar a solução através de manutenção, suporte e evolução, de acordo com as necessidades do negócio.' },
+  { q: 'Posso contratar apenas uma automação?', a: 'Sim. Automação e IA podem ser contratadas como projetos independentes ou integradas num website ou sistema desenvolvido pela Onda.' },
+  { q: 'Trabalham com o meu setor?', a: 'Trabalhamos com diferentes tipos de negócios. Temos particular interesse em empresas de serviços, hotelaria, turismo, wellness, saúde, restauração, retalho e negócios que dependem de processos digitais para crescer.' },
+];
+
+export default function Home() {
   const navScrolled = useNavScroll();
   useFadeIn();
+  const { lang, t } = useLanguage();
 
-  const [form, setForm] = useState({
-    nome:'', email:'', telefone:'', empresa:'', website:'',
-    setor:'', objetivo:'', origem:'', mensagem:''
-  });
-  const [sent, setSent] = useState(false);
-
-  const handleForm = e => {
-    e.preventDefault();
-    setSent(true);
-  };
-
-  const faqs = [
-    { q: 'Quanto custa trabalhar com a Onda?', a: 'Depende do tipo de solução. Temos serviços com preços definidos, como a nossa presença digital e websites, e projetos personalizados de software, automação e IA que são orçamentados de acordo com a complexidade. Os projetos começam em €249 + IVA para websites e €99 + IVA/mês para presença digital.' },
-    { q: 'A Onda trabalha apenas com empresas de Lisboa?', a: 'Não. A Onda está sediada em Lisboa e trabalha com empresas em Portugal e noutros mercados através de processos digitais.' },
-    { q: 'Vocês fazem apenas websites?', a: 'Não. Websites são apenas uma das nossas soluções. Desenvolvemos também software personalizado, sistemas internos, automações e soluções com IA.' },
-    { q: 'Preciso saber exatamente o que a minha empresa precisa antes de contactar a Onda?', a: 'Não. Aliás, preferimos que não. Começamos por compreender o problema e a forma como a empresa funciona. A partir daí, identificamos a solução mais adequada.' },
-    { q: 'Quanto tempo demora um projeto?', a: 'Depende do projeto. Uma landing page pode ser desenvolvida rapidamente, enquanto sistemas personalizados exigem diagnóstico, planeamento, desenvolvimento e testes. O prazo é definido antes do início do projeto.' },
-    { q: 'A Onda trabalha com manutenção depois do projeto?', a: 'Sim. Depois da implementação, podemos continuar a acompanhar a solução através de manutenção, suporte e evolução, de acordo com as necessidades do negócio.' },
-    { q: 'Posso contratar apenas uma automação?', a: 'Sim. Automação e IA podem ser contratadas como projetos independentes ou integradas num website ou sistema desenvolvido pela Onda.' },
-    { q: 'Trabalham com o meu setor?', a: 'Trabalhamos com diferentes tipos de negócios. Temos particular interesse em empresas de serviços, hotelaria, turismo, wellness, saúde, restauração, retalho e negócios que dependem de processos digitais para crescer.' },
+  const navItems = [
+    { path: '#problema', label: t('nav.sobre') },
+    { path: '#planos', label: t('nav.solutions') },
+    { path: '#metodo', label: t('nav.metodo') },
+    { path: '#faq', label: t('nav.faq') },
   ];
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
-      <nav className={navScrolled ? 'scrolled' : ''}>
-        <a href="#hero" className="nav-logo">✦ ONDA</a>
-        <ul className="nav-links">
-          <li><a href="#problema">Sobre nós</a></li>
-          <li><a href="#planos">Solutions</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-        <a href="#contacto" className="nav-cta">Agendar reunião</a>
-      </nav>
+      <Seo
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
+        path={lang === 'en' ? '/en/' : '/'}
+        lang={lang}
+        alternatePath={lang === 'en' ? '/' : '/en/'}
+      />
+      <StructuredData id="organization" data={organizationJsonLd(lang)} />
+      <StructuredData id="website" data={websiteJsonLd(lang)} />
+
+      <Header scrolled={navScrolled} navItems={navItems} ctaHref="/agendar" />
 
       <section id="hero">
         <HeroCanvas />
         <div className="hero-content">
-          <p className="hero-eyebrow">Transformação Digital · Lisboa</p>
+          <p className="hero-eyebrow">{t('hero.eyebrow')}</p>
           <h1 className="hero-h1">
-            Transformamos negócios<br />
-            em sistemas que<br />
-            <em>trabalham melhor.</em>
+            {t('hero.h1Line1')}<LineBreak />
+            {t('hero.h1Line2')}<LineBreak />
+            <em>{t('hero.h1Em')}</em>
           </h1>
           <p className="hero-sub">
-            Criamos websites, sistemas personalizados e automações que transformam processos empresariais em estruturas digitais mais simples, organizadas e eficientes.
+            {t('hero.sub')}
           </p>
           <div className="hero-actions">
-            <a href="#contacto" className="btn-primary">Transformar o meu negócio</a>
-            <a href="#planos" className="btn-ghost">Conhecer Solutions</a>
+            <a href="#contacto" className="btn-primary" onClick={() => trackEvent('cta_click', { cta: 'hero_primary' })}>{t('hero.ctaPrimary')}</a>
+            <a href="#planos" className="btn-ghost" onClick={() => trackEvent('cta_click', { cta: 'hero_ghost' })}>{t('hero.ctaGhost')}</a>
           </div>
         </div>
         <div className="hero-scroll">
           <div className="scroll-line" />
-          scroll
+          {t('hero.scroll')}
         </div>
       </section>
 
@@ -1170,7 +1281,7 @@ export default function OndaLanding() {
       <section id="planos">
         <div className="planos-hero fade-in">
           <p className="section-label">Pranchas</p>
-          <h2 className="planos-hero-title">Encontre a solução<br />certa para o seu negócio.</h2>
+          <h2 className="planos-hero-title">Encontre a solução<LineBreak />certa para o seu negócio.</h2>
           <p className="planos-hero-sub">Da presença digital à transformação da operação, construímos a estrutura necessária para o próximo movimento da sua empresa.</p>
         </div>
 
@@ -1215,7 +1326,7 @@ export default function OndaLanding() {
       <section id="diferencial">
         <div className="fade-in">
           <p className="section-label">Porquê a Onda</p>
-          <h2 className="section-title">Menos ferramentas.<br />Mais estrutura.</h2>
+          <h2 className="section-title">Menos ferramentas.<LineBreak />Mais estrutura.</h2>
         </div>
         <div className="dif-grid fade-in">
           <div className="dif-card">
@@ -1252,7 +1363,7 @@ export default function OndaLanding() {
           </div>
           <div style={{ textAlign:'center' }}>
             <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(61,142,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'5rem' }}>✦</div>
-            <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>Uma extensão da Onda<br />para projetos que pedem uma abordagem mais criativa.</p>
+            <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>Uma extensão da Onda<LineBreak />para projetos que pedem uma abordagem mais criativa.</p>
           </div>
         </div>
       </section>
@@ -1262,16 +1373,14 @@ export default function OndaLanding() {
           <p className="section-label">Perguntas frequentes</p>
           <h2 className="section-title">Respostas diretas.</h2>
         </div>
-        <div className="faq-grid fade-in">
-          {faqs.map((f,i) => <FaqItem key={i} q={f.q} a={f.a} />)}
-        </div>
+        <FaqAccordion items={FAQS} />
       </section>
 
       <section id="cta-final">
         <div className="cta-final-inner fade-in">
           <div className="cta-wave-big">🌊</div>
           <p className="section-label">Pronto para surfar?</p>
-          <h2 className="section-title" style={{ fontSize:'clamp(2rem,5vw,4rem)' }}>O seu próximo movimento<br />começa aqui.</h2>
+          <h2 className="section-title" style={{ fontSize:'clamp(2rem,5vw,4rem)' }}>O seu próximo movimento<LineBreak />começa aqui.</h2>
           <p className="section-sub" style={{ margin:'1.5rem auto 2.5rem', textAlign:'center' }}>Conte-nos como a sua empresa funciona hoje. Vamos identificar onde a tecnologia pode organizar, simplificar e acelerar o seu negócio.</p>
           <a href="#contacto" className="btn-primary" style={{ fontSize:'1.05rem', padding:'1rem 2.5rem' }}>Falar com a Onda</a>
         </div>
@@ -1280,76 +1389,13 @@ export default function OndaLanding() {
       <section id="contacto">
         <div className="fade-in" style={{ maxWidth:'720px' }}>
           <p className="section-label">Contacto</p>
-          <h2 className="section-title">Vamos conversar sobre<br />o seu negócio.</h2>
+          <h2 className="section-title">Vamos conversar sobre<LineBreak />o seu negócio.</h2>
           <p className="section-sub" style={{ marginTop:'0.75rem' }}>Preencha os dados abaixo. Entraremos em contacto para compreender o seu projeto e identificar a melhor solução.</p>
         </div>
-        {sent ? (
-          <div className="fade-in" style={{ marginTop:'3rem', textAlign:'center', padding:'3rem', background:'var(--card)', border:'0.5px solid var(--border)', borderRadius:'20px', maxWidth:'480px' }}>
-            <div style={{ fontSize:'3rem', marginBottom:'1rem' }}>🌊</div>
-            <h3 style={{ fontFamily:"'Space Grotesk',sans-serif", marginBottom:'0.5rem' }}>Mensagem enviada!</h3>
-            <p style={{ color:'var(--muted)', fontSize:'0.9rem' }}>Entramos em contacto em 24 horas úteis.</p>
-          </div>
-        ) : (
-          <form onSubmit={handleForm} className="form-grid fade-in">
-            {[
-              { label:'Nome completo', key:'nome', type:'text', placeholder:'O seu nome' },
-              { label:'Email profissional', key:'email', type:'email', placeholder:'email@empresa.com' },
-              { label:'Telefone', key:'telefone', type:'tel', placeholder:'+351 9XX XXX XXX' },
-              { label:'Nome da empresa', key:'empresa', type:'text', placeholder:'Nome da empresa' },
-            ].map(({ label, key, type, placeholder }) => (
-              <div key={key} className="form-group">
-                <label className="form-label">{label}</label>
-                <input className="form-input" type={type} placeholder={placeholder}
-                  value={form[key]} onChange={e => setForm({ ...form, [key]: e.target.value })} required />
-              </div>
-            ))}
-            <div className="form-group form-full">
-              <label className="form-label">Website ou Instagram</label>
-              <input className="form-input" type="text" placeholder="www.empresa.com ou @empresa"
-                value={form.website} onChange={e => setForm({ ...form, website: e.target.value })} />
-            </div>
-            {[
-              { label:'Setor de atividade', key:'setor', opts:['Serviços','Saúde','Hotelaria','Restauração','Turismo','Wellness','Retalho','E-commerce','Imobiliário','Tecnologia','Outro'] },
-              { label:'O que procura?', key:'objetivo', opts:['Website','E-commerce','Software personalizado','Sistema de gestão','Automação','Inteligência Artificial','Presença digital','Google Ads','Ainda não sei'] },
-            ].map(({ label, key, opts }) => (
-              <div key={key} className="form-group">
-                <label className="form-label">{label}</label>
-                <select className="form-select" value={form[key]}
-                  onChange={e => setForm({ ...form, [key]: e.target.value })} required>
-                  <option value="">Selecionar</option>
-                  {opts.map(o => <option key={o} value={o}>{o}</option>)}
-                </select>
-              </div>
-            ))}
-            <div className="form-group">
-              <label className="form-label">Como nos conheceu</label>
-              <select className="form-select" value={form.origem} onChange={e => setForm({ ...form, origem: e.target.value })}>
-                <option value="">Selecionar</option>
-                {['Google','Redes Sociais','Recomendação','Outro'].map(o => <option key={o} value={o}>{o}</option>)}
-              </select>
-            </div>
-            <div className="form-group form-full">
-              <label className="form-label">Conte-nos brevemente o que pretende resolver</label>
-              <textarea className="form-input" rows="4" placeholder="Descreva o que gostaria de melhorar, organizar ou resolver no seu negócio"
-                value={form.mensagem} onChange={e => setForm({ ...form, mensagem: e.target.value })} />
-            </div>
-            <button type="submit" className="form-submit">Enviar mensagem →</button>
-            <p className="form-privacy">Os seus dados são tratados com confidencialidade. Consulte a nossa política de privacidade.</p>
-          </form>
-        )}
+        <ContactForm onSubmitted={() => trackEvent('form_submit', { form: 'contacto', page_language: lang })} />
       </section>
 
-      <footer>
-        <div className="footer-logo">✦ ONDA</div>
-        <ul className="footer-links">
-          <li><a href="#problema">Sobre nós</a></li>
-          <li><a href="#planos">Solutions</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#creative">Creative.Onda</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-        <p className="footer-copy">©2026 Onda · Lisboa, Portugal</p>
-      </footer>
+      <Footer />
     </>
   );
 }

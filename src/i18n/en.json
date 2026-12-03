@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "sobre": "About",
+    "solutions": "Solutions",
+    "metodo": "Method",
+    "faq": "FAQ",
+    "agendar": "Book a meeting"
+  },
+  "footer": {
+    "sobre": "About",
+    "solutions": "Solutions",
+    "metodo": "Method",
+    "creative": "Creative.Onda",
+    "contacto": "Contact",
+    "copy": "©2026 Onda · Lisbon, Portugal"
+  },
+  "languageSwitcher": {
+    "pt": "PT",
+    "en": "EN",
+    "label": "Change language"
+  },
+  "seo": {
+    "home": {
+      "title": "Onda — Digital Transformation · Lisbon",
+      "description": "Onda turns business processes into simpler, more organised and efficient digital systems through websites, custom software, automation and AI."
+    }
+  },
+  "hero": {
+    "eyebrow": "Digital Transformation · Lisbon",
+    "h1Line1": "We turn businesses",
+    "h1Line2": "into systems that",
+    "h1Em": "work better.",
+    "sub": "We build websites, custom software and automation that turn business processes into simpler, more organised and efficient digital structures.",
+    "ctaPrimary": "Transform my business",
+    "ctaGhost": "See Solutions",
+    "scroll": "scroll"
+  }
+}
