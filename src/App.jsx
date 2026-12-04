@@ -29,7 +29,7 @@ export default function App() {
           <Route path="/en" element={<Home />} />
           <Route path="/en/" element={<Home />} />
           <Route path="/contacto" element={<Contacto />} />
-          <Route path="/en/contacto" element={<Contacto />} />
+          <Route path="/en/contact" element={<Contacto />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

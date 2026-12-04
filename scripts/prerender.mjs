@@ -22,6 +22,7 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { pathFor, otherLangPath } from '../src/routes.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -132,30 +133,30 @@ async function main() {
 
   await writeRoute({
     pristineTemplate,
-    appHtml: renderApp('/'),
-    head: buildHead({ title: pt.seo.home.title, description: pt.seo.home.description, canonicalPath: '/', altPath: '/en/', lang: 'pt', jsonLdList: jsonLdFor('pt') }),
-    routePath: '/', minTextLength: 1500, label: pt.seo.home.title,
+    appHtml: renderApp(pathFor('home', 'pt')),
+    head: buildHead({ title: pt.seo.home.title, description: pt.seo.home.description, canonicalPath: pathFor('home', 'pt'), altPath: otherLangPath('home', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('home', 'pt'), minTextLength: 1500, label: pt.seo.home.title,
   })
 
   await writeRoute({
     pristineTemplate,
-    appHtml: renderApp('/en/'),
-    head: buildHead({ title: en.seo.home.title, description: en.seo.home.description, canonicalPath: '/en/', altPath: '/', lang: 'en', jsonLdList: jsonLdFor('en') }),
-    routePath: '/en/', minTextLength: 1500, label: en.seo.home.title,
+    appHtml: renderApp(pathFor('home', 'en')),
+    head: buildHead({ title: en.seo.home.title, description: en.seo.home.description, canonicalPath: pathFor('home', 'en'), altPath: otherLangPath('home', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('home', 'en'), minTextLength: 1500, label: en.seo.home.title,
   })
 
   await writeRoute({
     pristineTemplate,
-    appHtml: renderApp('/contacto'),
-    head: buildHead({ title: pt.seo.contacto.title, description: pt.seo.contacto.description, canonicalPath: '/contacto', altPath: '/en/contacto', lang: 'pt', jsonLdList: jsonLdFor('pt') }),
-    routePath: '/contacto', minTextLength: 400, label: pt.seo.contacto.title,
+    appHtml: renderApp(pathFor('contacto', 'pt')),
+    head: buildHead({ title: pt.seo.contacto.title, description: pt.seo.contacto.description, canonicalPath: pathFor('contacto', 'pt'), altPath: otherLangPath('contacto', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('contacto', 'pt'), minTextLength: 400, label: pt.seo.contacto.title,
   })
 
   await writeRoute({
     pristineTemplate,
-    appHtml: renderApp('/en/contacto'),
-    head: buildHead({ title: en.seo.contacto.title, description: en.seo.contacto.description, canonicalPath: '/en/contacto', altPath: '/contacto', lang: 'en', jsonLdList: jsonLdFor('en') }),
-    routePath: '/en/contacto', minTextLength: 400, label: en.seo.contacto.title,
+    appHtml: renderApp(pathFor('contacto', 'en')),
+    head: buildHead({ title: en.seo.contacto.title, description: en.seo.contacto.description, canonicalPath: pathFor('contacto', 'en'), altPath: otherLangPath('contacto', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('contacto', 'en'), minTextLength: 400, label: en.seo.contacto.title,
   })
 
   const appHtml404 = renderApp('/__prerender_404_probe__')

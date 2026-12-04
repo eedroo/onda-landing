@@ -5,7 +5,7 @@ import ContactForm from "../components/ContactForm.jsx";
 import Seo from "../components/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
-import { NAV_ANCHOR_ITEMS, anchorPath } from "../routes.js";
+import { NAV_ANCHOR_ITEMS, anchorPath, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
 import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 
@@ -29,7 +29,7 @@ export default function Contacto() {
   const navScrolled = useNavScroll();
   useFadeIn();
 
-  const navItems = NAV_ANCHOR_ITEMS.map((item) => ({ path: anchorPath(item.anchor, false), label: t(item.labelKey) }));
+  const navItems = NAV_ANCHOR_ITEMS.map((item) => ({ path: anchorPath(item.anchor, false, lang), label: t(item.labelKey) }));
 
   return (
     <>
@@ -38,13 +38,13 @@ export default function Contacto() {
       <Seo
         title={t('seo.contacto.title')}
         description={t('seo.contacto.description')}
-        path={lang === 'en' ? '/en/contacto' : '/contacto'}
+        path={pathFor('contacto', lang)}
         lang={lang}
-        alternatePath={lang === 'en' ? '/contacto' : '/en/contacto'}
+        alternatePath={otherLangPath('contacto', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
-      <Header scrolled={navScrolled} navItems={navItems} ctaHref="#form" ctaLabel={t('nav.ctaContacto')} logoHref={lang === 'en' ? '/en/' : '/'} />
+      <Header scrolled={navScrolled} navItems={navItems} ctaHref="#form" ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
       <main className="contacto-page">
         <p className="contacto-eyebrow">{t('contactoPage.eyebrow')}</p>

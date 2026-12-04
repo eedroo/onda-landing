@@ -8,7 +8,7 @@ import ContactForm from "../components/ContactForm.jsx";
 import Seo from "../components/Seo.jsx";
 import StructuredData, { organizationJsonLd, websiteJsonLd } from "../components/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
-import { NAV_ANCHOR_ITEMS, anchorPath } from "../routes.js";
+import { NAV_ANCHOR_ITEMS, anchorPath, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
 import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 
@@ -1026,9 +1026,9 @@ export default function Home() {
       <Seo
         title={t('seo.home.title')}
         description={t('seo.home.description')}
-        path={lang === 'en' ? '/en/' : '/'}
+        path={pathFor('home', lang)}
         lang={lang}
-        alternatePath={lang === 'en' ? '/' : '/en/'}
+        alternatePath={otherLangPath('home', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
       <StructuredData id="website" data={websiteJsonLd(lang)} />
