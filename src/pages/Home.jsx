@@ -69,35 +69,6 @@ const css = `
   .hero-actions {
     display: flex; gap: 1rem; flex-wrap: wrap;
   }
-  .btn-primary {
-    background: var(--offwhite);
-    color: var(--black);
-    border: 1px solid transparent;
-    padding: 0.85rem 2rem;
-    border-radius: 99px;
-    font-size: 0.95rem; font-weight: 600;
-    cursor: pointer; transition: all 0.25s;
-    font-family: 'Space Grotesk', sans-serif;
-    text-decoration: none; display: inline-block;
-  }
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--offwhite);
-    border-color: rgba(255,255,255,0.35);
-    transform: translateY(-1px);
-  }
-  .btn-ghost {
-    background: transparent;
-    color: var(--offwhite);
-    border: 1px solid var(--border);
-    padding: 0.85rem 2rem;
-    border-radius: 99px;
-    font-size: 0.95rem; font-weight: 500;
-    cursor: pointer; transition: all 0.2s;
-    font-family: 'Space Grotesk', sans-serif;
-    text-decoration: none; display: inline-block;
-  }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); }
   .hero-scroll {
     position: absolute; bottom: 2.5rem; left: 2.5rem;
     display: flex; align-items: center; gap: 0.5rem;
@@ -111,23 +82,6 @@ const css = `
   @keyframes scrollPulse {
     0%,100% { opacity: 0.4; width: 40px; }
     50% { opacity: 1; width: 60px; }
-  }
-
-  /* ── SECTIONS ── */
-  section { padding: 7rem 2.5rem; }
-  .section-label {
-    font-size: 0.75rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  .section-title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 700; color: var(--offwhite);
-    margin-bottom: 1rem;
-  }
-  .section-sub {
-    font-size: 1rem; color: var(--muted);
-    max-width: 520px; line-height: 1.7;
   }
 
   /* ── PROBLEM ── */
@@ -334,25 +288,8 @@ const css = `
   .step-title { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
 
-  /* ── DIFERENCIAL ── */
+  /* ── DIFERENCIAL (secção embutida na Home — classes .dif-* partilhadas, ver src/styles/shared.js) ── */
   #diferencial { border-top: 0.5px solid var(--border); }
-  .dif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
-  .dif-card { background: var(--card); border-radius: 20px; border: 0.5px solid var(--border); padding: 2rem; }
-  .dif-card-title {
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
-  }
-  .dif-items { display: flex; flex-direction: column; gap: 0.75rem; }
-  .dif-item {
-    font-size: 0.95rem; padding: 0.75rem 0; border-bottom: 0.5px solid var(--border);
-    display: flex; align-items: center; gap: 0.75rem;
-  }
-  .dif-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .dif-item.strike { color: var(--muted); text-decoration: line-through; }
-  .dif-item.highlight { color: var(--offwhite); }
-  .dif-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-  .dif-dot.gray { background: var(--border); }
-  .dif-dot.blue { background: var(--accent); }
 
   /* ── CREATIVE ── */
   #creative { border-top: 0.5px solid var(--border); }
@@ -366,30 +303,8 @@ const css = `
     padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.8rem;
   }
 
-  /* ── FAQ ── */
+  /* ── FAQ (secção embutida na Home — classes .faq-* partilhadas, ver src/styles/shared.js) ── */
   #faq { border-top: 0.5px solid var(--border); }
-  .faq-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 3rem;
-    border: 0.5px solid var(--border); border-radius: 20px; overflow: hidden;
-  }
-  .faq-item { background: var(--card); padding: 2rem; cursor: pointer; transition: background 0.2s; }
-  .faq-item:hover { background: #151515; }
-  .faq-q {
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600;
-    color: var(--offwhite); margin-bottom: 0.75rem;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
-  }
-  .faq-toggle {
-    width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%;
-    border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; color: var(--accent); transition: transform 0.3s;
-  }
-  .faq-item.open .faq-toggle { transform: rotate(45deg); }
-  .faq-a {
-    font-size: 0.875rem; color: var(--muted); line-height: 1.7;
-    max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
-  }
-  .faq-item.open .faq-a { max-height: 300px; }
 
   /* ── CTA FINAL ── */
   #cta-final { border-top: 0.5px solid var(--border); text-align: center; }
@@ -456,13 +371,11 @@ const css = `
   }
 
   @media (max-width: 900px) {
-    section { padding: 5rem 1.5rem; }
     .hero-content { padding: 0 1.5rem; }
-    .problema-grid, .dif-grid, .creative-inner { grid-template-columns: 1fr; }
+    .problema-grid, .creative-inner { grid-template-columns: 1fr; }
     .planos-grid { grid-template-columns: 1fr; }
     .metodo-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
     .metodo-steps::before { display: none; }
-    .faq-grid { grid-template-columns: 1fr; }
   }
 `;
 

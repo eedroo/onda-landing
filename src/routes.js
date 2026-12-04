@@ -26,7 +26,7 @@ export const routes = [
   { key: 'sobre', path: '/sobre', enPath: null, labelKey: 'nav.sobre', enabled: false },
   { key: 'solutions', path: '/solucoes', enPath: '/en/solutions', labelKey: 'nav.solutions', enabled: false },
   { key: 'websites', path: '/websites', enPath: null, labelKey: 'nav.websites', enabled: false },
-  { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: false },
+  { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: true, inNav: false },
   { key: 'automacao-ia', path: '/automacao-ia', enPath: null, labelKey: 'nav.automacaoIa', enabled: false },
   { key: 'software-gestao', path: '/solucoes/software-gestao', enPath: '/en/solutions/management-software', labelKey: 'nav.softwareGestao', enabled: false },
   { key: 'projetos', path: '/projetos', enPath: null, labelKey: 'nav.projetos', enabled: false },

@@ -159,6 +159,20 @@ async function main() {
     routePath: pathFor('contacto', 'en'), minTextLength: 400, label: en.seo.contacto.title,
   })
 
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('software', 'pt')),
+    head: buildHead({ title: pt.seo.software.title, description: pt.seo.software.description, canonicalPath: pathFor('software', 'pt'), altPath: otherLangPath('software', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('software', 'pt'), minTextLength: 2000, label: pt.seo.software.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('software', 'en')),
+    head: buildHead({ title: en.seo.software.title, description: en.seo.software.description, canonicalPath: pathFor('software', 'en'), altPath: otherLangPath('software', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('software', 'en'), minTextLength: 2000, label: en.seo.software.title,
+  })
+
   const appHtml404 = renderApp('/__prerender_404_probe__')
 
   // 404 — ficheiro especial que a Vercel serve automaticamente, com

@@ -29,6 +29,10 @@
     "contacto": {
       "title": "Contacto — Onda",
       "description": "Fale com a Onda sobre o seu projeto. Analisamos o seu pedido e respondemos por email para perceber como podemos ajudar."
+    },
+    "software": {
+      "title": "Software Personalizado — Onda",
+      "description": "Desenvolvemos software personalizado que simplifica operações e centraliza informação. Soluções construídas a partir das necessidades reais do seu negócio."
     }
   },
   "contactForm": {
@@ -66,6 +70,93 @@
     "step2Desc": "Avaliamos a necessidade e o potencial do projeto internamente.",
     "step3": "Respondemos por email",
     "step3Desc": "Se fizer sentido avançar, enviamos pessoalmente o link para marcar uma reunião."
+  },
+  "softwarePage": {
+    "eyebrow": "Software personalizado",
+    "h1": "Software feito à medida do seu negócio, não o contrário",
+    "sub": "Desenvolvemos sistemas digitais que simplificam operações, centralizam informação e ajudam empresas a trabalhar melhor. Cada solução é pensada a partir das necessidades, dos processos e dos objetivos do seu negócio.",
+    "ctaPrimary": "Solicitar diagnóstico gratuito",
+
+    "problemsLabel": "Problemas que resolvemos",
+    "problemsTitle": "Sinais de que uma ferramenta genérica já não chega",
+    "problems": [
+      "Usa várias folhas de cálculo ou aplicações diferentes que não comunicam entre si",
+      "Repete manualmente tarefas que podiam acontecer sozinhas",
+      "Adapta o seu negócio às limitações de um software que não foi pensado para si",
+      "Paga por funcionalidades que nunca usa, só porque vêm \"no pacote\"",
+      "Cresceu e o sistema que usava deixou de acompanhar a operação",
+      "Tem dificuldade em perceber o que está a acontecer no negócio porque a informação está espalhada por diferentes ferramentas"
+    ],
+
+    "systemsLabel": "O que desenvolvemos",
+    "systemsTitle": "Tipos de sistemas que podemos construir",
+    "systems": [
+      { "name": "Sistemas de gestão", "desc": "Operações, stock, clientes, serviços e processos internos." },
+      { "name": "Plataformas de reservas", "desc": "Marcações, disponibilidade e gestão de agendamentos." },
+      { "name": "Portais e áreas reservadas", "desc": "Acesso de clientes, documentos, informação e serviços." },
+      { "name": "Dashboards e relatórios", "desc": "Indicadores, acompanhamento e visibilidade sobre o negócio." },
+      { "name": "Plataformas de projetos e equipas", "desc": "Tarefas, responsabilidades, etapas e fluxos de trabalho." }
+    ],
+    "systemsFinanceNote": "Gestão financeira e faturação também são possíveis, dependendo dos requisitos legais, fiscais e das integrações necessárias.",
+
+    "modulesLabel": "Módulos e integrações",
+    "modulesTitle": "Módulos que podem fazer parte do seu sistema",
+    "modules": [
+      "Gestão de utilizadores e permissões",
+      "Notificações por email ou SMS",
+      "Pagamentos online",
+      "Relatórios e exportação (PDF/Excel)",
+      "Ligação ao Google Agenda",
+      "Ligação a ferramentas de email marketing",
+      "Ligação a sistemas de faturação já existentes",
+      "API para comunicar com outras aplicações"
+    ],
+    "modulesFraming": "Cada sistema é montado com os módulos que fazem sentido para o seu negócio — nunca o pacote completo só porque existe.",
+    "modulesCaveat": "Integrações possíveis, de acordo com as ferramentas utilizadas e as respetivas APIs e condições técnicas.",
+
+    "processLabel": "Como trabalhamos",
+    "processTitle": "Processo de desenvolvimento",
+    "process": [
+      { "title": "Diagnóstico inicial gratuito", "desc": "Percebemos a operação atual e onde perde tempo ou dinheiro." },
+      { "title": "Mapeamento de processos e necessidades", "desc": "Entendemos como o negócio funciona hoje, em detalhe." },
+      { "title": "Definição da solução, âmbito e proposta", "desc": "Dizemos o que vai ser entregue e quanto custa, antes de começar." },
+      { "title": "Desenvolvimento por fases", "desc": "Construído em etapas visíveis, com feedback ao longo do caminho." },
+      { "title": "Testes e implementação", "desc": "Validado com quem vai usar o sistema no dia a dia." },
+      { "title": "Acompanhamento e evolução", "desc": "Acompanhamos o arranque e ficamos disponíveis para ajustes." }
+    ],
+
+    "comparisonLabel": "A diferença",
+    "comparisonTitle": "Software personalizado vs. ferramentas genéricas",
+    "comparisonGenericTitle": "Ferramenta genérica",
+    "comparisonCustomTitle": "O que a Onda constrói",
+    "genericItems": [
+      "Serve todas as empresas da mesma forma",
+      "O negócio adapta-se ao software",
+      "Paga por funcionalidades que não usa",
+      "Fica limitado quando o negócio cresce"
+    ],
+    "customItems": [
+      "Construído à volta da sua operação",
+      "O software adapta-se ao negócio",
+      "Só tem os módulos que fazem sentido ter",
+      "Cresce e muda consigo"
+    ],
+    "comparisonNote": "Nem sempre construir de raiz é a melhor opção — em alguns casos, integrar ferramentas já existentes é a solução mais eficiente. Ajudamo-lo a perceber qual faz mais sentido para o seu negócio.",
+
+    "faqLabel": "Perguntas frequentes",
+    "faqTitle": "FAQ",
+    "faq": [
+      { "q": "Quanto tempo demora a desenvolver um sistema personalizado?", "a": "Depende do âmbito — depois do diagnóstico, apresentamos um plano com prazos claros antes de avançar." },
+      { "q": "É mais caro do que um software pronto?", "a": "O investimento depende da complexidade e do âmbito do projeto. Embora o desenvolvimento personalizado possa exigir um investimento inicial superior, permite construir uma solução ajustada às necessidades reais da empresa. Avaliamos sempre se faz sentido desenvolver de raiz ou integrar ferramentas existentes." },
+      { "q": "Preciso de já saber exatamente o que quero?", "a": "Não. O diagnóstico serve precisamente para perceber consigo o que faz sentido construir." },
+      { "q": "O sistema fica meu?", "a": "As condições de propriedade, utilização e acesso ao código são definidas na proposta e no contrato. Explicamos desde o início quais os componentes desenvolvidos especificamente para o projeto e quais dependem de tecnologias ou serviços externos." },
+      { "q": "Dão suporte depois do lançamento?", "a": "Sim, acompanhamos o arranque e ficamos disponíveis para ajustes e evolução do sistema." }
+    ],
+
+    "ctaTitle": "Vamos perceber o que o seu negócio precisa",
+    "ctaSub": "Conte-nos como a sua empresa funciona, quais os desafios que enfrenta e onde gostaria de melhorar. Analisamos o seu pedido e identificamos se uma solução personalizada faz sentido.",
+    "ctaButton": "Solicitar diagnóstico gratuito",
+    "ctaNote": "Sem compromisso. Todos os pedidos são analisados pela equipa da Onda."
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

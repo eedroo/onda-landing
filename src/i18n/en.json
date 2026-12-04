@@ -29,6 +29,10 @@
     "contacto": {
       "title": "Contact — Onda",
       "description": "Talk to Onda about your project. We review your request and reply by email to let you know how we can help."
+    },
+    "software": {
+      "title": "Custom Software — Onda",
+      "description": "We build custom software that simplifies operations and centralises information. Solutions designed around your business's real needs."
     }
   },
   "contactForm": {
@@ -66,6 +70,93 @@
     "step2Desc": "We assess the need and potential of the project internally.",
     "step3": "We reply by email",
     "step3Desc": "If it makes sense to move forward, we'll personally send you the meeting link."
+  },
+  "softwarePage": {
+    "eyebrow": "Custom software",
+    "h1": "Software built around your business, not the other way around",
+    "sub": "We build digital systems that simplify operations, centralise information and help businesses run better. Every solution is designed around your needs, processes and goals.",
+    "ctaPrimary": "Request a free diagnostic",
+
+    "problemsLabel": "Problems we solve",
+    "problemsTitle": "Signs a generic tool no longer fits",
+    "problems": [
+      "You're juggling spreadsheets or apps that don't talk to each other",
+      "You repeat by hand tasks that could run on their own",
+      "Your business bends around the limits of software that wasn't built for it",
+      "You pay for features you never use, just because they come \"in the package\"",
+      "Your business has grown, and the system you use hasn't kept up",
+      "It's hard to see what's happening in the business because information is scattered across different tools"
+    ],
+
+    "systemsLabel": "What we build",
+    "systemsTitle": "Types of systems we can build",
+    "systems": [
+      { "name": "Management systems", "desc": "Operations, stock, clients, services and internal processes." },
+      { "name": "Booking platforms", "desc": "Appointments, availability and scheduling, handled automatically." },
+      { "name": "Client portals & private areas", "desc": "Client access to documents, information or services." },
+      { "name": "Dashboards & reporting", "desc": "The numbers that matter, in one place." },
+      { "name": "Project & team platforms", "desc": "Tasks, ownership, stages and workflows." }
+    ],
+    "systemsFinanceNote": "Financial management and invoicing are also possible, depending on legal and tax requirements and the integrations involved.",
+
+    "modulesLabel": "Modules & integrations",
+    "modulesTitle": "Modules that can be part of your system",
+    "modules": [
+      "User accounts and permissions",
+      "Email or SMS notifications",
+      "Online payments",
+      "Reports and exports (PDF/Excel)",
+      "Google Calendar integration",
+      "Email marketing tool integration",
+      "Integration with your existing invoicing system",
+      "An API to connect with other applications"
+    ],
+    "modulesFraming": "Each system is built with the modules that make sense for your business — never the full package just because it exists.",
+    "modulesCaveat": "Integrations are possible depending on the tools you use and their APIs and technical conditions.",
+
+    "processLabel": "How we work",
+    "processTitle": "Development process",
+    "process": [
+      { "title": "Free initial diagnostic", "desc": "We look at how things run today and where time or money is lost." },
+      { "title": "Mapping your processes and needs", "desc": "We get into the detail of how the business actually works." },
+      { "title": "Defining the solution, scope and proposal", "desc": "We tell you what will be delivered and what it costs, before any work starts." },
+      { "title": "Development in phases", "desc": "Built in visible stages, with feedback along the way." },
+      { "title": "Testing and rollout", "desc": "Validated with the people who'll actually use it day to day." },
+      { "title": "Follow-up and evolution", "desc": "We follow the rollout and stay available for adjustments." }
+    ],
+
+    "comparisonLabel": "The difference",
+    "comparisonTitle": "Custom software vs. generic tools",
+    "comparisonGenericTitle": "Generic tool",
+    "comparisonCustomTitle": "What Onda builds",
+    "genericItems": [
+      "Works the same for every business",
+      "Your business adapts to the software",
+      "You pay for features you don't use",
+      "Hits a ceiling as your business grows"
+    ],
+    "customItems": [
+      "Built around your operation",
+      "The software adapts to your business",
+      "Only has the modules that make sense",
+      "Grows and changes with you"
+    ],
+    "comparisonNote": "Building from scratch isn't always the right call — sometimes integrating existing tools is the more effective solution. We help you work out which one fits.",
+
+    "faqLabel": "FAQ",
+    "faqTitle": "FAQ",
+    "faq": [
+      { "q": "How long does a custom system take to build?", "a": "It depends on scope — after the diagnostic, we give you a plan with clear timelines before anything starts." },
+      { "q": "Is it more expensive than off-the-shelf software?", "a": "Cost depends on the project's complexity and scope. Custom development can need a bigger upfront investment, but it builds a solution matched to your business's real needs. We always assess whether building from scratch or integrating existing tools makes more sense." },
+      { "q": "Do I need to already know exactly what I want?", "a": "No. The diagnostic exists precisely to work out with you what's worth building." },
+      { "q": "Is the system mine?", "a": "Ownership, usage rights and access to the code are set out in the proposal and the contract. We explain upfront which components are built specifically for your project and which depend on third-party technologies or services." },
+      { "q": "Do you offer support after launch?", "a": "Yes, we follow the rollout and stay available for adjustments and further development." }
+    ],
+
+    "ctaTitle": "Let's work out what your business needs",
+    "ctaSub": "Tell us how your company works, what challenges you're facing and where you'd like to improve. We review your request and work out whether a custom solution makes sense.",
+    "ctaButton": "Request a free diagnostic",
+    "ctaNote": "No commitment. Every request is reviewed by the Onda team."
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",
