@@ -1,14 +1,22 @@
 import { useLanguage } from '../i18n/LanguageProvider.jsx'
+import { anchorPath } from '../routes.js'
 
-export default function Footer() {
+const FOOTER_ANCHOR_ITEMS = [
+  { anchor: 'problema', labelKey: 'footer.sobre' },
+  { anchor: 'planos', labelKey: 'footer.solutions' },
+  { anchor: 'metodo', labelKey: 'footer.metodo' },
+]
+
+// `onHome` ajusta as âncoras (#x na Home, /#x fora dela — ver anchorPath em
+// routes.js). "Contacto" é sempre a rota real /contacto: é a porta de
+// entrada comercial, nunca uma âncora.
+export default function Footer({ onHome = true }) {
   const { t } = useLanguage()
 
   const links = [
-    { path: '#problema', label: t('footer.sobre') },
-    { path: '#planos', label: t('footer.solutions') },
-    { path: '#metodo', label: t('footer.metodo') },
-    { path: '#creative', label: t('footer.creative') },
-    { path: '#contacto', label: t('footer.contacto') },
+    ...FOOTER_ANCHOR_ITEMS.map((item) => ({ path: anchorPath(item.anchor, onHome), label: t(item.labelKey) })),
+    { path: anchorPath('creative', onHome), label: t('footer.creative') },
+    { path: '/contacto', label: t('footer.contacto') },
   ]
 
   return (

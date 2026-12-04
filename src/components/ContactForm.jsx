@@ -1,28 +1,30 @@
 import { useState } from 'react'
-
-const TEXT_FIELDS = [
-  { label: 'Nome completo', key: 'nome', type: 'text', placeholder: 'O seu nome' },
-  { label: 'Email profissional', key: 'email', type: 'email', placeholder: 'email@empresa.com' },
-  { label: 'Telefone', key: 'telefone', type: 'tel', placeholder: '+351 9XX XXX XXX' },
-  { label: 'Nome da empresa', key: 'empresa', type: 'text', placeholder: 'Nome da empresa' },
-]
-
-const SELECT_FIELDS = [
-  { label: 'Setor de atividade', key: 'setor', opts: ['Serviços', 'Saúde', 'Hotelaria', 'Restauração', 'Turismo', 'Wellness', 'Retalho', 'E-commerce', 'Imobiliário', 'Tecnologia', 'Outro'] },
-  { label: 'O que procura?', key: 'objetivo', opts: ['Website', 'E-commerce', 'Software personalizado', 'Sistema de gestão', 'Automação', 'Inteligência Artificial', 'Presença digital', 'Google Ads', 'Ainda não sei'] },
-]
-
-const ORIGEM_OPTS = ['Google', 'Redes Sociais', 'Recomendação', 'Outro']
+import { useLanguage } from '../i18n/LanguageProvider.jsx'
 
 // Componente reutilizável — o formulário de contacto completo, com o seu
 // próprio estado. `onSubmitted` é opcional (usado pelo Sprint 1 para o
 // evento de analytics da submissão, sem acoplar este componente ao GA4).
 export default function ContactForm({ onSubmitted }) {
+  const { t } = useLanguage()
   const [form, setForm] = useState({
     nome: '', email: '', telefone: '', empresa: '', website: '',
     setor: '', objetivo: '', origem: '', mensagem: '',
   })
   const [sent, setSent] = useState(false)
+
+  const TEXT_FIELDS = [
+    { label: t('contactForm.nome'), key: 'nome', type: 'text', placeholder: t('contactForm.nomePlaceholder') },
+    { label: t('contactForm.email'), key: 'email', type: 'email', placeholder: t('contactForm.emailPlaceholder') },
+    { label: t('contactForm.telefone'), key: 'telefone', type: 'tel', placeholder: t('contactForm.telefonePlaceholder') },
+    { label: t('contactForm.empresa'), key: 'empresa', type: 'text', placeholder: t('contactForm.empresaPlaceholder') },
+  ]
+
+  const SELECT_FIELDS = [
+    { label: t('contactForm.setor'), key: 'setor', opts: t('contactForm.setorOpts') },
+    { label: t('contactForm.objetivo'), key: 'objetivo', opts: t('contactForm.objetivoOpts') },
+  ]
+
+  const ORIGEM_OPTS = t('contactForm.origemOpts')
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -34,8 +36,8 @@ export default function ContactForm({ onSubmitted }) {
     return (
       <div className="fade-in" style={{ marginTop: '3rem', textAlign: 'center', padding: '3rem', background: 'var(--card)', border: '0.5px solid var(--border)', borderRadius: '20px', maxWidth: '480px' }}>
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🌊</div>
-        <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", marginBottom: '0.5rem' }}>Mensagem enviada!</h3>
-        <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>Entramos em contacto em 24 horas úteis.</p>
+        <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", marginBottom: '0.5rem' }}>{t('contactForm.sentTitle')}</h3>
+        <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>{t('contactForm.sentDesc')}</p>
       </div>
     )
   }
@@ -53,9 +55,9 @@ export default function ContactForm({ onSubmitted }) {
       ))}
 
       <div className="form-group form-full">
-        <label className="form-label">Website ou Instagram</label>
+        <label className="form-label">{t('contactForm.website')}</label>
         <input
-          className="form-input" type="text" placeholder="www.empresa.com ou @empresa"
+          className="form-input" type="text" placeholder={t('contactForm.websitePlaceholder')}
           value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })}
         />
       </div>
@@ -67,30 +69,30 @@ export default function ContactForm({ onSubmitted }) {
             className="form-select" value={form[key]}
             onChange={(e) => setForm({ ...form, [key]: e.target.value })} required
           >
-            <option value="">Selecionar</option>
+            <option value="">{t('contactForm.select')}</option>
             {opts.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
       ))}
 
       <div className="form-group">
-        <label className="form-label">Como nos conheceu</label>
+        <label className="form-label">{t('contactForm.origem')}</label>
         <select className="form-select" value={form.origem} onChange={(e) => setForm({ ...form, origem: e.target.value })}>
-          <option value="">Selecionar</option>
+          <option value="">{t('contactForm.select')}</option>
           {ORIGEM_OPTS.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
       </div>
 
       <div className="form-group form-full">
-        <label className="form-label">Conte-nos brevemente o que pretende resolver</label>
+        <label className="form-label">{t('contactForm.mensagem')}</label>
         <textarea
-          className="form-input" rows="4" placeholder="Descreva o que gostaria de melhorar, organizar ou resolver no seu negócio"
+          className="form-input" rows="4" placeholder={t('contactForm.mensagemPlaceholder')}
           value={form.mensagem} onChange={(e) => setForm({ ...form, mensagem: e.target.value })}
         />
       </div>
 
-      <button type="submit" className="form-submit">Enviar mensagem →</button>
-      <p className="form-privacy">Os seus dados são tratados com confidencialidade. Consulte a nossa política de privacidade.</p>
+      <button type="submit" className="form-submit">{t('contactForm.submit')}</button>
+      <p className="form-privacy">{t('contactForm.privacy')}</p>
     </form>
   )
 }

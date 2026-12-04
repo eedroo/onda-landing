@@ -13,18 +13,21 @@ export const routes = [
   { key: 'home', path: '/', labelKey: 'nav.home', enabled: true },
   { key: 'agendar', path: '/agendar', labelKey: 'nav.agendar', enabled: true, inNav: false },
 
-  // Sprint 2 — estrutura reservada, ainda sem conteúdo.
+  // Sprint 2 — páginas comerciais. Estrutura revista: /solucoes é a página
+  // hub (visão geral), as 3 ofertas vivem em rotas de topo (venda direta),
+  // software-gestao fica aninhada sob /solucoes (conteúdo de consideração,
+  // não comercial — ver proposta do Sprint 2 para a distinção).
+  { key: 'contacto', path: '/contacto', labelKey: 'nav.contacto', enabled: true },
   { key: 'sobre', path: '/sobre', labelKey: 'nav.sobre', enabled: false },
-  { key: 'solutions', path: '/solutions', labelKey: 'nav.solutions', enabled: false },
-  { key: 'websites', path: '/solutions/websites', labelKey: 'nav.websites', enabled: false },
-  { key: 'software', path: '/solutions/software', labelKey: 'nav.software', enabled: false },
-  { key: 'automacao-ia', path: '/solutions/automacao-ia', labelKey: 'nav.automacaoIa', enabled: false },
-  { key: 'software-gestao', path: '/solutions/software-gestao', labelKey: 'nav.softwareGestao', enabled: false },
+  { key: 'solutions', path: '/solucoes', labelKey: 'nav.solutions', enabled: false },
+  { key: 'websites', path: '/websites', labelKey: 'nav.websites', enabled: false },
+  { key: 'software', path: '/software', labelKey: 'nav.software', enabled: false },
+  { key: 'automacao-ia', path: '/automacao-ia', labelKey: 'nav.automacaoIa', enabled: false },
+  { key: 'software-gestao', path: '/solucoes/software-gestao', labelKey: 'nav.softwareGestao', enabled: false },
   { key: 'projetos', path: '/projetos', labelKey: 'nav.projetos', enabled: false },
   { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', labelKey: 'nav.projetoHedroCasa', enabled: false },
   { key: 'projeto-diego', path: '/projetos/diego', labelKey: 'nav.projetoDiego', enabled: false },
   { key: 'insights', path: '/insights', labelKey: 'nav.insights', enabled: false },
-  { key: 'contacto', path: '/contacto', labelKey: 'nav.contacto', enabled: false },
   { key: 'creative', path: '/creative', labelKey: 'nav.creative', enabled: false },
 ]
 
@@ -68,6 +71,21 @@ export function navRoutes() {
 
 // Todas as rotas publicadas, em ambos os idiomas — usado pelo sitemap e
 // pelo script de pré-renderização. Cada entrada tem o path final e o idioma.
+// Âncoras da Home reutilizadas no nav/footer de qualquer página — fora da
+// Home, o path leva "/" à frente: o browser navega para lá e o scroll
+// nativo até à âncora acontece depois da navegação (são <a> normais, não
+// <Link> do router, por isso isto já funciona sem lógica extra).
+export const NAV_ANCHOR_ITEMS = [
+  { anchor: 'problema', labelKey: 'nav.sobre' },
+  { anchor: 'planos', labelKey: 'nav.solutions' },
+  { anchor: 'metodo', labelKey: 'nav.metodo' },
+  { anchor: 'faq', labelKey: 'nav.faq' },
+]
+
+export function anchorPath(anchor, onHome) {
+  return onHome ? `#${anchor}` : `/#${anchor}`
+}
+
 export function allPublishedRoutes() {
   const pt = enabledRoutes().map((r) => ({ ...r, path: r.path, lang: 'pt' }))
   const en = enabledRoutes()

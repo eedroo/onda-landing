@@ -4,6 +4,7 @@ import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import { initAnalytics, trackPageview } from './analytics.js'
 import { detectLangFromPath } from './i18n/LanguageProvider.jsx'
 import Home from './pages/Home.jsx'
+import Contacto from './pages/Contacto.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function PageviewTracker() {
@@ -27,6 +28,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/en" element={<Home />} />
           <Route path="/en/" element={<Home />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/en/contacto" element={<Contacto />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

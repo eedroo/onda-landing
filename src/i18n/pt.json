@@ -4,7 +4,9 @@
     "solutions": "Solutions",
     "metodo": "Método",
     "faq": "FAQ",
-    "agendar": "Agendar reunião"
+    "contacto": "Contacto",
+    "agendar": "Agendar reunião",
+    "ctaContacto": "Falar com a Onda"
   },
   "footer": {
     "sobre": "Sobre nós",
@@ -23,7 +25,47 @@
     "home": {
       "title": "Onda — Transformação Digital · Lisboa",
       "description": "A Onda transforma processos empresariais em sistemas digitais mais simples, organizados e eficientes através de websites, software personalizado, automação e IA."
+    },
+    "contacto": {
+      "title": "Contacto — Onda",
+      "description": "Fale com a Onda sobre o seu projeto. Analisamos o seu pedido e respondemos por email para perceber como podemos ajudar."
     }
+  },
+  "contactForm": {
+    "nome": "Nome completo",
+    "nomePlaceholder": "O seu nome",
+    "email": "Email profissional",
+    "emailPlaceholder": "email@empresa.com",
+    "telefone": "Telefone",
+    "telefonePlaceholder": "+351 9XX XXX XXX",
+    "empresa": "Nome da empresa",
+    "empresaPlaceholder": "Nome da empresa",
+    "website": "Website ou Instagram",
+    "websitePlaceholder": "www.empresa.com ou @empresa",
+    "setor": "Setor de atividade",
+    "setorOpts": ["Serviços", "Saúde", "Hotelaria", "Restauração", "Turismo", "Wellness", "Retalho", "E-commerce", "Imobiliário", "Tecnologia", "Outro"],
+    "objetivo": "O que procura?",
+    "objetivoOpts": ["Website", "E-commerce", "Software personalizado", "Sistema de gestão", "Automação", "Inteligência Artificial", "Presença digital", "Google Ads", "Ainda não sei"],
+    "origem": "Como nos conheceu",
+    "origemOpts": ["Google", "Redes Sociais", "Recomendação", "Outro"],
+    "select": "Selecionar",
+    "mensagem": "Conte-nos brevemente o que pretende resolver",
+    "mensagemPlaceholder": "Descreva o que gostaria de melhorar, organizar ou resolver no seu negócio",
+    "submit": "Enviar mensagem →",
+    "privacy": "Os seus dados são tratados com confidencialidade. Consulte a nossa política de privacidade.",
+    "sentTitle": "Mensagem enviada!",
+    "sentDesc": "Entramos em contacto em 24 horas úteis."
+  },
+  "contactoPage": {
+    "eyebrow": "Contacto",
+    "h1": "Vamos falar sobre o seu projeto",
+    "sub": "Conte-nos o que precisa. Analisamos o seu pedido e respondemos por email a dizer como podemos ajudar — sem compromisso.",
+    "step1": "Preenche o formulário",
+    "step1Desc": "Com o essencial sobre a sua empresa e o que pretende resolver.",
+    "step2": "Analisamos o seu pedido",
+    "step2Desc": "Avaliamos a necessidade e o potencial do projeto internamente.",
+    "step3": "Respondemos por email",
+    "step3Desc": "Se fizer sentido avançar, enviamos pessoalmente o link para marcar uma reunião."
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

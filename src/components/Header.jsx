@@ -7,7 +7,7 @@ import MobileNav from './MobileNav.jsx'
 // menu hambúrguer acessível em mobile. `navItems` são os destinos reais de
 // hoje (âncoras da Home); páginas futuras (Projetos, Insights...) só
 // entram aqui quando existirem — nunca como links "mortos".
-export default function Header({ scrolled, navItems, ctaHref, logoHref = '#hero' }) {
+export default function Header({ scrolled, navItems, ctaHref, ctaLabel, logoHref = '#hero' }) {
   const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const triggerRef = useRef(null)
@@ -26,7 +26,7 @@ export default function Header({ scrolled, navItems, ctaHref, logoHref = '#hero'
 
       <div className="nav-right">
         <LanguageSwitcher className="nav-lang-desktop" />
-        <a href={ctaHref} className="nav-cta">{t('nav.agendar')}</a>
+        <a href={ctaHref} className="nav-cta">{ctaLabel ?? t('nav.agendar')}</a>
 
         <button
           type="button"

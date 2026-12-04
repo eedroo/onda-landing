@@ -4,7 +4,9 @@
     "solutions": "Solutions",
     "metodo": "Method",
     "faq": "FAQ",
-    "agendar": "Book a meeting"
+    "contacto": "Contact",
+    "agendar": "Book a meeting",
+    "ctaContacto": "Talk to Onda"
   },
   "footer": {
     "sobre": "About",
@@ -23,7 +25,47 @@
     "home": {
       "title": "Onda — Digital Transformation · Lisbon",
       "description": "Onda turns business processes into simpler, more organised and efficient digital systems through websites, custom software, automation and AI."
+    },
+    "contacto": {
+      "title": "Contact — Onda",
+      "description": "Talk to Onda about your project. We review your request and reply by email to let you know how we can help."
     }
+  },
+  "contactForm": {
+    "nome": "Full name",
+    "nomePlaceholder": "Your name",
+    "email": "Work email",
+    "emailPlaceholder": "email@company.com",
+    "telefone": "Phone",
+    "telefonePlaceholder": "+351 9XX XXX XXX",
+    "empresa": "Company name",
+    "empresaPlaceholder": "Company name",
+    "website": "Website or Instagram",
+    "websitePlaceholder": "www.company.com or @company",
+    "setor": "Industry",
+    "setorOpts": ["Services", "Healthcare", "Hospitality", "Restaurants", "Tourism", "Wellness", "Retail", "E-commerce", "Real estate", "Technology", "Other"],
+    "objetivo": "What are you looking for?",
+    "objetivoOpts": ["Website", "E-commerce", "Custom software", "Management system", "Automation", "Artificial Intelligence", "Digital presence", "Google Ads", "Not sure yet"],
+    "origem": "How did you hear about us",
+    "origemOpts": ["Google", "Social media", "Referral", "Other"],
+    "select": "Select",
+    "mensagem": "Briefly tell us what you'd like to solve",
+    "mensagemPlaceholder": "Describe what you'd like to improve, organise or solve in your business",
+    "submit": "Send message →",
+    "privacy": "Your data is handled confidentially. See our privacy policy.",
+    "sentTitle": "Message sent!",
+    "sentDesc": "We'll get back to you within 24 business hours."
+  },
+  "contactoPage": {
+    "eyebrow": "Contact",
+    "h1": "Let's talk about your project",
+    "sub": "Tell us what you need. We review your request and reply by email with how we can help — no commitment.",
+    "step1": "Fill in the form",
+    "step1Desc": "With the essentials about your company and what you want to solve.",
+    "step2": "We review your request",
+    "step2Desc": "We assess the need and potential of the project internally.",
+    "step3": "We reply by email",
+    "step3Desc": "If it makes sense to move forward, we'll personally send you the meeting link."
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",

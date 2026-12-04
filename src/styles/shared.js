@@ -1,0 +1,204 @@
+// Estilos partilhados por TODAS as páginas — tokens de cor, reset, tipografia
+// base, nav (desktop + hambúrguer mobile), footer, form-grid (ContactForm) e
+// utilitários (.fade-in, .sr-only). Cada página injeta isto + o seu próprio
+// CSS específico via <style dangerouslySetInnerHTML>. Qualquer classe daqui
+// (nav-*, footer-*, form-*, fade-in, sr-only) é contrato partilhado — mudar
+// aqui afeta todas as páginas.
+export const sharedCss = `
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:    #080808;
+    --offwhite: #F0EEE8;
+    --muted:    #888680;
+    --accent:   #3D8EFF;
+    --card:     #111111;
+    --border:   rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--offwhite);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4,h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 2rem;
+    letter-spacing: -0.04em; color: var(--offwhite);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(240,238,232,0.55); text-decoration: none;
+    font-size: 1.3rem; font-weight: 400;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--offwhite); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--offwhite);
+    padding: 0.55rem 1.4rem;
+    border-radius: 99px;
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: all 0.25s;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-cta:hover {
+    background: var(--offwhite);
+    color: var(--black);
+    border-color: var(--offwhite);
+  }
+  .nav-right { display: flex; align-items: center; gap: 1.25rem; }
+  .nav-lang-desktop {
+    color: rgba(240,238,232,0.55); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-lang-desktop:hover { color: var(--offwhite); }
+
+  /* ── MOBILE NAV (hambúrguer) ── */
+  .mobile-nav-toggle {
+    display: none;
+    flex-direction: column; justify-content: center; gap: 5px;
+    width: 2.5rem; height: 2.5rem;
+    background: transparent; border: none; cursor: pointer;
+    padding: 0; z-index: 101;
+  }
+  .mobile-nav-toggle-bar {
+    display: block; width: 100%; height: 1.5px;
+    background: var(--offwhite); border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+  .mobile-nav-overlay {
+    position: fixed; inset: 0; z-index: 99;
+    background: rgba(8,8,8,0.98); backdrop-filter: blur(12px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-nav-links {
+    list-style: none; display: flex; flex-direction: column;
+    align-items: center; gap: 1.75rem;
+  }
+  .mobile-nav-links a {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem; font-weight: 600; color: var(--offwhite); text-decoration: none;
+  }
+  .mobile-nav-lang {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem;
+    letter-spacing: 0.04em; border: 0.5px solid var(--border);
+    padding: 0.5rem 1.25rem; border-radius: 99px;
+  }
+
+  /* ── FORM (ContactForm) ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+  .form-full { grid-column: 1 / -1; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+  .form-input, .form-select {
+    background: var(--card); border: 0.5px solid var(--border); color: var(--offwhite);
+    padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s; appearance: none; -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); }
+  .form-input::placeholder { color: rgba(136,134,128,0.5); }
+  .form-select option { background: #111; color: var(--offwhite); }
+  .form-submit {
+    grid-column: 1 / -1; background: var(--offwhite); color: var(--black); border: none;
+    padding: 1rem 2rem; border-radius: 99px; font-size: 1rem; font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: all 0.2s;
+    margin-top: 1rem; width: 100%;
+  }
+  .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+  .form-privacy { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 0.5px solid var(--border); padding: 3rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--offwhite); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--offwhite); }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Visualmente oculto, mas presente no texto extraído por leitores de
+     ecrã e crawlers — usado para repor o espaço que um <br/> não dá ao
+     innerText/textContent entre linhas de um título. */
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-lang-desktop { display: none; }
+    .mobile-nav-toggle { display: flex; }
+    .nav-logo { font-size: 1.5rem; }
+    .nav-right { gap: 0.75rem; }
+    .nav-cta { padding: 0.5rem 1rem; font-size: 0.82rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 2rem; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+
+  /* Ecrãs muito estreitos (360px e afins): o CTA do nav perde o texto e
+     fica só o ícone, para nunca sobrepor o logótipo nem o hambúrguer —
+     testado explicitamente a 360px. */
+  @media (max-width: 400px) {
+    nav { padding: 0.85rem 1rem; }
+    .nav-logo { font-size: 1.25rem; }
+    .nav-right { gap: 0.5rem; }
+    .nav-cta {
+      padding: 0; width: 2.25rem; height: 2.25rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0; border-radius: 50%;
+    }
+    .nav-cta::before { content: '✉️'; font-size: 1.05rem; }
+    .mobile-nav-toggle { width: 2.25rem; height: 2.25rem; }
+  }
+`;

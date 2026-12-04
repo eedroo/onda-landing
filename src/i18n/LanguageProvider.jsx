@@ -3,12 +3,13 @@ import { useLocation } from 'react-router-dom'
 import pt from './pt.json'
 import en from './en.json'
 
-// ATENÇÃO: o conteúdo de en.json cobre nav/footer/seletor de idioma/SEO/Hero
-// — as secções longas da Home (manifesto, problema, pranchas, método,
-// diferencial, creative, FAQ, formulário) continuam em português também em
-// /en/ nesta fase. Este ficheiro é uma primeira versão minha, não uma
-// tradução automática, mas precisa de revisão humana antes de ser tratado
-// como copy final — ver relatório do Sprint 1.
+// ATENÇÃO: o conteúdo de en.json cobre nav/footer/seletor de idioma/SEO/Hero/
+// formulário de contacto/página de Contacto — as secções longas da Home
+// (manifesto, problema, pranchas, método, diferencial, creative, FAQ)
+// continuam em português também em /en/ nesta fase. Este ficheiro é uma
+// primeira versão minha, não uma tradução automática, mas precisa de
+// revisão humana antes de ser tratado como copy final — ver relatório do
+// Sprint 1.
 const dictionaries = { pt, en }
 
 const LanguageContext = createContext({ lang: 'pt', t: (key) => key })

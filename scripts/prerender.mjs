@@ -130,23 +130,35 @@ async function main() {
   // entre rotas (a primeira escrita já o teria substituído).
   const pristineTemplate = await readFile(path.join(DIST, 'index.html'), 'utf-8')
 
-  const appHtmlPt = renderApp('/')
-  const appHtmlEn = renderApp('/en/')
-  const appHtml404 = renderApp('/__prerender_404_probe__')
-
   await writeRoute({
     pristineTemplate,
-    appHtml: appHtmlPt,
+    appHtml: renderApp('/'),
     head: buildHead({ title: pt.seo.home.title, description: pt.seo.home.description, canonicalPath: '/', altPath: '/en/', lang: 'pt', jsonLdList: jsonLdFor('pt') }),
     routePath: '/', minTextLength: 1500, label: pt.seo.home.title,
   })
 
   await writeRoute({
     pristineTemplate,
-    appHtml: appHtmlEn,
+    appHtml: renderApp('/en/'),
     head: buildHead({ title: en.seo.home.title, description: en.seo.home.description, canonicalPath: '/en/', altPath: '/', lang: 'en', jsonLdList: jsonLdFor('en') }),
     routePath: '/en/', minTextLength: 1500, label: en.seo.home.title,
   })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp('/contacto'),
+    head: buildHead({ title: pt.seo.contacto.title, description: pt.seo.contacto.description, canonicalPath: '/contacto', altPath: '/en/contacto', lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: '/contacto', minTextLength: 400, label: pt.seo.contacto.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp('/en/contacto'),
+    head: buildHead({ title: en.seo.contacto.title, description: en.seo.contacto.description, canonicalPath: '/en/contacto', altPath: '/contacto', lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: '/en/contacto', minTextLength: 400, label: en.seo.contacto.title,
+  })
+
+  const appHtml404 = renderApp('/__prerender_404_probe__')
 
   // 404 — ficheiro especial que a Vercel serve automaticamente, com
   // estado HTTP 404 real, para qualquer path sem correspondência.

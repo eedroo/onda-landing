@@ -3,6 +3,7 @@ import { StaticRouter } from 'react-router-dom/server'
 import { Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import Home from './pages/Home.jsx'
+import Contacto from './pages/Contacto.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Mesma árvore de rotas do App.jsx (sem BrowserRouter — aqui usamos
@@ -17,6 +18,8 @@ export function renderApp(pathname) {
           <Route path="/" element={<Home />} />
           <Route path="/en" element={<Home />} />
           <Route path="/en/" element={<Home />} />
+          <Route path="/contacto" element={<Contacto />} />
+          <Route path="/en/contacto" element={<Contacto />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>
