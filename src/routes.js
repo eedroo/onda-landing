@@ -35,9 +35,15 @@ export const routes = [
   { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: true, inNav: false },
   { key: 'automacao-ia', path: '/automacao-ia', enPath: '/en/automation-ai', labelKey: 'nav.automacaoIa', enabled: true, inNav: false },
   { key: 'software-gestao', path: '/solucoes/software-gestao', enPath: '/en/solutions/management-software', labelKey: 'nav.softwareGestao', enabled: false },
-  { key: 'projetos', path: '/projetos', enPath: null, labelKey: 'nav.projetos', enabled: false },
-  { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: null, labelKey: 'nav.projetoHedroCasa', enabled: false },
-  { key: 'projeto-diego', path: '/projetos/diego', enPath: null, labelKey: 'nav.projetoDiego', enabled: false },
+
+  // Sprint 6 — portefólio. /projetos entra na nav principal; os estudos de
+  // caso individuais não (chega-se a eles a partir da página geral).
+  // hedro-casa continua `enabled:false`: zero materiais reais confirmados
+  // no repositório (ver auditoria do Sprint 6) — não publicar até existir
+  // conteúdo real, em vez de inventar um caso de estudo.
+  { key: 'projetos', path: '/projetos', enPath: '/en/projects', labelKey: 'nav.projetos', enabled: true },
+  { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: '/en/projects/hedro-casa', labelKey: 'nav.projetoHedroCasa', enabled: false, inNav: false },
+  { key: 'projeto-diego', path: '/projetos/diego', enPath: '/en/projects/diego', labelKey: 'nav.projetoDiego', enabled: true, inNav: false },
   { key: 'insights', path: '/insights', enPath: null, labelKey: 'nav.insights', enabled: false },
 
   // Creative.Onda — divisão complementar, acedida pelo footer e pela
@@ -78,18 +84,11 @@ export function equivalentPathInOtherLang(pathname) {
   return isEn ? route.path : (route.enPath ?? '/en/')
 }
 
-// Âncoras da Home reutilizadas no nav/footer de qualquer página — fora da
-// Home, o path leva o path da Home nesse idioma à frente ("/#x" em PT,
-// "/en/#x" em EN): o browser navega para lá e o scroll nativo até à âncora
-// acontece depois da navegação (são <a> normais, não <Link> do router, por
-// isso isto já funciona sem lógica extra).
-export const NAV_ANCHOR_ITEMS = [
-  { anchor: 'problema', labelKey: 'nav.sobre' },
-  { anchor: 'planos', labelKey: 'nav.solutions' },
-  { anchor: 'metodo', labelKey: 'nav.metodo' },
-  { anchor: 'faq', labelKey: 'nav.faq' },
-]
-
+// Usado pelo Footer para a âncora "Método" (ainda sem página própria) —
+// fora da Home, o path leva o path da Home nesse idioma à frente ("/#x" em
+// PT, "/en/#x" em EN): o browser navega para lá e o scroll nativo até à
+// âncora acontece depois da navegação (são <a> normais, não <Link> do
+// router, por isso isto já funciona sem lógica extra).
 export function anchorPath(anchor, onHome, lang = 'pt') {
   if (onHome) return `#${anchor}`
   return pathFor('home', lang) + `#${anchor}`

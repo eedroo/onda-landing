@@ -2,6 +2,7 @@
   "nav": {
     "sobre": "Sobre",
     "solutions": "Soluções",
+    "projetos": "Projetos",
     "metodo": "Método",
     "faq": "FAQ",
     "contacto": "Contacto",
@@ -12,6 +13,7 @@
   "footer": {
     "sobre": "Sobre",
     "solutions": "Soluções",
+    "projetos": "Projetos",
     "metodo": "Método",
     "creative": "Creative.Onda",
     "contacto": "Contacto",
@@ -54,6 +56,14 @@
     "creative": {
       "title": "Creative.Onda | Branding, Direção Criativa e Comunicação",
       "description": "Conheça a Creative.Onda, divisão dedicada a branding, direção criativa e experiências visuais para marcas."
+    },
+    "projetos": {
+      "title": "Projetos e Estudos de Caso | Onda",
+      "description": "Conheça projetos desenvolvidos pela Onda em websites, soluções digitais e tecnologia para empresas."
+    },
+    "projetoDiego": {
+      "title": "Diego | Projeto Digital da Onda",
+      "description": "Website multi-página desenvolvido pela Onda para Diego Łopato, tenista profissional português — identidade visual própria, carreira, media e contacto."
     }
   },
   "contactForm": {
@@ -575,6 +585,76 @@
 
     "ctaTitle": "Vamos dar forma à sua próxima ideia.",
     "ctaButton": "Falar sobre um projeto"
+  },
+  "projetosPage": {
+    "eyebrow": "SELECTED PROJECTS",
+    "h1": "Cada projeto começa com um desafio.",
+    "sub": "Exploramos problemas, estruturamos soluções e desenvolvemos experiências digitais que respondem às necessidades de cada negócio.",
+
+    "workLabel": "SELECTED WORK",
+    "workTitle": "Trabalho desenvolvido com intenção.",
+    "projects": [
+      {
+        "name": "Diego",
+        "category": "Digital Experience / Website Development",
+        "desc": "Website multi-página para um tenista profissional português, com secção de carreira, arquivo editorial e identidade visual própria.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-diego",
+        "image": "/projetos/diego/diego-home-desktop.jpg"
+      }
+    ],
+
+    "ctaTitle": "O próximo projeto pode começar com uma conversa.",
+    "ctaSub": "Tem um desafio digital ou uma ideia que pretende desenvolver? Vamos perceber como podemos ajudar.",
+    "ctaButton": "Falar com a Onda"
+  },
+  "projetoDiegoPage": {
+    "eyebrow": "PROJECT 01 / DIGITAL EXPERIENCE",
+    "title": "Diego Łopato",
+    "category": "Website Development",
+    "sub": "Um website próprio para acompanhar o percurso, os resultados e a identidade de um tenista profissional português.",
+    "heroImage": "/projetos/diego/diego-home-desktop.jpg",
+
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Um atleta profissional, uma presença digital própria.",
+    "contextText1": "Diego Łopato é um tenista profissional português, em competição no circuito internacional.",
+    "contextText2": "O projeto consistiu em desenvolver uma presença digital dedicada para acompanhar o seu percurso — resultados, trajetória e conteúdo editorial sobre a sua carreira.",
+
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Um espaço digital próprio, sem depender apenas de redes sociais.",
+    "challengeText": "Um atleta profissional precisa de um lugar onde possa apresentar o seu percurso, os seus resultados e a sua identidade de forma organizada e profissional, independente de perfis de terceiros.",
+
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Um website multi-página com identidade visual própria.",
+    "solutionText": "Desenvolvemos um website com cinco secções principais — Home, Sobre, Carreira, Media e Contacto — com uma linguagem visual própria, tipografia dedicada e fotografia real do atleta.",
+    "solutionItems": ["Design visual personalizado", "Estrutura de navegação multi-página", "Secção editorial de artigos e atualizações", "Página de contacto dedicada"],
+
+    "galleryLabel": "EXPERIÊNCIA DIGITAL",
+    "galleryTitle": "O website em contexto.",
+    "galleryImages": [
+      { "src": "/projetos/diego/diego-home-desktop.jpg", "alt": "Página inicial do website de Diego Łopato" },
+      { "src": "/projetos/diego/diego-about-desktop.jpg", "alt": "Página Sobre do website de Diego Łopato" },
+      { "src": "/projetos/diego/diego-career-desktop.jpg", "alt": "Página de Carreira do website de Diego Łopato" },
+      { "src": "/projetos/diego/diego-media-desktop.jpg", "alt": "Página de Media do website de Diego Łopato" }
+    ],
+    "galleryMobileImage": { "src": "/projetos/diego/diego-home-mobile.jpg", "alt": "Versão mobile da página inicial do website de Diego Łopato" },
+
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Website multi-página (Home, Sobre, Carreira, Media, Contacto)",
+      "Identidade visual e sistema tipográfico próprios",
+      "Secção editorial com artigos sobre o percurso do atleta",
+      "Estrutura de conteúdos e fotografia aplicada ao longo do site"
+    ],
+
+    "resultLabel": "RESULTADO",
+    "resultTitle": "Uma presença digital própria, pronta para acompanhar a carreira.",
+    "resultText": "O projeto deu a Diego um espaço digital dedicado para apresentar o seu percurso e os seus resultados, com uma estrutura preparada para evoluir à medida que a carreira avança.",
+
+    "ctaTitle": "Vamos desenvolver o seu próximo projeto?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

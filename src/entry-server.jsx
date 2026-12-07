@@ -10,6 +10,8 @@ import Automacao from './pages/Automacao.jsx'
 import Solucoes from './pages/Solucoes.jsx'
 import Sobre from './pages/Sobre.jsx'
 import Creative from './pages/Creative.jsx'
+import Projetos from './pages/Projetos.jsx'
+import ProjetoDiego from './pages/ProjetoDiego.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Mesma árvore de rotas do App.jsx (sem BrowserRouter — aqui usamos
@@ -38,6 +40,10 @@ export function renderApp(pathname) {
           <Route path="/en/about" element={<Sobre />} />
           <Route path="/creative" element={<Creative />} />
           <Route path="/en/creative" element={<Creative />} />
+          <Route path="/projetos" element={<Projetos />} />
+          <Route path="/en/projects" element={<Projetos />} />
+          <Route path="/projetos/diego" element={<ProjetoDiego />} />
+          <Route path="/en/projects/diego" element={<ProjetoDiego />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

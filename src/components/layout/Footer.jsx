@@ -3,15 +3,16 @@ import { anchorPath, pathFor } from '../../routes.js'
 
 // `onHome` ajusta a âncora de "Método" (#x na Home, <home>#x fora dela —
 // ver anchorPath em routes.js) — é a única secção deste footer que ainda
-// não tem página própria. Sobre, Soluções, Creative.Onda e Contacto já são
-// rotas reais (Sprint 5) e usam sempre pathFor(), independentemente da
-// página onde o footer está montado.
+// não tem página própria. Sobre, Soluções, Projetos, Creative.Onda e
+// Contacto já são rotas reais e usam sempre pathFor(), independentemente
+// da página onde o footer está montado.
 export default function Footer({ onHome = true }) {
   const { lang, t } = useLanguage()
 
   const links = [
     { path: pathFor('sobre', lang), label: t('footer.sobre') },
     { path: pathFor('solutions', lang), label: t('footer.solutions') },
+    { path: pathFor('projetos', lang), label: t('footer.projetos') },
     { path: anchorPath('metodo', onHome, lang), label: t('footer.metodo') },
     { path: pathFor('creative', lang), label: t('footer.creative') },
     { path: pathFor('contacto', lang), label: t('footer.contacto') },

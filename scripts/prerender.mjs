@@ -53,11 +53,12 @@ function stripTags(html) {
     .trim()
 }
 
-function buildHead({ title, description, canonicalPath, altPath, lang, jsonLdList }) {
+function buildHead({ title, description, canonicalPath, altPath, lang, jsonLdList, image }) {
   const canonical = SITE_URL + canonicalPath
   const alternates = [{ hreflang: lang === 'en' ? 'en' : 'pt', href: canonical }]
   if (altPath) alternates.push({ hreflang: lang === 'en' ? 'pt' : 'en', href: SITE_URL + altPath })
   alternates.push({ hreflang: 'x-default', href: lang === 'en' && altPath ? SITE_URL + altPath : canonical })
+  const ogImage = image ? SITE_URL + image : null
 
   const tags = [
     `<title>${title}</title>`,
@@ -73,6 +74,7 @@ function buildHead({ title, description, canonicalPath, altPath, lang, jsonLdLis
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${title}">`,
     `<meta name="twitter:description" content="${description}">`,
+    ...(ogImage ? [`<meta property="og:image" content="${ogImage}">`, `<meta name="twitter:image" content="${ogImage}">`] : []),
     ...jsonLdList.map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`),
   ]
   // Só entra no HTML se a variável existir — ver .env.example.
@@ -241,6 +243,34 @@ async function main() {
     appHtml: renderApp(pathFor('creative', 'en')),
     head: buildHead({ title: en.seo.creative.title, description: en.seo.creative.description, canonicalPath: pathFor('creative', 'en'), altPath: otherLangPath('creative', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
     routePath: pathFor('creative', 'en'), minTextLength: 1200, label: en.seo.creative.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('projetos', 'pt')),
+    head: buildHead({ title: pt.seo.projetos.title, description: pt.seo.projetos.description, canonicalPath: pathFor('projetos', 'pt'), altPath: otherLangPath('projetos', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('projetos', 'pt'), minTextLength: 600, label: pt.seo.projetos.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('projetos', 'en')),
+    head: buildHead({ title: en.seo.projetos.title, description: en.seo.projetos.description, canonicalPath: pathFor('projetos', 'en'), altPath: otherLangPath('projetos', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('projetos', 'en'), minTextLength: 600, label: en.seo.projetos.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('projeto-diego', 'pt')),
+    head: buildHead({ title: pt.seo.projetoDiego.title, description: pt.seo.projetoDiego.description, canonicalPath: pathFor('projeto-diego', 'pt'), altPath: otherLangPath('projeto-diego', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt'), image: pt.projetoDiegoPage.heroImage }),
+    routePath: pathFor('projeto-diego', 'pt'), minTextLength: 1500, label: pt.seo.projetoDiego.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('projeto-diego', 'en')),
+    head: buildHead({ title: en.seo.projetoDiego.title, description: en.seo.projetoDiego.description, canonicalPath: pathFor('projeto-diego', 'en'), altPath: otherLangPath('projeto-diego', 'en'), lang: 'en', jsonLdList: jsonLdFor('en'), image: en.projetoDiegoPage.heroImage }),
+    routePath: pathFor('projeto-diego', 'en'), minTextLength: 1500, label: en.seo.projetoDiego.title,
   })
 
   const appHtml404 = renderApp('/__prerender_404_probe__')
