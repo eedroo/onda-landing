@@ -187,6 +187,20 @@ async function main() {
     routePath: pathFor('websites', 'en'), minTextLength: 2000, label: en.seo.websites.title,
   })
 
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('automacao-ia', 'pt')),
+    head: buildHead({ title: pt.seo.automacaoIa.title, description: pt.seo.automacaoIa.description, canonicalPath: pathFor('automacao-ia', 'pt'), altPath: otherLangPath('automacao-ia', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('automacao-ia', 'pt'), minTextLength: 2000, label: pt.seo.automacaoIa.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('automacao-ia', 'en')),
+    head: buildHead({ title: en.seo.automacaoIa.title, description: en.seo.automacaoIa.description, canonicalPath: pathFor('automacao-ia', 'en'), altPath: otherLangPath('automacao-ia', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('automacao-ia', 'en'), minTextLength: 2000, label: en.seo.automacaoIa.title,
+  })
+
   const appHtml404 = renderApp('/__prerender_404_probe__')
 
   // 404 — ficheiro especial que a Vercel serve automaticamente, com

@@ -27,7 +27,7 @@ export const routes = [
   { key: 'solutions', path: '/solucoes', enPath: '/en/solutions', labelKey: 'nav.solutions', enabled: false },
   { key: 'websites', path: '/websites', enPath: '/en/websites', labelKey: 'nav.websites', enabled: true, inNav: false },
   { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: true, inNav: false },
-  { key: 'automacao-ia', path: '/automacao-ia', enPath: null, labelKey: 'nav.automacaoIa', enabled: false },
+  { key: 'automacao-ia', path: '/automacao-ia', enPath: '/en/automation-ai', labelKey: 'nav.automacaoIa', enabled: true, inNav: false },
   { key: 'software-gestao', path: '/solucoes/software-gestao', enPath: '/en/solutions/management-software', labelKey: 'nav.softwareGestao', enabled: false },
   { key: 'projetos', path: '/projetos', enPath: null, labelKey: 'nav.projetos', enabled: false },
   { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: null, labelKey: 'nav.projetoHedroCasa', enabled: false },

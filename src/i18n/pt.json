@@ -37,6 +37,10 @@
     "websites": {
       "title": "Criação de Websites e Plataformas Digitais | Onda",
       "description": "Desenvolvemos websites, landing pages, lojas online e plataformas digitais que combinam estratégia, design e tecnologia para fazer o seu negócio crescer."
+    },
+    "automacaoIa": {
+      "title": "Automação e Inteligência Artificial para Empresas | Onda",
+      "description": "Automatizamos processos, integramos sistemas e desenvolvemos soluções de inteligência artificial para ajudar empresas a trabalhar de forma mais eficiente."
     }
   },
   "contactForm": {
@@ -309,6 +313,117 @@
     "ctaSub": "Conte-nos o que pretende construir, melhorar ou transformar. Vamos analisar o seu projeto e perceber qual é a solução mais adequada.",
     "ctaButton": "Solicitar análise ao meu projeto",
     "ctaNote": "Sem compromisso. Primeiro, queremos compreender o que o seu negócio precisa."
+  },
+  "automacaoPage": {
+    "eyebrow": "AUTOMATION & ARTIFICIAL INTELLIGENCE",
+    "h1": "O seu negócio não precisa de fazer tudo manualmente.",
+    "sub": "Desenvolvemos sistemas de automação e soluções de inteligência artificial que conectam ferramentas, simplificam processos e ajudam a sua empresa a trabalhar de forma mais inteligente.",
+    "ctaPrimary": "Identificar oportunidades de automação",
+
+    "problemsLabel": "A COMPLEXIDADE OPERACIONAL",
+    "problemsTitle": "Quando os processos não estão conectados, o trabalho multiplica-se.",
+    "problemsSub": "Muitas empresas continuam a depender de tarefas manuais, informação dispersa e ferramentas que não comunicam entre si. O resultado é uma operação mais lenta, difícil de acompanhar e dependente de intervenções constantes.",
+    "problems": [
+      { "title": "Tarefas repetitivas", "desc": "A equipa perde tempo a executar manualmente atividades que seguem sempre os mesmos passos." },
+      { "title": "Ferramentas desconectadas", "desc": "A informação precisa de ser transferida entre aplicações, folhas de cálculo e plataformas diferentes." },
+      { "title": "Informação dispersa", "desc": "Os dados estão distribuídos por vários sistemas, dificultando o acompanhamento dos processos." },
+      { "title": "Atendimento pouco estruturado", "desc": "Pedidos, mensagens e contactos chegam por diferentes canais e exigem intervenção manual constante." },
+      { "title": "Falta de visibilidade", "desc": "É difícil perceber em que ponto estão os processos, identificar atrasos e acompanhar resultados." }
+    ],
+
+    "solutionsLabel": "SOLUÇÕES INTELIGENTES",
+    "solutionsTitle": "Tecnologia aplicada ao funcionamento do seu negócio.",
+    "solutionsSub": "Cada empresa tem processos diferentes. Desenvolvemos soluções que respondem às necessidades reais da operação, combinando automação, integração e inteligência artificial quando fazem sentido.",
+    "solutions": [
+      { "name": "Automação de processos", "desc": "Automatizamos tarefas e fluxos de trabalho que atualmente dependem de intervenções manuais.", "features": ["Registo automático de contactos", "Distribuição de tarefas", "Envio de notificações", "Atualização de informações", "Criação de documentos", "Processamento de pedidos", "Relatórios periódicos"] },
+      { "name": "Integração de sistemas", "desc": "Conectamos ferramentas e plataformas para que a informação circule entre os sistemas utilizados pela empresa.", "features": ["Websites e formulários", "CRM e sistemas de gestão", "Email e plataformas de comunicação", "Sistemas de reservas", "Bases de dados", "Plataformas de pagamentos", "APIs e serviços externos"] },
+      { "name": "Agentes de inteligência artificial", "desc": "Desenvolvemos agentes de IA para apoiar tarefas específicas, interpretar informação e executar ações dentro de fluxos definidos.", "features": ["Assistentes de atendimento", "Classificação de pedidos", "Organização de informação", "Apoio à equipa comercial", "Consulta de bases de conhecimento", "Processamento e síntese de documentos", "Encaminhamento inteligente de solicitações"] },
+      { "name": "Workflows inteligentes", "desc": "Criamos fluxos que combinam regras de negócio, automação e inteligência artificial para executar processos com diferentes níveis de complexidade.", "features": ["Qualificação e encaminhamento de leads", "Processamento de pedidos", "Fluxos de onboarding", "Comunicação automatizada", "Análise e organização de documentos", "Acompanhamento de processos internos"] }
+    ],
+    "solutionsNote": "Estas funcionalidades são possibilidades, não estão incluídas automaticamente em todos os projetos. A implementação depende do diagnóstico, do âmbito, da disponibilidade técnica das plataformas e das regras de negócio.",
+
+    "areasLabel": "APLICAÇÕES NO NEGÓCIO",
+    "areasTitle": "As oportunidades estão nos processos do dia a dia.",
+    "areas": [
+      { "name": "Comercial e vendas", "desc": "Organização de contactos, qualificação de oportunidades, distribuição de leads e acompanhamento comercial." },
+      { "name": "Atendimento e relacionamento", "desc": "Organização de pedidos, respostas assistidas, encaminhamento de mensagens e acompanhamento de clientes." },
+      { "name": "Operações e administração", "desc": "Automação de tarefas administrativas, criação de documentos, atualização de registos e notificações internas." },
+      { "name": "Gestão e informação", "desc": "Consolidação de dados, relatórios, dashboards e acesso estruturado à informação." },
+      { "name": "Marketing e comunicação", "desc": "Distribuição de conteúdos, organização de campanhas, integração de ferramentas e apoio à produção de comunicação." }
+    ],
+
+    "flowLabel": "DO PROCESSO À EXECUÇÃO",
+    "flowTitle": "Um sistema começa com uma lógica clara.",
+    "flowNote": "Exemplo ilustrativo de um fluxo de automação — não representa uma implementação real de cliente.",
+    "flow": [
+      { "title": "Entrada", "desc": "Um potencial cliente preenche um formulário no website." },
+      { "title": "Processamento", "desc": "O sistema recebe e organiza automaticamente os dados." },
+      { "title": "Interpretação", "desc": "As informações são analisadas segundo critérios definidos, podendo incluir IA quando necessário." },
+      { "title": "Ação", "desc": "O contacto é registado no sistema e encaminhado para a pessoa responsável." },
+      { "title": "Acompanhamento", "desc": "A equipa recebe uma notificação e o processo fica registado para acompanhamento." }
+    ],
+
+    "aiLabel": "IA APLICADA",
+    "aiTitle": "A inteligência artificial deve resolver problemas reais.",
+    "aiSub": "Nem todos os processos precisam de IA. Em muitos casos, uma automação bem estruturada é suficiente. Quando existe necessidade de interpretar informação, compreender linguagem ou tomar decisões dentro de critérios definidos, a inteligência artificial pode acrescentar uma nova camada de capacidade.",
+    "aiApproaches": [
+      { "title": "Automação tradicional", "desc": "Executa tarefas e regras previamente definidas. Ideal para processos previsíveis e repetitivos." },
+      { "title": "Inteligência artificial", "desc": "Interpreta linguagem, classifica informação, sintetiza conteúdos e apoia decisões dentro de limites estabelecidos." },
+      { "title": "Sistemas híbridos", "desc": "Combinam regras, automações e IA para responder a processos mais complexos." }
+    ],
+    "aiHighlight": "Não adicionamos inteligência artificial apenas porque é possível. Utilizamo-la quando acrescenta valor ao processo.",
+
+    "techLabel": "TECNOLOGIA AO SERVIÇO DA OPERAÇÃO",
+    "techTitle": "Construímos sistemas com as ferramentas certas para cada contexto.",
+    "techSub": "A tecnologia é escolhida em função dos processos, dos sistemas existentes, da complexidade e dos objetivos do projeto.",
+    "techCategories": [
+      { "name": "Automação e workflows", "items": ["n8n", "Make", "APIs e webhooks"] },
+      { "name": "Inteligência artificial", "items": ["Modelos de linguagem", "APIs de IA", "Sistemas de recuperação de informação", "Agentes com ferramentas e permissões definidas"] },
+      { "name": "Dados e sistemas", "items": ["PostgreSQL", "Bases de dados", "Sistemas de gestão", "Serviços de armazenamento"] },
+      { "name": "Comunicação e integrações", "items": ["WhatsApp Business Platform, quando disponível", "Email", "Plataformas de comunicação", "APIs externas"] }
+    ],
+    "techCaveat": "A utilização de uma ferramenta depende da compatibilidade técnica, das licenças, dos custos operacionais e das condições de acesso às respetivas APIs. Não trabalhamos exclusivamente com estas tecnologias nem garantimos parcerias oficiais com as empresas mencionadas.",
+
+    "securityLabel": "AUTOMAÇÃO COM RESPONSABILIDADE",
+    "securityTitle": "Um sistema inteligente também precisa de limites claros.",
+    "securitySub": "Automatizar não significa perder controlo. As soluções devem ser concebidas com regras, permissões e mecanismos de acompanhamento adequados à operação.",
+    "security": [
+      { "name": "Permissões", "desc": "Cada integração deve ter acesso apenas aos dados e recursos necessários à sua função." },
+      { "name": "Supervisão", "desc": "Os processos críticos podem incluir validação humana antes da execução de determinadas ações." },
+      { "name": "Rastreabilidade", "desc": "Sempre que aplicável, os processos devem manter registos de execução, erros e alterações." },
+      { "name": "Fiabilidade", "desc": "Os sistemas devem considerar tratamento de erros, notificações e mecanismos de recuperação adequados." }
+    ],
+
+    "processLabel": "O PROCESSO ONDA",
+    "processTitle": "Primeiro compreendemos o processo. Depois construímos o sistema.",
+    "process": [
+      { "title": "Diagnóstico", "desc": "Identificamos tarefas, dificuldades, ferramentas utilizadas e oportunidades de melhoria." },
+      { "title": "Mapeamento", "desc": "Desenhamos o fluxo atual e definimos como o processo deverá funcionar." },
+      { "title": "Arquitetura", "desc": "Escolhemos tecnologias, integrações, regras, permissões e pontos de controlo." },
+      { "title": "Desenvolvimento", "desc": "Implementamos automações, integrações e componentes de inteligência artificial." },
+      { "title": "Testes e validação", "desc": "Verificamos o comportamento dos fluxos, tratamos exceções e validamos os resultados." },
+      { "title": "Implementação e evolução", "desc": "Colocamos a solução em funcionamento e acompanhamos a evolução quando contratado." }
+    ],
+
+    "faqLabel": "PERGUNTAS FREQUENTES",
+    "faqTitle": "Antes de automatizar a sua operação.",
+    "faq": [
+      { "q": "O que é possível automatizar numa empresa?", "a": "Depende dos processos e das ferramentas utilizadas. Tarefas repetitivas, transferências de informação, notificações, registos e fluxos administrativos são exemplos comuns. A primeira etapa é identificar onde existe uma oportunidade real de melhoria." },
+      { "q": "Preciso de utilizar inteligência artificial para automatizar processos?", "a": "Não. Muitas automações funcionam melhor com regras simples e previsíveis. A IA é introduzida quando existe necessidade de interpretar linguagem, classificar informação ou executar tarefas que beneficiam dessa capacidade." },
+      { "q": "A Onda trabalha com n8n e Make?", "a": "Sim. Podemos utilizar plataformas de automação como n8n e Make, além de integrações personalizadas através de APIs e webhooks. A escolha depende do projeto." },
+      { "q": "É possível integrar as ferramentas que já utilizo?", "a": "Em muitos casos, sim. A viabilidade depende das APIs, permissões e condições técnicas das plataformas envolvidas." },
+      { "q": "A Onda desenvolve agentes de IA personalizados?", "a": "Sim. Podemos desenvolver agentes para tarefas específicas, com acesso controlado a ferramentas, bases de conhecimento e fluxos de trabalho." },
+      { "q": "Quanto custa implementar uma automação?", "a": "O investimento depende do número de processos, integrações, complexidade, infraestrutura e requisitos de manutenção. Após o diagnóstico, apresentamos uma proposta com âmbito e investimento definidos." },
+      { "q": "Quanto tempo demora a implementar uma solução?", "a": "Depende da complexidade e do número de integrações. O prazo é definido depois do mapeamento e da definição do âmbito." },
+      { "q": "A automação substitui pessoas?", "a": "O objetivo é reduzir tarefas repetitivas e melhorar a capacidade operacional da equipa. A implementação deve considerar as pessoas, os processos e os pontos em que a supervisão humana continua necessária." },
+      { "q": "É necessário manter as automações depois de implementadas?", "a": "Algumas soluções exigem acompanhamento, monitorização, atualização de integrações e correção de erros. Podemos definir um modelo de manutenção e evolução de acordo com as necessidades do projeto." }
+    ],
+
+    "ctaLabel": "VAMOS SIMPLIFICAR?",
+    "ctaTitle": "Que processos poderiam trabalhar melhor na sua empresa?",
+    "ctaSub": "Conte-nos como funciona a sua operação, quais são as tarefas que consomem mais tempo e onde sente que existem oportunidades de melhoria. Vamos analisar o contexto e perceber onde a automação ou a inteligência artificial podem acrescentar valor.",
+    "ctaButton": "Identificar oportunidades de automação",
+    "ctaNote": "Começamos por compreender o seu negócio. Depois avaliamos a solução mais adequada."
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

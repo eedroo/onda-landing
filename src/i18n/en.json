@@ -37,6 +37,10 @@
     "websites": {
       "title": "Website Design & Digital Development | Onda",
       "description": "We build websites, landing pages, online stores and digital platforms combining strategy, design and technology to help businesses grow."
+    },
+    "automacaoIa": {
+      "title": "Business Automation & AI Solutions | Onda",
+      "description": "We automate processes, integrate systems and develop AI solutions that help businesses operate more efficiently."
     }
   },
   "contactForm": {
@@ -309,6 +313,117 @@
     "ctaSub": "Tell us what you'd like to build, improve or transform. We'll review your project and work out the right solution.",
     "ctaButton": "Request a review of my project",
     "ctaNote": "No commitment. First, we want to understand what your business needs."
+  },
+  "automacaoPage": {
+    "eyebrow": "AUTOMATION & ARTIFICIAL INTELLIGENCE",
+    "h1": "Your business doesn't need to run on manual work.",
+    "sub": "We build automation systems and AI solutions that connect tools, simplify processes, and help your company work smarter.",
+    "ctaPrimary": "Identify automation opportunities",
+
+    "problemsLabel": "OPERATIONAL COMPLEXITY",
+    "problemsTitle": "When processes aren't connected, work multiplies.",
+    "problemsSub": "Many companies still rely on manual tasks, scattered information, and tools that don't talk to each other. The result is a slower operation that's harder to track and depends on constant intervention.",
+    "problems": [
+      { "title": "Repetitive tasks", "desc": "The team spends time manually running activities that always follow the same steps." },
+      { "title": "Disconnected tools", "desc": "Information has to be moved by hand between apps, spreadsheets, and different platforms." },
+      { "title": "Scattered information", "desc": "Data is spread across several systems, making it hard to track what's actually happening." },
+      { "title": "Unstructured support", "desc": "Requests, messages, and contacts arrive through different channels and require constant manual handling." },
+      { "title": "Lack of visibility", "desc": "It's hard to see where processes stand, spot delays, and track results." }
+    ],
+
+    "solutionsLabel": "SMART SOLUTIONS",
+    "solutionsTitle": "Technology applied to how your business actually runs.",
+    "solutionsSub": "Every company has different processes. We build solutions that respond to the real needs of the operation, combining automation, integration, and AI where it makes sense.",
+    "solutions": [
+      { "name": "Process automation", "desc": "We automate tasks and workflows that currently depend on manual intervention.", "features": ["Automatic contact registration", "Task distribution", "Notifications", "Record updates", "Document generation", "Order processing", "Recurring reports"] },
+      { "name": "System integration", "desc": "We connect tools and platforms so information flows between the systems your business already uses.", "features": ["Websites and forms", "CRM and management systems", "Email and communication platforms", "Booking systems", "Databases", "Payment platforms", "APIs and external services"] },
+      { "name": "AI agents", "desc": "We build AI agents to support specific tasks, interpret information, and take action within defined workflows.", "features": ["Support assistants", "Request classification", "Information organization", "Sales support", "Knowledge base lookup", "Document processing and summarization", "Smart request routing"] },
+      { "name": "Intelligent workflows", "desc": "We create flows that combine business rules, automation, and AI to run processes of different levels of complexity.", "features": ["Lead qualification and routing", "Order processing", "Onboarding flows", "Automated communication", "Document analysis and organization", "Internal process tracking"] }
+    ],
+    "solutionsNote": "These are examples of what's possible, not features included in every project. Implementation depends on the diagnosis, scope, the technical availability of each platform, and business rules.",
+
+    "areasLabel": "WHERE IT APPLIES",
+    "areasTitle": "The opportunities are in your everyday processes.",
+    "areas": [
+      { "name": "Sales", "desc": "Contact organization, opportunity qualification, lead distribution, and sales follow-up." },
+      { "name": "Customer support", "desc": "Request organization, assisted responses, message routing, and customer follow-up." },
+      { "name": "Operations and admin", "desc": "Automating administrative tasks, document generation, record updates, and internal notifications." },
+      { "name": "Management and reporting", "desc": "Data consolidation, reports, dashboards, and structured access to information." },
+      { "name": "Marketing and communication", "desc": "Content distribution, campaign organization, tool integration, and communication production support." }
+    ],
+
+    "flowLabel": "FROM PROCESS TO EXECUTION",
+    "flowTitle": "A system starts with clear logic.",
+    "flowNote": "An illustrative example of an automation flow — not an actual client implementation.",
+    "flow": [
+      { "title": "Input", "desc": "A potential customer fills out a form on the website." },
+      { "title": "Processing", "desc": "The system receives and organizes the data automatically." },
+      { "title": "Interpretation", "desc": "The information is analyzed against defined criteria, with AI involved when needed." },
+      { "title": "Action", "desc": "The contact is registered in the system and routed to the right person." },
+      { "title": "Follow-up", "desc": "The team gets a notification and the process is logged for tracking." }
+    ],
+
+    "aiLabel": "AI WITH PURPOSE",
+    "aiTitle": "Artificial intelligence should solve real problems.",
+    "aiSub": "Not every process needs AI. In many cases, a well-structured automation is enough. When there's a real need to interpret information, understand language, or make decisions within defined criteria, AI can add a new layer of capability.",
+    "aiApproaches": [
+      { "title": "Traditional automation", "desc": "Runs predefined tasks and rules. Ideal for predictable, repetitive processes." },
+      { "title": "Artificial intelligence", "desc": "Interprets language, classifies information, summarizes content, and supports decisions within set limits." },
+      { "title": "Hybrid systems", "desc": "Combine rules, automation, and AI to handle more complex processes." }
+    ],
+    "aiHighlight": "We don't add AI just because we can. We use it when it adds real value to the process.",
+
+    "techLabel": "TECHNOLOGY THAT SERVES THE OPERATION",
+    "techTitle": "We build systems with the right tools for each context.",
+    "techSub": "Technology is chosen based on the processes, the existing systems, the complexity, and the goals of the project.",
+    "techCategories": [
+      { "name": "Automation and workflows", "items": ["n8n", "Make", "APIs and webhooks"] },
+      { "name": "Artificial intelligence", "items": ["Language models", "AI APIs", "Information retrieval systems", "Agents with defined tools and permissions"] },
+      { "name": "Data and systems", "items": ["PostgreSQL", "Databases", "Management systems", "Storage services"] },
+      { "name": "Communication and integrations", "items": ["WhatsApp Business Platform, when available", "Email", "Communication platforms", "External APIs"] }
+    ],
+    "techCaveat": "Using any given tool depends on technical compatibility, licensing, operating costs, and access conditions for the respective APIs. We're not officially partnered with the companies mentioned, nor do we commit exclusively to these technologies.",
+
+    "securityLabel": "RESPONSIBLE AUTOMATION",
+    "securityTitle": "An intelligent system also needs clear limits.",
+    "securitySub": "Automating doesn't mean losing control. Solutions should be designed with rules, permissions, and tracking mechanisms suited to the operation.",
+    "security": [
+      { "name": "Permissions", "desc": "Each integration should only access the data and resources its function actually needs." },
+      { "name": "Oversight", "desc": "Critical processes can include human validation before certain actions are executed." },
+      { "name": "Traceability", "desc": "Where applicable, processes should keep logs of execution, errors, and changes." },
+      { "name": "Reliability", "desc": "Systems should account for error handling, notifications, and appropriate recovery mechanisms." }
+    ],
+
+    "processLabel": "THE ONDA PROCESS",
+    "processTitle": "We understand the process first. Then we build the system.",
+    "process": [
+      { "title": "Diagnosis", "desc": "We identify tasks, pain points, tools in use, and opportunities for improvement." },
+      { "title": "Mapping", "desc": "We map the current flow and define how the process should work." },
+      { "title": "Architecture", "desc": "We choose technologies, integrations, rules, permissions, and control points." },
+      { "title": "Development", "desc": "We build the automations, integrations, and AI components." },
+      { "title": "Testing and validation", "desc": "We check flow behavior, handle exceptions, and validate the results." },
+      { "title": "Deployment and evolution", "desc": "We put the solution into operation and support its evolution, when contracted." }
+    ],
+
+    "faqLabel": "FREQUENTLY ASKED QUESTIONS",
+    "faqTitle": "Before automating your operation.",
+    "faq": [
+      { "q": "What can actually be automated in a company?", "a": "It depends on the processes and tools involved. Repetitive tasks, information transfers, notifications, record-keeping, and administrative flows are common examples. The first step is identifying where there's a real opportunity for improvement." },
+      { "q": "Do I need AI to automate processes?", "a": "No. Many automations work best with simple, predictable rules. AI comes in when there's a real need to interpret language, classify information, or run tasks that benefit from that capability." },
+      { "q": "Does Onda work with n8n and Make?", "a": "Yes. We can use automation platforms like n8n and Make, along with custom integrations through APIs and webhooks. The choice depends on the project." },
+      { "q": "Can you integrate the tools I already use?", "a": "In many cases, yes. Feasibility depends on the APIs, permissions, and technical conditions of the platforms involved." },
+      { "q": "Does Onda build custom AI agents?", "a": "Yes. We can build agents for specific tasks, with controlled access to tools, knowledge bases, and workflows." },
+      { "q": "How much does it cost to implement an automation?", "a": "The investment depends on the number of processes, integrations, complexity, infrastructure, and maintenance requirements. After the diagnosis, we present a proposal with a defined scope and investment." },
+      { "q": "How long does it take to implement a solution?", "a": "It depends on complexity and the number of integrations. The timeline is set after mapping and scoping the project." },
+      { "q": "Does automation replace people?", "a": "The goal is to reduce repetitive tasks and improve the team's operating capacity. Implementation should consider the people, the processes, and the points where human oversight is still needed." },
+      { "q": "Do automations need maintenance after launch?", "a": "Some solutions require ongoing monitoring, integration updates, and error fixes. We can define a maintenance and evolution plan based on the project's needs." }
+    ],
+
+    "ctaLabel": "LET'S SIMPLIFY?",
+    "ctaTitle": "Which processes in your business could work better?",
+    "ctaSub": "Tell us how your operation works, which tasks take up the most time, and where you see room for improvement. We'll look at the context and identify where automation or AI can add value.",
+    "ctaButton": "Identify automation opportunities",
+    "ctaNote": "We start by understanding your business. Then we assess the right solution."
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",
