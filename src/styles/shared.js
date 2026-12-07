@@ -1,10 +1,12 @@
+import { tokensCss } from '../design-system/tokens.js'
+
 // Estilos partilhados por TODAS as páginas — tokens de cor, reset, tipografia
 // base, nav (desktop + hambúrguer mobile), footer, form-grid (ContactForm) e
 // utilitários (.fade-in, .sr-only). Cada página injeta isto + o seu próprio
 // CSS específico via <style dangerouslySetInnerHTML>. Qualquer classe daqui
 // (nav-*, footer-*, form-*, fade-in, sr-only) é contrato partilhado — mudar
 // aqui afeta todas as páginas.
-export const sharedCss = `
+export const sharedCss = tokensCss + `
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap');
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,7 +47,7 @@ export const sharedCss = `
   nav.scrolled {
     background: rgba(8,8,8,0.85);
     backdrop-filter: blur(16px);
-    border-bottom: 0.5px solid var(--border);
+    border-bottom: var(--hairline);
   }
   .nav-logo {
     font-family: 'Space Grotesk', sans-serif;
@@ -60,7 +62,7 @@ export const sharedCss = `
     color: rgba(240,238,232,0.55); text-decoration: none;
     font-size: 1.3rem; font-weight: 400;
     letter-spacing: 0.01em;
-    transition: color 0.2s;
+    transition: color var(--transition-fast);
   }
   .nav-links a:hover { color: var(--offwhite); }
   .nav-cta {
@@ -68,7 +70,7 @@ export const sharedCss = `
     border: 1px solid rgba(255,255,255,0.2);
     color: var(--offwhite);
     padding: 0.55rem 1.4rem;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     font-size: 0.9rem; font-weight: 500;
     cursor: pointer; transition: all 0.25s;
     font-family: 'Inter', sans-serif;
@@ -84,7 +86,7 @@ export const sharedCss = `
   .nav-lang-desktop {
     color: rgba(240,238,232,0.55); text-decoration: none;
     font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
-    transition: color 0.2s;
+    transition: color var(--transition-fast);
   }
   .nav-lang-desktop:hover { color: var(--offwhite); }
 
@@ -99,7 +101,7 @@ export const sharedCss = `
   .mobile-nav-toggle-bar {
     display: block; width: 100%; height: 1.5px;
     background: var(--offwhite); border-radius: 2px;
-    transition: transform 0.2s, opacity 0.2s;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
   }
   .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-toggle-bar:nth-child(1) {
     transform: translateY(6.5px) rotate(45deg);
@@ -124,8 +126,8 @@ export const sharedCss = `
   }
   .mobile-nav-lang {
     color: var(--muted); text-decoration: none; font-size: 0.95rem;
-    letter-spacing: 0.04em; border: 0.5px solid var(--border);
-    padding: 0.5rem 1.25rem; border-radius: 99px;
+    letter-spacing: 0.04em; border: var(--hairline);
+    padding: 0.5rem 1.25rem; border-radius: var(--radius-pill);
   }
 
   /* ── BOTÕES (CTA — qualquer página) ── */
@@ -134,7 +136,7 @@ export const sharedCss = `
     color: var(--black);
     border: 1px solid transparent;
     padding: 0.85rem 2rem;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     font-size: 0.95rem; font-weight: 600;
     cursor: pointer; transition: all 0.25s;
     font-family: 'Space Grotesk', sans-serif;
@@ -151,9 +153,9 @@ export const sharedCss = `
     color: var(--offwhite);
     border: 1px solid var(--border);
     padding: 0.85rem 2rem;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     font-size: 0.95rem; font-weight: 500;
-    cursor: pointer; transition: all 0.2s;
+    cursor: pointer; transition: all var(--transition-fast);
     font-family: 'Space Grotesk', sans-serif;
     text-decoration: none; display: inline-block;
   }
@@ -167,7 +169,7 @@ export const sharedCss = `
     margin-bottom: 1rem;
   }
   .section-title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-size: var(--text-h2);
     font-weight: 700; color: var(--offwhite);
     margin-bottom: 1rem;
   }
@@ -178,14 +180,14 @@ export const sharedCss = `
 
   /* ── COMPARAÇÃO (genérico vs. "o que a Onda constrói"/personalizado) ── */
   .dif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
-  .dif-card { background: var(--card); border-radius: 20px; border: 0.5px solid var(--border); padding: 2rem; }
+  .dif-card { background: var(--card); border-radius: var(--radius-lg); border: var(--hairline); padding: 2rem; }
   .dif-card-title {
     font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600;
     letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
   }
   .dif-items { display: flex; flex-direction: column; gap: 0.75rem; }
   .dif-item {
-    font-size: 0.95rem; padding: 0.75rem 0; border-bottom: 0.5px solid var(--border);
+    font-size: 0.95rem; padding: 0.75rem 0; border-bottom: var(--hairline);
     display: flex; align-items: center; gap: 0.75rem;
   }
   .dif-item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -198,9 +200,9 @@ export const sharedCss = `
   /* ── FAQ (FaqAccordion) ── */
   .faq-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 3rem;
-    border: 0.5px solid var(--border); border-radius: 20px; overflow: hidden;
+    border: var(--hairline); border-radius: var(--radius-lg); overflow: hidden;
   }
-  .faq-item { background: var(--card); padding: 2rem; cursor: pointer; transition: background 0.2s; }
+  .faq-item { background: var(--card); padding: 2rem; cursor: pointer; transition: background var(--transition-fast); }
   .faq-item:hover { background: #151515; }
   .faq-q {
     font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600;
@@ -209,8 +211,8 @@ export const sharedCss = `
   }
   .faq-toggle {
     width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%;
-    border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; color: var(--accent); transition: transform 0.3s;
+    border: var(--hairline); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--accent); transition: transform var(--transition-base);
   }
   .faq-item.open .faq-toggle { transform: rotate(45deg); }
   .faq-a {
@@ -225,17 +227,17 @@ export const sharedCss = `
   .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
   .form-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
   .form-input, .form-select {
-    background: var(--card); border: 0.5px solid var(--border); color: var(--offwhite);
-    padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
-    transition: border-color 0.2s; appearance: none; -webkit-appearance: none;
+    background: var(--card); border: var(--hairline); color: var(--offwhite);
+    padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    transition: border-color var(--transition-fast); appearance: none; -webkit-appearance: none;
   }
   .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); }
   .form-input::placeholder { color: rgba(136,134,128,0.5); }
   .form-select option { background: #111; color: var(--offwhite); }
   .form-submit {
     grid-column: 1 / -1; background: var(--offwhite); color: var(--black); border: none;
-    padding: 1rem 2rem; border-radius: 99px; font-size: 1rem; font-weight: 600;
-    font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: all 0.2s;
+    padding: 1rem 2rem; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: all var(--transition-fast);
     margin-top: 1rem; width: 100%;
   }
   .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
@@ -243,12 +245,12 @@ export const sharedCss = `
 
   /* ── FOOTER ── */
   footer {
-    border-top: 0.5px solid var(--border); padding: 3rem 2.5rem;
+    border-top: var(--hairline); padding: 3rem 2.5rem;
     display: flex; align-items: center; justify-content: space-between;
   }
   .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--offwhite); }
   .footer-links { display: flex; gap: 2rem; list-style: none; }
-  .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color var(--transition-fast); }
   .footer-links a:hover { color: var(--offwhite); }
   .footer-copy { font-size: 0.78rem; color: var(--muted); }
 

@@ -51,7 +51,7 @@ const css = `
     width: 24px; height: 1px; background: rgba(173,212,255,0.4);
   }
   .hero-h1 {
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-size: var(--text-display);
     font-weight: 700;
     color: var(--offwhite);
     margin-bottom: 1.5rem;
@@ -86,7 +86,7 @@ const css = `
 
   /* ── PROBLEM ── */
 /* ── PROBLEM ── */
-  #problema { border-top: 0.5px solid var(--border); }
+  #problema { border-top: var(--hairline); }
   .prob-scroll-track { height: 160vh; position: relative; }
   .prob-sticky {
     position: sticky; top: 0; height: 100vh;
@@ -113,11 +113,11 @@ const css = `
   .prob-row {
     display: grid; grid-template-columns: 3rem 1fr;
     gap: 1.5rem; align-items: baseline;
-    padding: 1.1rem 0; border-bottom: 0.5px solid var(--border);
+    padding: 1.1rem 0; border-bottom: var(--hairline);
     opacity: 0; transform: translateX(32px);
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
-  .prob-row:first-child { border-top: 0.5px solid var(--border); }
+  .prob-row:first-child { border-top: var(--hairline); }
   .prob-row.vis { opacity: 1; transform: translateX(0); }
   .prob-row-num {
     font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 600;
@@ -144,11 +144,11 @@ const css = `
   }
 
  /* ── PLANOS ── */
-  #planos { border-top: 0.5px solid var(--border); padding: 7rem 2.5rem; }
+  #planos { border-top: var(--hairline); padding: 7rem 2.5rem; }
   .planos-hero { margin-bottom: 5rem; }
   .planos-hero-title {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-size: var(--text-display);
     font-weight: 700; line-height: 1.05;
     letter-spacing: -0.03em; color: var(--offwhite);
     max-width: 700px; margin-bottom: 1.5rem;
@@ -168,7 +168,7 @@ const css = `
 .plano-box {
     background: #080808;
     border: 1.5px solid rgba(255,255,255,0.18);
-    border-radius: 16px;
+    border-radius: var(--radius-md);
     padding: 0;
     display: flex; flex-direction: column;
     position: relative; overflow: hidden;
@@ -176,7 +176,7 @@ const css = `
   }
   .pb-track {
     position: absolute; inset: 0;
-    overflow: hidden; border-radius: 16px;
+    overflow: hidden; border-radius: var(--radius-md);
     pointer-events: none; z-index: 0;
   }
  .pb-glow {
@@ -265,7 +265,7 @@ const css = `
   }
   
   /* ── MÉTODO ── */
-  #metodo { border-top: 0.5px solid var(--border); }
+  #metodo { border-top: var(--hairline); }
   .metodo-steps {
     display: grid; grid-template-columns: repeat(4,1fr);
     gap: 0; margin-top: 4rem; position: relative;
@@ -278,7 +278,7 @@ const css = `
   .metodo-step { padding: 0 2rem 0 0; position: relative; }
   .step-num {
     width: 3.5rem; height: 3.5rem; border-radius: 50%;
-    background: var(--card); border: 0.5px solid var(--border);
+    background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
     font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700;
     color: var(--accent); margin-bottom: 1.5rem; position: relative; z-index: 1;
@@ -289,35 +289,35 @@ const css = `
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
 
   /* ── DIFERENCIAL (secção embutida na Home — classes .dif-* partilhadas, ver src/styles/shared.js) ── */
-  #diferencial { border-top: 0.5px solid var(--border); }
+  #diferencial { border-top: var(--hairline); }
 
   /* ── CREATIVE ── */
-  #creative { border-top: 0.5px solid var(--border); }
+  #creative { border-top: var(--hairline); }
   .creative-inner {
-    background: var(--card); border: 0.5px solid var(--border); border-radius: 24px; padding: 4rem;
+    background: var(--card); border: var(--hairline); border-radius: 24px; padding: 4rem;
     display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
   }
   .creative-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   .tag {
-    background: rgba(255,255,255,0.05); border: 0.5px solid var(--border); color: var(--muted);
+    background: rgba(255,255,255,0.05); border: var(--hairline); color: var(--muted);
     padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.8rem;
   }
 
   /* ── FAQ (secção embutida na Home — classes .faq-* partilhadas, ver src/styles/shared.js) ── */
-  #faq { border-top: 0.5px solid var(--border); }
+  #faq { border-top: var(--hairline); }
 
   /* ── CTA FINAL ── */
-  #cta-final { border-top: 0.5px solid var(--border); text-align: center; }
+  #cta-final { border-top: var(--hairline); text-align: center; }
   .cta-final-inner { max-width: 680px; margin: 0 auto; }
   .cta-wave-big { font-size: 5rem; line-height: 1; margin-bottom: 1rem; }
 
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
-  #contacto { border-top: 0.5px solid var(--border); }
+  #contacto { border-top: var(--hairline); }
 
   /* ── MANIFESTO ── */
   #manifesto {
     min-height: 100vh;
-    border-top: 0.5px solid var(--border);
+    border-top: var(--hairline);
     display: grid;
     grid-template-columns: 1fr 1.8fr;
     position: relative;

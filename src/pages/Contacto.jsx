@@ -15,7 +15,7 @@ const css = `
   .contacto-h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 0.75rem 0 1rem; }
   .contacto-sub { max-width: 640px; color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 3rem; }
   .contacto-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 4rem; }
-  .contacto-step { background: var(--card); border: 0.5px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+  .contacto-step { background: var(--card); border: var(--hairline); border-radius: var(--radius-md); padding: 1.5rem; }
   .contacto-step-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; color: var(--accent, inherit); opacity: 0.6; }
   .contacto-step h3 { margin: 0.5rem 0 0.4rem; font-size: 1rem; }
   .contacto-step p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
