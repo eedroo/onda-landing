@@ -178,24 +178,27 @@ export const sharedCss = tokensCss + `
     max-width: 520px; line-height: 1.7;
   }
 
-  /* ── COMPARAÇÃO (genérico vs. "o que a Onda constrói"/personalizado) ── */
-  .dif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
-  .dif-card { background: var(--card); border-radius: var(--radius-lg); border: var(--hairline); padding: 2rem; }
-  .dif-card-title {
+  /* ── COMPARAÇÃO (genérico vs. "o que a Onda constrói"/personalizado) ──
+     Editorial, sem caixas: duas colunas tipográficas separadas por uma
+     linha fina — ver nota em ComparisonSection.jsx. */
+  .comparison-columns {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: var(--space-2xl); margin-top: var(--space-2xl); align-items: start;
+  }
+  .comparison-divider { width: 0.5px; background: var(--border); align-self: stretch; }
+  .comparison-col-title {
     font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600;
-    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-lg);
   }
-  .dif-items { display: flex; flex-direction: column; gap: 0.75rem; }
-  .dif-item {
-    font-size: 0.95rem; padding: 0.75rem 0; border-bottom: var(--hairline);
-    display: flex; align-items: center; gap: 0.75rem;
+  .comparison-col-title-generic { color: var(--muted); }
+  .comparison-col-title-custom { color: var(--accent); }
+  .comparison-items { display: flex; flex-direction: column; }
+  .comparison-item {
+    padding: var(--space-sm) 0; border-bottom: var(--hairline);
   }
-  .dif-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .dif-item.strike { color: var(--muted); text-decoration: line-through; }
-  .dif-item.highlight { color: var(--offwhite); }
-  .dif-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
-  .dif-dot.gray { background: var(--border); }
-  .dif-dot.blue { background: var(--accent); }
+  .comparison-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .comparison-item-generic { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
+  .comparison-item-custom { color: var(--offwhite); font-size: 1.15rem; font-family: 'Space Grotesk', sans-serif; }
 
   /* ── FAQ (FaqAccordion) ── */
   .faq-grid {
@@ -287,7 +290,8 @@ export const sharedCss = tokensCss + `
     footer { flex-direction: column; gap: 2rem; text-align: center; }
     .footer-links { flex-wrap: wrap; justify-content: center; }
     section { padding: 5rem 1.5rem; }
-    .dif-grid { grid-template-columns: 1fr; }
+    .comparison-columns { grid-template-columns: 1fr; }
+    .comparison-divider { width: 100%; height: 0.5px; }
     .faq-grid { grid-template-columns: 1fr; }
   }
 

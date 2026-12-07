@@ -17,6 +17,16 @@ import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 const css = `
   .sw-hero { padding-top: 8rem; }
   .sw-hero-inner { max-width: 820px; }
+  /* Sprint 2.5 (Etapa D): gesto tipográfico discreto — regra fina antes do
+     eyebrow, mesmo padrão do .hero-eyebrow::before da Home, para dar mais
+     presença ao hero sem recorrer a 3D (que a própria copy desta página
+     diz ser usado "com intenção, sem excesso"). */
+  .sw-hero-eyebrow {
+    display: flex; align-items: center; gap: var(--space-sm);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+  }
+  .sw-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
   .sw-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .sw-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
 
@@ -29,11 +39,20 @@ const css = `
   .sw-problem-item:first-child { border-top: var(--hairline); }
   .sw-problem-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 0.6rem; flex-shrink: 0; }
 
+  /* Sprint 2.5 (Etapa D): lista editorial numerada em vez de cartões com
+     fundo — mesma linguagem visual do Método da Home, ver ProcessSteps. */
   #sw-sistemas { border-top: var(--hairline); }
-  .sw-systems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
-  .sw-system-card { background: var(--card); border: var(--hairline); border-radius: var(--radius-md); padding: 1.75rem; }
-  .sw-system-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
-  .sw-system-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .sw-systems-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .sw-system-item { padding: 0 1.5rem 0 0; }
+  .sw-system-num {
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--card); border: var(--hairline);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 1.25rem;
+  }
+  .sw-system-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .sw-system-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   .sw-finance-note { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
 
   #sw-modulos { border-top: var(--hairline); }
@@ -61,7 +80,7 @@ const css = `
   #sw-cta { border-top: var(--hairline); text-align: center; }
 
   @media (max-width: 900px) {
-    .sw-systems-grid, .sw-process-list { grid-template-columns: 1fr; }
+    .sw-systems-list, .sw-process-list { grid-template-columns: 1fr; }
     .sw-modules-list { grid-template-columns: 1fr; }
   }
 `;
@@ -98,7 +117,7 @@ export default function Software() {
 
       <section className="sw-hero">
         <div className="sw-hero-inner">
-          <p className="section-label">{t('softwarePage.eyebrow')}</p>
+          <p className="sw-hero-eyebrow">{t('softwarePage.eyebrow')}</p>
           <h1>{t('softwarePage.h1')}</h1>
           <p className="sw-hero-sub">{t('softwarePage.sub')}</p>
           <Button variant="primary" href={contactoPath}>{t('softwarePage.ctaPrimary')}</Button>
@@ -116,14 +135,14 @@ export default function Software() {
 
       <section id="sw-sistemas">
         <SectionHeading label={t('softwarePage.systemsLabel')} title={t('softwarePage.systemsTitle')} />
-        <div className="sw-systems-grid fade-in">
-          {systems.map((s, i) => (
-            <div key={i} className="sw-system-card">
-              <div className="sw-system-name">{s.name}</div>
-              <div className="sw-system-desc">{s.desc}</div>
-            </div>
-          ))}
-        </div>
+        <ProcessSteps
+          items={systems.map((s) => ({ title: s.name, desc: s.desc }))}
+          listClassName="sw-systems-list"
+          stepClassName="sw-system-item"
+          numClassName="sw-system-num"
+          titleClassName="sw-system-name"
+          descClassName="sw-system-desc"
+        />
         <p className="sw-finance-note">{t('softwarePage.systemsFinanceNote')}</p>
       </section>
 
