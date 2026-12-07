@@ -9,7 +9,7 @@ import ProcessSteps from "../components/sections/ProcessSteps.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
-import { NAV_ANCHOR_ITEMS, anchorPath, pathFor, otherLangPath } from "../routes.js";
+import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
 import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 
@@ -152,7 +152,7 @@ export default function Automacao() {
   const navScrolled = useNavScroll();
   useFadeIn();
 
-  const navItems = NAV_ANCHOR_ITEMS.map((item) => ({ path: anchorPath(item.anchor, false, lang), label: t(item.labelKey) }));
+  const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
 
   const problems = t('automacaoPage.problems');

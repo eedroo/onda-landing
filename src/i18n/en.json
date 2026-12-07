@@ -6,7 +6,8 @@
     "faq": "FAQ",
     "contacto": "Contact",
     "agendar": "Book a meeting",
-    "ctaContacto": "Talk to Onda"
+    "ctaContacto": "Talk to Onda",
+    "creative": "Creative.Onda"
   },
   "footer": {
     "sobre": "About",
@@ -41,6 +42,18 @@
     "automacaoIa": {
       "title": "Business Automation & AI Solutions | Onda",
       "description": "We automate processes, integrate systems and develop AI solutions that help businesses operate more efficiently."
+    },
+    "sobre": {
+      "title": "About Onda | Strategy, Technology & Digital Solutions",
+      "description": "Meet Onda, a digital solutions studio combining strategy, technology and creativity to transform businesses."
+    },
+    "solutions": {
+      "title": "Digital Solutions for Businesses | Onda",
+      "description": "Discover Onda's solutions in websites, custom software, automation and artificial intelligence for businesses."
+    },
+    "creative": {
+      "title": "Creative.Onda | Branding, Creative Direction & Communication",
+      "description": "Meet Creative.Onda, a division dedicated to branding, creative direction and visual experiences for brands."
     }
   },
   "contactForm": {
@@ -424,6 +437,144 @@
     "ctaSub": "Tell us how your operation works, which tasks take up the most time, and where you see room for improvement. We'll look at the context and identify where automation or AI can add value.",
     "ctaButton": "Identify automation opportunities",
     "ctaNote": "We start by understanding your business. Then we assess the right solution."
+  },
+  "sobrePage": {
+    "eyebrow": "ABOUT ONDA",
+    "h1": "We think, structure and build the digital.",
+    "sub": "Onda is a digital solutions studio combining strategy, technology and creativity to transform how businesses operate.",
+
+    "whoLabel": "ONDA",
+    "whoTitle": "More than delivering projects, we work to understand what needs to change.",
+    "whoText1": "Onda works at the intersection of business, technology and creativity.",
+    "whoText2": "We believe the best solutions don't start with tools or trends. They start with understanding each company's challenges, processes and opportunities.",
+    "whoText3": "From there, we design and build digital structures that respond to real needs.",
+
+    "visionLabel": "OUR VISION",
+    "visionTitle": "Technology should adapt to the business, not the other way around.",
+    "visionText1": "Many companies end up adapting their processes to the limitations of the tools they use.",
+    "visionText2": "We believe in a different approach: first understand how the business works, then build or integrate the technology that best responds to its needs.",
+    "visionText3": "The goal isn't to add more tools. It's to create simpler, more connected, more functional structures.",
+
+    "thinkLabel": "HOW WE THINK",
+    "thinkTitle": "Four principles that guide every project.",
+    "think": [
+      { "title": "Clarity before complexity", "desc": "A good solution should make the business clearer to run, not more complicated." },
+      { "title": "Strategy before execution", "desc": "Before building, we need to understand the problem and define the expected outcome." },
+      { "title": "Technology with intent", "desc": "Every tool, integration or feature should serve a concrete purpose." },
+      { "title": "Continuous evolution", "desc": "Solutions should be able to keep up with change and growth." }
+    ],
+
+    "philosophyLabel": "WHAT GUIDES US",
+    "philosophyTitle": "Fewer tools. More structure.",
+    "philosophyItems": ["Simplify processes.", "Connect systems.", "Build solutions that evolve."],
+
+    "areasLabel": "OUR AREAS",
+    "areasTitle": "Three capabilities, one way of working.",
+    "areas": [
+      { "name": "Websites", "desc": "Digital presence built with intent.", "routeKey": "websites" },
+      { "name": "Software", "desc": "Systems that adapt to how the business works.", "routeKey": "software" },
+      { "name": "Automation & AI", "desc": "Less manual work, more operating capacity.", "routeKey": "automacao-ia" }
+    ],
+    "creativeNote": "Creative.Onda complements these capabilities through branding, creative direction and visual communication production.",
+    "creativeLink": "Meet Creative.Onda",
+
+    "ctaTitle": "Got a challenge that deserves a different approach?",
+    "ctaSub": "Let's understand the context and figure out how we can help.",
+    "ctaButton": "Talk to Onda"
+  },
+  "solucoesPage": {
+    "eyebrow": "ONDA SOLUTIONS",
+    "h1": "Technology and structure to move your business forward.",
+    "sub": "We build websites, software and automation systems that help businesses improve their digital presence, organize operations and work smarter.",
+    "ctaPrimary": "Talk to Onda",
+
+    "approachLabel": "SOLUTIONS BUILT AROUND THE BUSINESS",
+    "approachTitle": "We don't start with the tools. We start with what needs to work better.",
+    "approachSub": "Every business faces different challenges. That's why, before choosing a technology or building a solution, we work to understand the processes, goals and real needs of the business.",
+    "approach": [
+      { "title": "Understand", "desc": "We learn the context, identify needs and spot opportunities for improvement." },
+      { "title": "Structure", "desc": "We define the solution, the architecture and the right tools for the problem." },
+      { "title": "Build", "desc": "We build, deploy and support systems designed to evolve with the business." }
+    ],
+
+    "solutionsLabel": "WHAT WE DO",
+    "solutionsTitle": "Three capabilities. One goal: make the business work better.",
+    "solutions": [
+      {
+        "name": "Websites & Digital Platforms",
+        "headline": "A digital presence built with intent.",
+        "desc": "We build websites, landing pages, online stores and digital platforms that combine strategy, design and technology.",
+        "items": ["Institutional websites", "Landing pages", "E-commerce", "Digital platforms", "Custom digital experiences"],
+        "cta": "Explore Websites",
+        "routeKey": "websites"
+      },
+      {
+        "name": "Management Software",
+        "headline": "Systems that adapt to how your business works.",
+        "desc": "We build custom software to organize processes, centralize information and structure business operations.",
+        "items": ["Management systems", "Client portals", "Operational platforms", "Booking systems", "Dashboards and internal tools"],
+        "cta": "Explore Software",
+        "routeKey": "software"
+      },
+      {
+        "name": "Automation & Artificial Intelligence",
+        "headline": "Less manual work. More operating capacity.",
+        "desc": "We connect tools, automate processes and build AI solutions applied to the real needs of businesses.",
+        "items": ["Process automation", "System integration", "AI agents", "Intelligent workflows", "Information processing"],
+        "cta": "Explore Automation & AI",
+        "routeKey": "automacao-ia"
+      }
+    ],
+
+    "chooseLabel": "WHERE TO START?",
+    "chooseTitle": "The starting point depends on what needs to improve.",
+    "choose": [
+      { "q": "Need to improve your digital presence?", "a": "It may make sense to start with a website or a digital platform." },
+      { "q": "Need to better organize how the business runs?", "a": "A custom software system can help centralize processes and information." },
+      { "q": "Need to cut manual work and connect your tools?", "a": "Automation and AI can improve your workflows." }
+    ],
+    "chooseNote": "Some projects combine more than one of these capabilities. The right solution is defined by the context and goals of the business.",
+    "chooseCta": "Talk to Onda",
+
+    "processLabel": "HOW WE WORK",
+    "processTitle": "From need to solution.",
+    "process": [
+      { "title": "Discovery", "desc": "We understand the business and its goals." },
+      { "title": "Diagnosis", "desc": "We identify problems and opportunities." },
+      { "title": "Architecture", "desc": "We define the solution and the technical approach." },
+      { "title": "Development", "desc": "We build the agreed solution." },
+      { "title": "Deployment", "desc": "We test and put the system into operation." },
+      { "title": "Evolution", "desc": "We support improvements and maintenance, when contracted." }
+    ],
+
+    "ctaTitle": "Let's figure out what your business needs.",
+    "ctaSub": "Tell us the challenge you want to solve. We'll understand the context and identify the right approach.",
+    "ctaButton": "Talk to Onda"
+  },
+  "creativePage": {
+    "eyebrow": "CREATIVE BY ONDA",
+    "h1": "Ideas with direction. Brands with expression.",
+    "sub": "A division dedicated to building identities, narratives and visual experiences that help brands build a presence of their own.",
+    "ctaPrimary": "Talk about a project",
+
+    "approachTitle": "Creativity starts with an idea, but it gains strength with direction.",
+    "approachText": "Creative.Onda combines strategic thinking and visual expression to develop projects with identity, intent and consistency.",
+
+    "areasLabel": "CREATIVE AREAS",
+    "areasTitle": "Four ways to shape an idea.",
+    "areas": [
+      { "name": "Identity", "items": ["Branding", "Visual identity", "Graphic systems", "Art direction"] },
+      { "name": "Content", "items": ["Photography", "Video", "Editorial production", "Brand content"] },
+      { "name": "Campaigns", "items": ["Creative concept", "Campaign direction", "Visual communication", "Asset production"] },
+      { "name": "Experiences", "items": ["Creative direction for events", "Brand experiences", "Special projects", "Installations and activations, where applicable"] }
+    ],
+
+    "relationLabel": "RELATIONSHIP WITH ONDA",
+    "relationTitle": "Creativity and technology can move in the same direction.",
+    "relationText": "Creative.Onda works as a complementary division, bringing creative thinking, digital development and technology together when a project benefits from that combination.",
+
+    "ctaTitle": "Let's give shape to your next idea.",
+    "ctaButton": "Talk about a project"
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",

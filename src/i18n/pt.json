@@ -1,16 +1,17 @@
 {
   "nav": {
-    "sobre": "Sobre nós",
-    "solutions": "Solutions",
+    "sobre": "Sobre",
+    "solutions": "Soluções",
     "metodo": "Método",
     "faq": "FAQ",
     "contacto": "Contacto",
     "agendar": "Agendar reunião",
-    "ctaContacto": "Falar com a Onda"
+    "ctaContacto": "Falar com a Onda",
+    "creative": "Creative.Onda"
   },
   "footer": {
-    "sobre": "Sobre nós",
-    "solutions": "Solutions",
+    "sobre": "Sobre",
+    "solutions": "Soluções",
     "metodo": "Método",
     "creative": "Creative.Onda",
     "contacto": "Contacto",
@@ -41,6 +42,18 @@
     "automacaoIa": {
       "title": "Automação e Inteligência Artificial para Empresas | Onda",
       "description": "Automatizamos processos, integramos sistemas e desenvolvemos soluções de inteligência artificial para ajudar empresas a trabalhar de forma mais eficiente."
+    },
+    "sobre": {
+      "title": "Sobre a Onda | Estratégia, Tecnologia e Soluções Digitais",
+      "description": "Conheça a Onda, uma estrutura de soluções digitais que combina estratégia, tecnologia e criatividade para transformar negócios."
+    },
+    "solutions": {
+      "title": "Soluções Digitais para Empresas | Onda",
+      "description": "Descubra as soluções da Onda em websites, software personalizado, automação e inteligência artificial para empresas."
+    },
+    "creative": {
+      "title": "Creative.Onda | Branding, Direção Criativa e Comunicação",
+      "description": "Conheça a Creative.Onda, divisão dedicada a branding, direção criativa e experiências visuais para marcas."
     }
   },
   "contactForm": {
@@ -424,6 +437,144 @@
     "ctaSub": "Conte-nos como funciona a sua operação, quais são as tarefas que consomem mais tempo e onde sente que existem oportunidades de melhoria. Vamos analisar o contexto e perceber onde a automação ou a inteligência artificial podem acrescentar valor.",
     "ctaButton": "Identificar oportunidades de automação",
     "ctaNote": "Começamos por compreender o seu negócio. Depois avaliamos a solução mais adequada."
+  },
+  "sobrePage": {
+    "eyebrow": "ABOUT ONDA",
+    "h1": "Pensamos, estruturamos e construímos o digital.",
+    "sub": "A Onda é uma estrutura de soluções digitais que combina estratégia, tecnologia e criatividade para transformar a forma como os negócios funcionam.",
+
+    "whoLabel": "A ONDA",
+    "whoTitle": "Mais do que executar projetos, procuramos compreender o que precisa de ser transformado.",
+    "whoText1": "A Onda trabalha na interseção entre negócio, tecnologia e criatividade.",
+    "whoText2": "Acreditamos que as melhores soluções não começam com ferramentas ou tendências. Começam com a compreensão dos desafios, dos processos e das oportunidades de cada empresa.",
+    "whoText3": "A partir daí, desenhamos e desenvolvemos estruturas digitais que respondem a necessidades concretas.",
+
+    "visionLabel": "A NOSSA VISÃO",
+    "visionTitle": "A tecnologia deve adaptar-se ao negócio, não o contrário.",
+    "visionText1": "Muitas empresas acabam por adaptar os seus processos às limitações das ferramentas que utilizam.",
+    "visionText2": "Acreditamos numa abordagem diferente: compreender primeiro como o negócio funciona e, depois, construir ou integrar a tecnologia que melhor responde às suas necessidades.",
+    "visionText3": "O objetivo não é adicionar mais ferramentas. É criar estruturas mais simples, conectadas e funcionais.",
+
+    "thinkLabel": "COMO PENSAMOS",
+    "thinkTitle": "Quatro princípios que orientam cada projeto.",
+    "think": [
+      { "title": "Clareza antes da complexidade", "desc": "Uma boa solução deve tornar o funcionamento do negócio mais claro, não mais complicado." },
+      { "title": "Estratégia antes da execução", "desc": "Antes de desenvolver, precisamos de compreender o problema e definir o resultado esperado." },
+      { "title": "Tecnologia com intenção", "desc": "Cada ferramenta, integração ou funcionalidade deve ter uma função concreta." },
+      { "title": "Evolução contínua", "desc": "As soluções devem poder acompanhar as mudanças e o crescimento das empresas." }
+    ],
+
+    "philosophyLabel": "O QUE NOS ORIENTA",
+    "philosophyTitle": "Menos ferramentas. Mais estrutura.",
+    "philosophyItems": ["Simplificar processos.", "Conectar sistemas.", "Criar soluções que evoluem."],
+
+    "areasLabel": "AS NOSSAS ÁREAS",
+    "areasTitle": "Três capacidades, uma forma de trabalhar.",
+    "areas": [
+      { "name": "Websites", "desc": "Presença digital construída com intenção.", "routeKey": "websites" },
+      { "name": "Software", "desc": "Sistemas que se adaptam à forma como a empresa trabalha.", "routeKey": "software" },
+      { "name": "Automação & IA", "desc": "Menos tarefas manuais, mais capacidade operacional.", "routeKey": "automacao-ia" }
+    ],
+    "creativeNote": "A Creative.Onda complementa estas capacidades através de branding, direção criativa e produção de comunicação visual.",
+    "creativeLink": "Conhecer a Creative.Onda",
+
+    "ctaTitle": "Tem um desafio que merece uma abordagem diferente?",
+    "ctaSub": "Vamos compreender o contexto e descobrir como podemos ajudar.",
+    "ctaButton": "Falar com a Onda"
+  },
+  "solucoesPage": {
+    "eyebrow": "ONDA SOLUTIONS",
+    "h1": "Tecnologia e estrutura para fazer o seu negócio avançar.",
+    "sub": "Desenvolvemos websites, software e sistemas de automação que ajudam empresas a melhorar a sua presença digital, organizar operações e trabalhar de forma mais inteligente.",
+    "ctaPrimary": "Falar com a Onda",
+
+    "approachLabel": "SOLUÇÕES PENSADAS PARA O NEGÓCIO",
+    "approachTitle": "Não começamos pelas ferramentas. Começamos pelo que precisa de funcionar melhor.",
+    "approachSub": "Cada empresa tem desafios diferentes. Por isso, antes de escolher uma tecnologia ou desenvolver uma solução, procuramos compreender os processos, os objetivos e as necessidades reais do negócio.",
+    "approach": [
+      { "title": "Compreender", "desc": "Entendemos o contexto, identificamos necessidades e reconhecemos oportunidades de melhoria." },
+      { "title": "Estruturar", "desc": "Definimos a solução, a arquitetura e as ferramentas adequadas ao problema." },
+      { "title": "Desenvolver", "desc": "Construímos, implementamos e acompanhamos sistemas preparados para evoluir com o negócio." }
+    ],
+
+    "solutionsLabel": "O QUE FAZEMOS",
+    "solutionsTitle": "Três capacidades. Um objetivo: fazer o negócio funcionar melhor.",
+    "solutions": [
+      {
+        "name": "Websites & Plataformas Digitais",
+        "headline": "Uma presença digital construída com intenção.",
+        "desc": "Desenvolvemos websites, landing pages, lojas online e plataformas digitais que combinam estratégia, design e tecnologia.",
+        "items": ["Websites institucionais", "Landing pages", "E-commerce", "Plataformas digitais", "Experiências digitais personalizadas"],
+        "cta": "Explorar Websites",
+        "routeKey": "websites"
+      },
+      {
+        "name": "Software de Gestão",
+        "headline": "Sistemas que se adaptam à forma como a sua empresa trabalha.",
+        "desc": "Desenvolvemos software personalizado para organizar processos, centralizar informação e estruturar operações empresariais.",
+        "items": ["Sistemas de gestão", "Portais de clientes", "Plataformas operacionais", "Sistemas de reservas", "Dashboards e ferramentas internas"],
+        "cta": "Explorar Software",
+        "routeKey": "software"
+      },
+      {
+        "name": "Automação & Inteligência Artificial",
+        "headline": "Menos tarefas manuais. Mais capacidade operacional.",
+        "desc": "Conectamos ferramentas, automatizamos processos e desenvolvemos soluções de inteligência artificial aplicadas às necessidades reais das empresas.",
+        "items": ["Automação de processos", "Integração de sistemas", "Agentes de IA", "Workflows inteligentes", "Processamento de informação"],
+        "cta": "Explorar Automação & IA",
+        "routeKey": "automacao-ia"
+      }
+    ],
+
+    "chooseLabel": "POR ONDE COMEÇAR?",
+    "chooseTitle": "O ponto de partida depende do que precisa de melhorar.",
+    "choose": [
+      { "q": "Precisa de melhorar a sua presença digital?", "a": "Pode fazer sentido começar por um website ou uma plataforma digital." },
+      { "q": "Precisa de organizar melhor a operação da empresa?", "a": "Um sistema de software personalizado pode ajudar a centralizar processos e informação." },
+      { "q": "Precisa de reduzir tarefas manuais e conectar ferramentas?", "a": "A automação e a inteligência artificial podem melhorar os fluxos de trabalho." }
+    ],
+    "chooseNote": "Alguns projetos combinam mais do que uma destas capacidades. A solução é definida de acordo com o contexto e os objetivos do negócio.",
+    "chooseCta": "Falar com a Onda",
+
+    "processLabel": "COMO TRABALHAMOS",
+    "processTitle": "Da necessidade à solução.",
+    "process": [
+      { "title": "Descoberta", "desc": "Compreendemos o negócio e os seus objetivos." },
+      { "title": "Diagnóstico", "desc": "Identificamos problemas e oportunidades." },
+      { "title": "Arquitetura", "desc": "Definimos a solução e a abordagem técnica." },
+      { "title": "Desenvolvimento", "desc": "Construímos a solução acordada." },
+      { "title": "Implementação", "desc": "Testamos e colocamos o sistema em funcionamento." },
+      { "title": "Evolução", "desc": "Acompanhamos melhorias e manutenção quando contratadas." }
+    ],
+
+    "ctaTitle": "Vamos perceber o que o seu negócio precisa.",
+    "ctaSub": "Conte-nos o desafio que pretende resolver. Vamos compreender o contexto e identificar a abordagem mais adequada.",
+    "ctaButton": "Falar com a Onda"
+  },
+  "creativePage": {
+    "eyebrow": "CREATIVE BY ONDA",
+    "h1": "Ideias com direção. Marcas com expressão.",
+    "sub": "Uma divisão dedicada à criação de identidades, narrativas e experiências visuais que ajudam marcas a construir uma presença própria.",
+    "ctaPrimary": "Falar sobre um projeto",
+
+    "approachTitle": "A criatividade começa com uma ideia, mas ganha força com direção.",
+    "approachText": "A Creative.Onda combina pensamento estratégico e expressão visual para desenvolver projetos com identidade, intenção e coerência.",
+
+    "areasLabel": "ÁREAS CRIATIVAS",
+    "areasTitle": "Quatro formas de dar forma a uma ideia.",
+    "areas": [
+      { "name": "Identidade", "items": ["Branding", "Identidade visual", "Sistemas gráficos", "Direção de arte"] },
+      { "name": "Conteúdo", "items": ["Fotografia", "Vídeo", "Produção editorial", "Conteúdo de marca"] },
+      { "name": "Campanhas", "items": ["Conceito criativo", "Direção de campanha", "Comunicação visual", "Desenvolvimento de peças"] },
+      { "name": "Experiências", "items": ["Direção criativa de eventos", "Experiências de marca", "Projetos especiais", "Instalações e ativações, quando aplicável"] }
+    ],
+
+    "relationLabel": "RELAÇÃO COM A ONDA",
+    "relationTitle": "Criatividade e tecnologia podem trabalhar na mesma direção.",
+    "relationText": "A Creative.Onda funciona como uma divisão complementar, permitindo integrar pensamento criativo, desenvolvimento digital e tecnologia quando um projeto beneficia dessa combinação.",
+
+    "ctaTitle": "Vamos dar forma à sua próxima ideia.",
+    "ctaButton": "Falar sobre um projeto"
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

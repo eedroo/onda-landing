@@ -201,6 +201,48 @@ async function main() {
     routePath: pathFor('automacao-ia', 'en'), minTextLength: 2000, label: en.seo.automacaoIa.title,
   })
 
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('solutions', 'pt')),
+    head: buildHead({ title: pt.seo.solutions.title, description: pt.seo.solutions.description, canonicalPath: pathFor('solutions', 'pt'), altPath: otherLangPath('solutions', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('solutions', 'pt'), minTextLength: 2000, label: pt.seo.solutions.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('solutions', 'en')),
+    head: buildHead({ title: en.seo.solutions.title, description: en.seo.solutions.description, canonicalPath: pathFor('solutions', 'en'), altPath: otherLangPath('solutions', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('solutions', 'en'), minTextLength: 2000, label: en.seo.solutions.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('sobre', 'pt')),
+    head: buildHead({ title: pt.seo.sobre.title, description: pt.seo.sobre.description, canonicalPath: pathFor('sobre', 'pt'), altPath: otherLangPath('sobre', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('sobre', 'pt'), minTextLength: 1500, label: pt.seo.sobre.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('sobre', 'en')),
+    head: buildHead({ title: en.seo.sobre.title, description: en.seo.sobre.description, canonicalPath: pathFor('sobre', 'en'), altPath: otherLangPath('sobre', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('sobre', 'en'), minTextLength: 1500, label: en.seo.sobre.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('creative', 'pt')),
+    head: buildHead({ title: pt.seo.creative.title, description: pt.seo.creative.description, canonicalPath: pathFor('creative', 'pt'), altPath: otherLangPath('creative', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('creative', 'pt'), minTextLength: 1200, label: pt.seo.creative.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('creative', 'en')),
+    head: buildHead({ title: en.seo.creative.title, description: en.seo.creative.description, canonicalPath: pathFor('creative', 'en'), altPath: otherLangPath('creative', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('creative', 'en'), minTextLength: 1200, label: en.seo.creative.title,
+  })
+
   const appHtml404 = renderApp('/__prerender_404_probe__')
 
   // 404 — ficheiro especial que a Vercel serve automaticamente, com

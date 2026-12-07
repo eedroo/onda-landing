@@ -15,16 +15,22 @@
 // `labelKey` referencia uma chave nos dicionários de i18n (src/i18n/*.json).
 
 export const routes = [
-  { key: 'home', path: '/', enPath: '/en/', labelKey: 'nav.home', enabled: true },
+  // `inNav: false` aqui — a Home já tem o seu próprio link via logo, não
+  // precisa de se repetir na lista de nav.
+  { key: 'home', path: '/', enPath: '/en/', labelKey: 'nav.home', enabled: true, inNav: false },
   { key: 'agendar', path: '/agendar', enPath: null, labelKey: 'nav.agendar', enabled: true, inNav: false },
 
-  // Sprint 2 — páginas comerciais. /solucoes (EN: /solutions) é a página
-  // hub (visão geral), as ofertas vivem em rotas de topo (venda direta),
-  // software-gestao fica aninhada sob /solucoes (conteúdo de consideração,
-  // não comercial — ver proposta do Sprint 2 para a distinção).
-  { key: 'contacto', path: '/contacto', enPath: '/en/contact', labelKey: 'nav.contacto', enabled: true },
-  { key: 'sobre', path: '/sobre', enPath: null, labelKey: 'nav.sobre', enabled: false },
-  { key: 'solutions', path: '/solucoes', enPath: '/en/solutions', labelKey: 'nav.solutions', enabled: false },
+  // Sprint 5 — arquitetura institucional. /sobre e /solucoes entram na nav
+  // principal (ver navRoutes()); /contacto continua fora dela porque já
+  // tem destaque próprio como CTA do Header (duplicá-la na lista de links
+  // seria redundante, não acrescenta descoberta).
+  { key: 'contacto', path: '/contacto', enPath: '/en/contact', labelKey: 'nav.contacto', enabled: true, inNav: false },
+  { key: 'sobre', path: '/sobre', enPath: '/en/about', labelKey: 'nav.sobre', enabled: true },
+  { key: 'solutions', path: '/solucoes', enPath: '/en/solutions', labelKey: 'nav.solutions', enabled: true },
+
+  // As 3 páginas comerciais ficam fora da nav principal de propósito — são
+  // descobertas através do hub /solucoes, não como itens de topo (decisão
+  // explícita do Sprint 5).
   { key: 'websites', path: '/websites', enPath: '/en/websites', labelKey: 'nav.websites', enabled: true, inNav: false },
   { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: true, inNav: false },
   { key: 'automacao-ia', path: '/automacao-ia', enPath: '/en/automation-ai', labelKey: 'nav.automacaoIa', enabled: true, inNav: false },
@@ -33,7 +39,10 @@ export const routes = [
   { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: null, labelKey: 'nav.projetoHedroCasa', enabled: false },
   { key: 'projeto-diego', path: '/projetos/diego', enPath: null, labelKey: 'nav.projetoDiego', enabled: false },
   { key: 'insights', path: '/insights', enPath: null, labelKey: 'nav.insights', enabled: false },
-  { key: 'creative', path: '/creative', enPath: null, labelKey: 'nav.creative', enabled: false },
+
+  // Creative.Onda — divisão complementar, acedida pelo footer e pela
+  // página Sobre, não como item de topo (ver briefing do Sprint 5).
+  { key: 'creative', path: '/creative', enPath: '/en/creative', labelKey: 'nav.creative', enabled: true, inNav: false },
 ]
 
 export function enabledRoutes() {

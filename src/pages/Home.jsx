@@ -13,7 +13,7 @@ import ProcessSteps from "../components/sections/ProcessSteps.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd, websiteJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
-import { NAV_ANCHOR_ITEMS, anchorPath, pathFor, otherLangPath } from "../routes.js";
+import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
 import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 
@@ -909,7 +909,7 @@ export default function Home() {
   useFadeIn();
   const { lang, t } = useLanguage();
 
-  const navItems = NAV_ANCHOR_ITEMS.map((item) => ({ path: anchorPath(item.anchor, true), label: t(item.labelKey) }));
+  const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
 
   return (
     <>

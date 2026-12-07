@@ -8,6 +8,9 @@ import Contacto from './pages/Contacto.jsx'
 import Software from './pages/Software.jsx'
 import Websites from './pages/Websites.jsx'
 import Automacao from './pages/Automacao.jsx'
+import Solucoes from './pages/Solucoes.jsx'
+import Sobre from './pages/Sobre.jsx'
+import Creative from './pages/Creative.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function PageviewTracker() {
@@ -39,6 +42,12 @@ export default function App() {
           <Route path="/en/websites" element={<Websites />} />
           <Route path="/automacao-ia" element={<Automacao />} />
           <Route path="/en/automation-ai" element={<Automacao />} />
+          <Route path="/solucoes" element={<Solucoes />} />
+          <Route path="/en/solutions" element={<Solucoes />} />
+          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/en/about" element={<Sobre />} />
+          <Route path="/creative" element={<Creative />} />
+          <Route path="/en/creative" element={<Creative />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>
