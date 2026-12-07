@@ -12,6 +12,9 @@ import Sobre from './pages/Sobre.jsx'
 import Creative from './pages/Creative.jsx'
 import Projetos from './pages/Projetos.jsx'
 import ProjetoDiego from './pages/ProjetoDiego.jsx'
+import Insights from './pages/Insights.jsx'
+import InsightArticle from './pages/InsightArticle.jsx'
+import SoftwareGestao from './pages/SoftwareGestao.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Mesma árvore de rotas do App.jsx (sem BrowserRouter — aqui usamos
@@ -44,6 +47,16 @@ export function renderApp(pathname) {
           <Route path="/en/projects" element={<Projetos />} />
           <Route path="/projetos/diego" element={<ProjetoDiego />} />
           <Route path="/en/projects/diego" element={<ProjetoDiego />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/en/insights" element={<Insights />} />
+          <Route path="/insights/crescimento-empresarial" element={<InsightArticle articleKey="crescimentoEmpresarial" routeKey="insight-crescimento" />} />
+          <Route path="/en/insights/business-growth" element={<InsightArticle articleKey="crescimentoEmpresarial" routeKey="insight-crescimento" />} />
+          <Route path="/insights/sinais-sistema-gestao" element={<InsightArticle articleKey="sinaisSistemaGestao" routeKey="insight-sinais" />} />
+          <Route path="/en/insights/signs-management-system" element={<InsightArticle articleKey="sinaisSistemaGestao" routeKey="insight-sinais" />} />
+          <Route path="/insights/software-personalizado-vs-pronto" element={<InsightArticle articleKey="comparacaoSoftware" routeKey="insight-comparacao" />} />
+          <Route path="/en/insights/custom-vs-off-the-shelf-software" element={<InsightArticle articleKey="comparacaoSoftware" routeKey="insight-comparacao" />} />
+          <Route path="/solucoes/software-gestao" element={<SoftwareGestao />} />
+          <Route path="/en/solutions/management-software" element={<SoftwareGestao />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

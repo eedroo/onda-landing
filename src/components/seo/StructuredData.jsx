@@ -36,6 +36,21 @@ export function organizationJsonLd(lang) {
   }
 }
 
+// Artigos do Insights — sem datePublished/author: não temos datas nem
+// autores reais confirmados, e inventá-los violaria a regra do briefing
+// de não criar dados estruturados com informação que não é verdadeira.
+export function articleJsonLd({ title, description, path, lang }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': SITE_URL + path },
+    publisher: { '@type': 'Organization', name: 'Onda', url: SITE_URL },
+    inLanguage: lang === 'en' ? 'en' : 'pt-PT',
+  }
+}
+
 export function websiteJsonLd(lang) {
   return {
     '@context': 'https://schema.org',

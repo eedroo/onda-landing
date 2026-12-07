@@ -273,6 +273,76 @@ async function main() {
     routePath: pathFor('projeto-diego', 'en'), minTextLength: 1500, label: en.seo.projetoDiego.title,
   })
 
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insights', 'pt')),
+    head: buildHead({ title: pt.seo.insights.title, description: pt.seo.insights.description, canonicalPath: pathFor('insights', 'pt'), altPath: otherLangPath('insights', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('insights', 'pt'), minTextLength: 800, label: pt.seo.insights.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insights', 'en')),
+    head: buildHead({ title: en.seo.insights.title, description: en.seo.insights.description, canonicalPath: pathFor('insights', 'en'), altPath: otherLangPath('insights', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('insights', 'en'), minTextLength: 800, label: en.seo.insights.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-crescimento', 'pt')),
+    head: buildHead({ title: pt.seo.insightCrescimento.title, description: pt.seo.insightCrescimento.description, canonicalPath: pathFor('insight-crescimento', 'pt'), altPath: otherLangPath('insight-crescimento', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('insight-crescimento', 'pt'), minTextLength: 2500, label: pt.seo.insightCrescimento.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-crescimento', 'en')),
+    head: buildHead({ title: en.seo.insightCrescimento.title, description: en.seo.insightCrescimento.description, canonicalPath: pathFor('insight-crescimento', 'en'), altPath: otherLangPath('insight-crescimento', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('insight-crescimento', 'en'), minTextLength: 2500, label: en.seo.insightCrescimento.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-sinais', 'pt')),
+    head: buildHead({ title: pt.seo.insightSinais.title, description: pt.seo.insightSinais.description, canonicalPath: pathFor('insight-sinais', 'pt'), altPath: otherLangPath('insight-sinais', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('insight-sinais', 'pt'), minTextLength: 2500, label: pt.seo.insightSinais.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-sinais', 'en')),
+    head: buildHead({ title: en.seo.insightSinais.title, description: en.seo.insightSinais.description, canonicalPath: pathFor('insight-sinais', 'en'), altPath: otherLangPath('insight-sinais', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('insight-sinais', 'en'), minTextLength: 2500, label: en.seo.insightSinais.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-comparacao', 'pt')),
+    head: buildHead({ title: pt.seo.insightComparacao.title, description: pt.seo.insightComparacao.description, canonicalPath: pathFor('insight-comparacao', 'pt'), altPath: otherLangPath('insight-comparacao', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('insight-comparacao', 'pt'), minTextLength: 2500, label: pt.seo.insightComparacao.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('insight-comparacao', 'en')),
+    head: buildHead({ title: en.seo.insightComparacao.title, description: en.seo.insightComparacao.description, canonicalPath: pathFor('insight-comparacao', 'en'), altPath: otherLangPath('insight-comparacao', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('insight-comparacao', 'en'), minTextLength: 2500, label: en.seo.insightComparacao.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('software-gestao', 'pt')),
+    head: buildHead({ title: pt.seo.softwareGestao.title, description: pt.seo.softwareGestao.description, canonicalPath: pathFor('software-gestao', 'pt'), altPath: otherLangPath('software-gestao', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt') }),
+    routePath: pathFor('software-gestao', 'pt'), minTextLength: 2000, label: pt.seo.softwareGestao.title,
+  })
+
+  await writeRoute({
+    pristineTemplate,
+    appHtml: renderApp(pathFor('software-gestao', 'en')),
+    head: buildHead({ title: en.seo.softwareGestao.title, description: en.seo.softwareGestao.description, canonicalPath: pathFor('software-gestao', 'en'), altPath: otherLangPath('software-gestao', 'en'), lang: 'en', jsonLdList: jsonLdFor('en') }),
+    routePath: pathFor('software-gestao', 'en'), minTextLength: 2000, label: en.seo.softwareGestao.title,
+  })
+
   const appHtml404 = renderApp('/__prerender_404_probe__')
 
   // 404 — ficheiro especial que a Vercel serve automaticamente, com

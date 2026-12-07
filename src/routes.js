@@ -34,7 +34,7 @@ export const routes = [
   { key: 'websites', path: '/websites', enPath: '/en/websites', labelKey: 'nav.websites', enabled: true, inNav: false },
   { key: 'software', path: '/software', enPath: '/en/software', labelKey: 'nav.software', enabled: true, inNav: false },
   { key: 'automacao-ia', path: '/automacao-ia', enPath: '/en/automation-ai', labelKey: 'nav.automacaoIa', enabled: true, inNav: false },
-  { key: 'software-gestao', path: '/solucoes/software-gestao', enPath: '/en/solutions/management-software', labelKey: 'nav.softwareGestao', enabled: false },
+  { key: 'software-gestao', path: '/solucoes/software-gestao', enPath: '/en/solutions/management-software', labelKey: 'nav.softwareGestao', enabled: true, inNav: false },
 
   // Sprint 6 — portefólio. /projetos entra na nav principal; os estudos de
   // caso individuais não (chega-se a eles a partir da página geral).
@@ -44,7 +44,13 @@ export const routes = [
   { key: 'projetos', path: '/projetos', enPath: '/en/projects', labelKey: 'nav.projetos', enabled: true },
   { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: '/en/projects/hedro-casa', labelKey: 'nav.projetoHedroCasa', enabled: false, inNav: false },
   { key: 'projeto-diego', path: '/projetos/diego', enPath: '/en/projects/diego', labelKey: 'nav.projetoDiego', enabled: true, inNav: false },
-  { key: 'insights', path: '/insights', enPath: null, labelKey: 'nav.insights', enabled: false },
+  // Sprint 7 — centro editorial. /insights entra na nav principal; os
+  // artigos individuais não (chega-se a eles a partir do hub e do funil
+  // de ligações internas entre artigos).
+  { key: 'insights', path: '/insights', enPath: '/en/insights', labelKey: 'nav.insights', enabled: true },
+  { key: 'insight-crescimento', path: '/insights/crescimento-empresarial', enPath: '/en/insights/business-growth', labelKey: 'nav.insightCrescimento', enabled: true, inNav: false },
+  { key: 'insight-sinais', path: '/insights/sinais-sistema-gestao', enPath: '/en/insights/signs-management-system', labelKey: 'nav.insightSinais', enabled: true, inNav: false },
+  { key: 'insight-comparacao', path: '/insights/software-personalizado-vs-pronto', enPath: '/en/insights/custom-vs-off-the-shelf-software', labelKey: 'nav.insightComparacao', enabled: true, inNav: false },
 
   // Creative.Onda — divisão complementar, acedida pelo footer e pela
   // página Sobre, não como item de topo (ver briefing do Sprint 5).

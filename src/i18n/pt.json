@@ -3,6 +3,7 @@
     "sobre": "Sobre",
     "solutions": "Soluções",
     "projetos": "Projetos",
+    "insights": "Insights",
     "metodo": "Método",
     "faq": "FAQ",
     "contacto": "Contacto",
@@ -14,6 +15,7 @@
     "sobre": "Sobre",
     "solutions": "Soluções",
     "projetos": "Projetos",
+    "insights": "Insights",
     "metodo": "Método",
     "creative": "Creative.Onda",
     "contacto": "Contacto",
@@ -64,6 +66,26 @@
     "projetoDiego": {
       "title": "Diego | Projeto Digital da Onda",
       "description": "Website multi-página desenvolvido pela Onda para Diego Łopato, tenista profissional português — identidade visual própria, carreira, media e contacto."
+    },
+    "insights": {
+      "title": "Insights | Onda — Conhecimento, Estratégia e Tecnologia",
+      "description": "Artigos e análises sobre tecnologia, operações, crescimento empresarial e transformação digital, pela Onda."
+    },
+    "insightCrescimento": {
+      "title": "A sua empresa cresceu. A estrutura acompanhou? | Onda Insights",
+      "description": "Porque é que o crescimento de uma empresa exige, mais cedo ou mais tarde, repensar a forma como a operação está estruturada."
+    },
+    "insightSinais": {
+      "title": "7 sinais de que a sua empresa precisa de um sistema de gestão | Onda Insights",
+      "description": "Sete sinais práticos de que os processos da sua empresa já pedem um sistema de gestão mais estruturado."
+    },
+    "insightComparacao": {
+      "title": "Software personalizado ou pronto? | Onda Insights",
+      "description": "Um guia prático para perceber quando uma ferramenta pronta é suficiente e quando compensa desenvolver software personalizado."
+    },
+    "softwareGestao": {
+      "title": "Sistema de Gestão Personalizado | Onda",
+      "description": "Descubra se a sua empresa precisa de um sistema de gestão personalizado e como a Onda pode desenvolvê-lo à medida do seu negócio."
     }
   },
   "contactForm": {
@@ -655,6 +677,313 @@
     "ctaTitle": "Vamos desenvolver o seu próximo projeto?",
     "ctaButton": "Falar com a Onda",
     "backToProjects": "Ver todos os projetos"
+  },
+  "insightsPage": {
+    "eyebrow": "ONDA INSIGHTS",
+    "h1": "Ideias para compreender, estruturar e transformar negócios.",
+    "sub": "Exploramos temas relacionados com tecnologia, operações, crescimento empresarial e transformação digital para ajudar empresas a tomar decisões mais informadas.",
+
+    "categoriesLabel": "CATEGORIAS",
+    "categories": ["Crescimento empresarial", "Tecnologia e software", "Operações e gestão", "Automação e inteligência artificial", "Estratégia digital"],
+
+    "articlesLabel": "ARTIGOS",
+    "articlesTitle": "Artigos recentes.",
+    "articles": [
+      {
+        "category": "Crescimento empresarial",
+        "title": "A sua empresa cresceu. Mas será que a sua estrutura acompanhou esse crescimento?",
+        "desc": "Porque é que o crescimento traz novas exigências operacionais — e como perceber se a sua empresa já chegou a essa fase.",
+        "routeKey": "insight-crescimento"
+      },
+      {
+        "category": "Tecnologia e software",
+        "title": "7 sinais de que a sua empresa precisa de um sistema de gestão",
+        "desc": "Sete sinais práticos para reconhecer quando os processos da empresa já pedem mais estrutura.",
+        "routeKey": "insight-sinais"
+      },
+      {
+        "category": "Tecnologia e software",
+        "title": "Software personalizado ou ferramentas prontas: o que faz sentido para a sua empresa?",
+        "desc": "Um guia para perceber quando uma ferramenta pronta chega, e quando compensa construir uma solução de raiz.",
+        "routeKey": "insight-comparacao"
+      }
+    ],
+
+    "ctaTitle": "Quer perceber o que a sua empresa precisa?",
+    "ctaSub": "Fale com a Onda e avaliamos juntos qual é o próximo passo.",
+    "ctaButton": "Falar com a Onda",
+    "backToInsights": "Voltar a Insights",
+    "tocLabel": "Índice"
+  },
+  "insightArticles": {
+    "crescimentoEmpresarial": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Crescimento empresarial",
+      "title": "A sua empresa cresceu. Mas será que a sua estrutura acompanhou esse crescimento?",
+      "intro": "Crescer é, para a maioria das empresas, um objetivo central. Mais clientes, mais faturação, mais equipa. Mas o crescimento traz também um efeito menos falado: aumenta a complexidade da operação, muitas vezes mais depressa do que a estrutura que a suporta.",
+      "sections": [
+        {
+          "heading": "Quando a operação deixa de ser simples",
+          "paragraphs": [
+            "Numa fase inicial, muitas empresas funcionam com processos simples: uma folha de cálculo para os clientes, um grupo de mensagens para a equipa, um calendário partilhado para as tarefas. Funciona, porque há pouca gente e pouco volume.",
+            "O problema aparece quando o negócio cresce e esses mesmos processos continuam a ser usados — só que agora com mais clientes, mais pessoas e mais tarefas em simultâneo. O que era simples começa a exigir cada vez mais esforço manual só para se manter a funcionar."
+          ]
+        },
+        {
+          "heading": "Informação dispersa entre ferramentas e pessoas",
+          "paragraphs": [
+            "É comum uma empresa em crescimento acumular ferramentas: uma para faturação, outra para gestão de clientes, outra para comunicação interna, folhas de cálculo paralelas para preencher o que falta. Cada ferramenta resolve uma parte do problema, mas nenhuma tem a visão completa.",
+            "O resultado é informação espalhada — e cada vez que alguém precisa de uma resposta, tem de procurar em vários sítios diferentes, ou perguntar a quem 'sabe'."
+          ]
+        },
+        {
+          "heading": "Dependência excessiva de processos manuais",
+          "paragraphs": [
+            "Tarefas que antes eram feitas uma vez por semana passam a ser feitas todos os dias. Registar um pedido, atualizar um estado, enviar uma confirmação — processos que, feitos manualmente, custam pouco tempo isoladamente, mas que, multiplicados pelo volume, passam a ocupar uma parte significativa do dia da equipa.",
+            "Esta dependência de trabalho manual não é apenas uma questão de eficiência. É também um risco: quanto mais manual é um processo, mais sujeito está a erros e esquecimentos."
+          ]
+        },
+        {
+          "heading": "Dificuldade em acompanhar clientes, tarefas e operações",
+          "paragraphs": [
+            "Com o crescimento, surgem naturalmente mais clientes para acompanhar, mais tarefas em simultâneo e mais pessoas envolvidas em cada processo. Sem uma estrutura que organize essa informação, torna-se cada vez mais difícil responder com confiança a perguntas simples: em que ponto está este cliente? Quem é responsável por esta tarefa? O que ainda falta fazer?"
+          ]
+        },
+        {
+          "heading": "A importância de estruturar antes de adicionar complexidade",
+          "paragraphs": [
+            "Existe uma tentação comum: resolver cada novo problema com uma nova ferramenta, ou com mais uma pessoa dedicada a 'apagar fogos'. No curto prazo, pode parecer que resolve. No médio prazo, tende a acrescentar mais complexidade a uma estrutura que já estava sob pressão.",
+            "Antes de adicionar mais peças ao puzzle, costuma valer a pena perceber se o puzzle em si precisa de ser reorganizado — ou seja, se os processos da empresa precisam de ser estruturados de forma diferente."
+          ]
+        },
+        {
+          "heading": "Quando faz sentido rever os sistemas utilizados pela empresa",
+          "paragraphs": [
+            "Não existe um momento universal em que uma empresa 'deve' mudar de sistema. Mas há sinais recorrentes: informação espalhada por várias ferramentas, dependência de processos manuais, dificuldade em ter uma visão geral da operação, ou a sensação de que a equipa passa mais tempo a gerir ferramentas do que a trabalhar com clientes.",
+            "Quando estes sinais começam a acumular-se, é normalmente o momento de avaliar — com calma, sem pressa — se a estrutura atual ainda serve o negócio, ou se já ficou pequena para ele."
+          ]
+        },
+        {
+          "heading": "Conclusão",
+          "paragraphs": [
+            "Crescer é positivo — mas também exige atenção. Uma estrutura que serviu bem a empresa durante anos pode, nalgum momento, deixar de acompanhar o volume e a complexidade do negócio. Reconhecer esse momento é o primeiro passo para o resolver."
+          ]
+        }
+      ],
+      "ctaLabel": "PRÓXIMO PASSO",
+      "ctaText": "Descubra como um sistema de gestão pode ajudar a estruturar a operação.",
+      "ctaButton": "Conhecer Software de Gestão",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "CONTINUAR A LER",
+      "related": [
+        { "title": "7 sinais de que a sua empresa precisa de um sistema de gestão", "routeKey": "insight-sinais" }
+      ]
+    },
+    "sinaisSistemaGestao": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Tecnologia e software",
+      "title": "7 sinais de que a sua empresa precisa de um sistema de gestão",
+      "intro": "Nem sempre é fácil perceber o momento exato em que os processos de uma empresa deixam de ser suficientes. Normalmente, não é um único acontecimento — é uma acumulação de pequenos sinais. Reunimos sete dos mais comuns.",
+      "sections": [
+        {
+          "heading": "1. A informação está espalhada por folhas de cálculo e aplicações",
+          "paragraphs": [
+            "Cada área da empresa foi resolvendo o seu problema com a ferramenta que tinha à mão: uma folha de cálculo para os clientes, outra para o stock, uma aplicação para a faturação.",
+            "Consequência: ninguém tem uma visão completa da operação, e cruzar informação entre áreas exige copiar, colar e comparar dados manualmente.",
+            "Vale a pena perguntar: se precisasse de responder agora a uma pergunta que atravessasse duas destas ferramentas, quanto tempo demoraria?"
+          ]
+        },
+        {
+          "heading": "2. A equipa depende de processos manuais para tarefas recorrentes",
+          "paragraphs": [
+            "Criar um registo, atualizar um estado, enviar uma notificação — tarefas repetitivas que continuam a ser feitas à mão, uma de cada vez.",
+            "Consequência: tempo da equipa consumido em trabalho repetitivo, em vez de trabalho que exige verdadeiramente a sua atenção.",
+            "Pergunta a fazer: quantas destas tarefas seguem sempre os mesmos passos, independentemente de quem as executa?"
+          ]
+        },
+        {
+          "heading": "3. É difícil acompanhar clientes e oportunidades",
+          "paragraphs": [
+            "Sem um sistema central, o acompanhamento de clientes e oportunidades comerciais acaba disperso por emails, mensagens e memória da equipa.",
+            "Consequência: oportunidades que se perdem, simplesmente porque ninguém se lembrou de dar seguimento no momento certo.",
+            "Pergunta a fazer: consegue dizer, agora, em que ponto está cada oportunidade comercial em aberto?"
+          ]
+        },
+        {
+          "heading": "4. Os processos dependem demasiado de determinadas pessoas",
+          "paragraphs": [
+            "Há processos que só uma pessoa sabe fazer, ou que só funcionam porque essa pessoa está atenta a tudo.",
+            "Consequência: a operação fica vulnerável a ausências, saídas ou simplesmente a dias mais cheios dessa pessoa.",
+            "Pergunta a fazer: se essa pessoa estivesse ausente uma semana, o processo continuaria a funcionar?"
+          ]
+        },
+        {
+          "heading": "5. Não existe uma visão centralizada da operação",
+          "paragraphs": [
+            "Perceber como está a empresa a funcionar — vendas, tarefas em curso, estado dos projetos — exige juntar informação de várias fontes diferentes.",
+            "Consequência: decisões tomadas com uma visão parcial, porque reunir a visão completa demoraria tempo que raramente existe.",
+            "Pergunta a fazer: consegue ter uma visão geral e atualizada da operação em poucos minutos?"
+          ]
+        },
+        {
+          "heading": "6. A comunicação interna gera erros e duplicação de trabalho",
+          "paragraphs": [
+            "Informação importante circula por mensagens, emails e conversas informais, sem um registo central e estruturado.",
+            "Consequência: tarefas feitas em duplicado, informação que se perde, decisões que não chegam a quem precisa delas.",
+            "Pergunta a fazer: quantas vezes, por semana, alguém pergunta 'alguém sabe onde está isto?'"
+          ]
+        },
+        {
+          "heading": "7. O crescimento aumenta a desorganização em vez de melhorar a capacidade",
+          "paragraphs": [
+            "Em teoria, crescer deveria tornar a empresa mais capaz. Na prática, sem uma estrutura adequada, o crescimento multiplica os problemas que já existiam.",
+            "Consequência: mais volume não significa mais eficiência — significa, muitas vezes, mais confusão.",
+            "Pergunta a fazer: a sua operação sente-se mais organizada hoje do que há um ano, ou menos?"
+          ]
+        },
+        {
+          "heading": "Conclusão",
+          "paragraphs": [
+            "A necessidade de um sistema não significa obrigatoriamente desenvolver software de raiz. Primeiro é necessário compreender os processos da empresa e avaliar, com calma, quais são as alternativas reais — desde ajustar ferramentas já existentes até desenvolver uma solução à medida."
+          ]
+        }
+      ],
+      "ctaLabel": "PRÓXIMO PASSO",
+      "ctaText": "Conheça as possibilidades de um sistema de gestão personalizado.",
+      "ctaButton": "Conhecer Software de Gestão",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "CONTINUAR A LER",
+      "related": [
+        { "title": "A sua empresa cresceu. Mas será que a sua estrutura acompanhou esse crescimento?", "routeKey": "insight-crescimento" },
+        { "title": "Software personalizado ou ferramentas prontas: o que faz sentido para a sua empresa?", "routeKey": "insight-comparacao" }
+      ]
+    },
+    "comparacaoSoftware": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Tecnologia e software",
+      "title": "Software personalizado ou ferramentas prontas: o que faz sentido para a sua empresa?",
+      "intro": "Não existe uma resposta universal. Para algumas empresas, uma ferramenta pronta resolve perfeitamente o problema. Para outras, só uma solução construída à medida acompanha verdadeiramente a operação. Este artigo ajuda a perceber qual dos dois caminhos faz mais sentido no seu caso.",
+      "sections": [
+        {
+          "heading": "O que são ferramentas prontas",
+          "paragraphs": [
+            "Ferramentas prontas são produtos de software já desenvolvidos, pensados para responder a necessidades comuns a muitas empresas — gestão de clientes, faturação, gestão de tarefas, entre outros. Normalmente funcionam por subscrição e estão disponíveis para uso imediato."
+          ]
+        },
+        {
+          "heading": "Vantagens e limitações das ferramentas prontas",
+          "paragraphs": [
+            "Vantagens: custo inicial mais baixo, implementação rápida, manutenção a cargo do fornecedor, e um ecossistema de integrações já testado por outras empresas.",
+            "Limitações: funcionam de forma genérica, porque foram pensadas para muitas empresas diferentes. Isso significa que, nalguns pontos, a empresa acaba por se adaptar à ferramenta, em vez do contrário — e que paga, muitas vezes, por funcionalidades que nunca chega a usar."
+          ]
+        },
+        {
+          "heading": "O que é software personalizado",
+          "paragraphs": [
+            "Software personalizado é desenvolvido especificamente para os processos de uma empresa, a partir das suas necessidades reais — não de um conjunto genérico de funcionalidades pensado para agradar a todos."
+          ]
+        },
+        {
+          "heading": "Vantagens e limitações do desenvolvimento personalizado",
+          "paragraphs": [
+            "Vantagens: a solução adapta-se à empresa, inclui apenas o que faz sentido para a operação, e pode evoluir à medida que o negócio muda.",
+            "Limitações: exige um investimento inicial superior, um período de desenvolvimento, e um diagnóstico prévio sério — sem o qual o risco de construir a solução errada aumenta."
+          ]
+        },
+        {
+          "heading": "Custos iniciais e custos de evolução",
+          "paragraphs": [
+            "Uma ferramenta pronta tem, à partida, um custo de entrada mais baixo. Mas, à medida que a empresa cresce ou as necessidades mudam, pode começar a exigir múltiplas subscrições, plugins ou soluções paralelas para cobrir o que falta. Software personalizado tem um investimento inicial mais alto, mas tende a evoluir de forma mais previsível, porque a arquitetura já foi pensada para as necessidades reais do negócio desde o início."
+          ]
+        },
+        {
+          "heading": "Integrações e adaptação aos processos",
+          "paragraphs": [
+            "Uma ferramenta pronta integra-se bem com o que já existe no mercado, mas dentro dos limites que o próprio fornecedor definiu. Software personalizado pode ser desenhado para se integrar exatamente com as ferramentas e processos específicos da empresa, mas essa flexibilidade depende sempre das APIs e condições técnicas disponíveis em cada caso."
+          ]
+        },
+        {
+          "heading": "Quando uma solução pronta é suficiente",
+          "paragraphs": [
+            "Quando os processos da empresa são semelhantes aos de outras empresas do mesmo setor e dimensão, e quando as funcionalidades genéricas de uma ferramenta já cobrem a necessidade real, a solução pronta costuma ser a opção mais eficiente."
+          ]
+        },
+        {
+          "heading": "Quando faz sentido desenvolver software personalizado",
+          "paragraphs": [
+            "Quando os processos da empresa são suficientemente específicos ou complexos para que nenhuma ferramenta pronta os acompanhe bem, ou quando a dependência de múltiplas ferramentas desconectadas já se tornou, em si, um problema, o desenvolvimento personalizado tende a justificar-se."
+          ]
+        },
+        {
+          "heading": "Como tomar uma decisão informada",
+          "paragraphs": [
+            "A decisão não deve começar pela tecnologia, mas pelos processos. Antes de escolher entre uma ferramenta pronta e uma solução personalizada, vale a pena mapear como a empresa funciona hoje, onde estão as maiores dificuldades, e só depois avaliar qual das duas abordagens — ou uma combinação das duas — responde melhor a essa realidade."
+          ]
+        }
+      ],
+      "ctaLabel": "PRÓXIMO PASSO",
+      "ctaText": "Descubra como a Onda desenvolve sistemas de gestão adaptados ao negócio.",
+      "ctaButton": "Conhecer Software de Gestão",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "CONTINUAR A LER",
+      "related": [
+        { "title": "7 sinais de que a sua empresa precisa de um sistema de gestão", "routeKey": "insight-sinais" }
+      ]
+    }
+  },
+  "softwareGestaoPage": {
+    "eyebrow": "SOFTWARE DE GESTÃO",
+    "h1": "Um sistema de gestão que acompanha a forma como a sua empresa trabalha.",
+    "sub": "Ajudamos a perceber se a sua empresa precisa de um sistema de gestão — e, se precisar, desenvolvemos uma solução pensada para os seus processos, não para um conjunto genérico de funcionalidades.",
+    "ctaPrimary": "Solicitar diagnóstico gratuito",
+
+    "problemsLabel": "PROBLEMAS QUE UM SISTEMA DE GESTÃO PODE RESOLVER",
+    "problemsTitle": "Sinais de que a operação já pede mais estrutura.",
+    "problems": [
+      { "title": "Informação dispersa", "desc": "Dados espalhados por folhas de cálculo, aplicações e conversas, sem uma fonte única de verdade." },
+      { "title": "Processos manuais", "desc": "Tarefas repetitivas que continuam a depender de trabalho manual, uma de cada vez." },
+      { "title": "Falta de visibilidade", "desc": "Dificuldade em perceber, num relance, como está a operação a funcionar." },
+      { "title": "Dependência de pessoas", "desc": "Processos que só funcionam porque uma pessoa específica está a par de tudo." }
+    ],
+
+    "modulesLabel": "MÓDULOS E FUNCIONALIDADES",
+    "modulesTitle": "Exemplos do que um sistema de gestão pode incluir.",
+    "modules": ["Gestão de clientes e oportunidades", "Gestão de tarefas e processos internos", "Controlo de stock ou inventário", "Gestão de reservas ou agendamentos", "Relatórios e indicadores", "Permissões e acessos por utilizador", "Notificações e alertas", "Integrações com ferramentas existentes"],
+    "modulesCaveat": "Estas são possibilidades, não um pacote fixo — cada sistema é composto apenas pelos módulos que fazem sentido para a operação, depois de um diagnóstico.",
+
+    "adaptLabel": "ADAPTADO À OPERAÇÃO",
+    "adaptTitle": "Como adaptamos o sistema à forma como a empresa já trabalha.",
+    "adaptText": "Em vez de pedir à empresa que se adapte a um software genérico, começamos pelo processo real: como a informação circula hoje, quem a utiliza, e que decisões dependem dela. O sistema é desenhado a partir dessa realidade, não o contrário.",
+
+    "whenCustomLabel": "QUANDO FAZ SENTIDO PERSONALIZAR",
+    "whenCustomTitle": "Personalizado nem sempre significa construído de raiz.",
+    "whenCustomText": "Nalguns casos, a resposta certa é integrar e configurar ferramentas já existentes. Noutros, os processos são específicos o suficiente para justificar o desenvolvimento de uma solução construída de raiz. Essa avaliação é feita caso a caso, a partir do diagnóstico inicial — nunca antes dele.",
+
+    "processLabel": "COMO FUNCIONA O PROCESSO",
+    "processTitle": "Do diagnóstico ao sistema em funcionamento.",
+    "process": [
+      { "title": "Diagnóstico inicial gratuito", "desc": "Avaliamos os processos atuais e identificamos se um sistema de gestão faz sentido." },
+      { "title": "Mapeamento de processos", "desc": "Entendemos em detalhe como a operação funciona hoje." },
+      { "title": "Definição da solução e proposta", "desc": "Apresentamos o âmbito, os módulos recomendados e o investimento, antes de avançar." },
+      { "title": "Desenvolvimento ou configuração", "desc": "Construímos de raiz ou adaptamos ferramentas existentes, consoante o que for mais adequado." },
+      { "title": "Testes e implementação", "desc": "Validamos o sistema com quem o vai usar no dia a dia." },
+      { "title": "Acompanhamento e evolução", "desc": "Continuamos disponíveis para ajustes à medida que a operação muda." }
+    ],
+
+    "faqLabel": "PERGUNTAS FREQUENTES",
+    "faqTitle": "Antes de pedir um diagnóstico.",
+    "faq": [
+      { "q": "Esta página é igual à página Software da Onda?", "a": "Não. A página Software apresenta o serviço de desenvolvimento de software personalizado da Onda, de forma mais ampla. Esta página foca-se especificamente em sistemas de gestão e ajuda a perceber se a sua empresa precisa de um." },
+      { "q": "Preciso de desenvolver um sistema de raiz?", "a": "Nem sempre. Em alguns casos, a resposta certa é configurar ou integrar ferramentas já existentes. O diagnóstico inicial ajuda a perceber qual é o caminho mais adequado." },
+      { "q": "Quanto custa um sistema de gestão personalizado?", "a": "Depende do âmbito, dos módulos e da complexidade. Após o diagnóstico, apresentamos uma proposta com âmbito e investimento definidos." },
+      { "q": "O diagnóstico inicial é mesmo gratuito?", "a": "Sim. Serve para perceber o contexto e avaliar se faz sentido avançar — não é uma consultoria técnica ilimitada nem compromete a decisão final." },
+      { "q": "Quanto tempo demora a implementação?", "a": "Depende da complexidade e dos módulos envolvidos. O prazo é definido depois do mapeamento dos processos." }
+    ],
+
+    "ctaTitle": "Vamos perceber se a sua empresa precisa de um sistema de gestão.",
+    "ctaSub": "Conte-nos como a sua operação funciona hoje. Avaliamos o contexto e dizemos, com honestidade, se um sistema de gestão personalizado faz sentido.",
+    "ctaButton": "Solicitar diagnóstico gratuito",
+    "ctaNote": "Análise preliminar, sem compromisso. Não substitui uma consultoria técnica aprofundada."
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",

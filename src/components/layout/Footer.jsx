@@ -13,6 +13,7 @@ export default function Footer({ onHome = true }) {
     { path: pathFor('sobre', lang), label: t('footer.sobre') },
     { path: pathFor('solutions', lang), label: t('footer.solutions') },
     { path: pathFor('projetos', lang), label: t('footer.projetos') },
+    { path: pathFor('insights', lang), label: t('footer.insights') },
     { path: anchorPath('metodo', onHome, lang), label: t('footer.metodo') },
     { path: pathFor('creative', lang), label: t('footer.creative') },
     { path: pathFor('contacto', lang), label: t('footer.contacto') },

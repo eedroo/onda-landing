@@ -3,6 +3,7 @@
     "sobre": "About",
     "solutions": "Solutions",
     "projetos": "Projects",
+    "insights": "Insights",
     "metodo": "Method",
     "faq": "FAQ",
     "contacto": "Contact",
@@ -14,6 +15,7 @@
     "sobre": "About",
     "solutions": "Solutions",
     "projetos": "Projects",
+    "insights": "Insights",
     "metodo": "Method",
     "creative": "Creative.Onda",
     "contacto": "Contact",
@@ -64,6 +66,26 @@
     "projetoDiego": {
       "title": "Diego | Onda Digital Project",
       "description": "A multi-page website built by Onda for Diego Łopato, a professional Portuguese tennis player — custom identity, career, media and contact."
+    },
+    "insights": {
+      "title": "Insights | Onda — Knowledge, Strategy & Technology",
+      "description": "Articles and analysis on technology, operations, business growth and digital transformation, by Onda."
+    },
+    "insightCrescimento": {
+      "title": "Your business has grown. Has its structure kept up? | Onda Insights",
+      "description": "Why business growth eventually forces a company to rethink how its operation is structured."
+    },
+    "insightSinais": {
+      "title": "7 signs your business needs a management system | Onda Insights",
+      "description": "Seven practical signs that your company's processes are already asking for a more structured management system."
+    },
+    "insightComparacao": {
+      "title": "Custom software or off-the-shelf? | Onda Insights",
+      "description": "A practical guide to knowing when a ready-made tool is enough, and when custom software pays off."
+    },
+    "softwareGestao": {
+      "title": "Custom Management Software | Onda",
+      "description": "Find out if your business needs a custom management system, and how Onda can build one around how you actually work."
     }
   },
   "contactForm": {
@@ -655,6 +677,313 @@
     "ctaTitle": "Ready to build your next project?",
     "ctaButton": "Talk to Onda",
     "backToProjects": "View all projects"
+  },
+  "insightsPage": {
+    "eyebrow": "ONDA INSIGHTS",
+    "h1": "Ideas to understand, structure and transform businesses.",
+    "sub": "We explore topics around technology, operations, business growth and digital transformation to help companies make more informed decisions.",
+
+    "categoriesLabel": "CATEGORIES",
+    "categories": ["Business growth", "Technology & software", "Operations & management", "Automation & artificial intelligence", "Digital strategy"],
+
+    "articlesLabel": "ARTICLES",
+    "articlesTitle": "Recent articles.",
+    "articles": [
+      {
+        "category": "Business growth",
+        "title": "Your business has grown. But has its structure kept up?",
+        "desc": "Why growth brings new operational demands — and how to tell if your business has already reached that point.",
+        "routeKey": "insight-crescimento"
+      },
+      {
+        "category": "Technology & software",
+        "title": "7 signs your business needs a management system",
+        "desc": "Seven practical signs that your company's processes are already asking for more structure.",
+        "routeKey": "insight-sinais"
+      },
+      {
+        "category": "Technology & software",
+        "title": "Custom software or off-the-shelf tools: what makes sense for your business?",
+        "desc": "A guide to knowing when a ready-made tool is enough, and when it pays off to build something from scratch.",
+        "routeKey": "insight-comparacao"
+      }
+    ],
+
+    "ctaTitle": "Want to figure out what your business needs?",
+    "ctaSub": "Talk to Onda and let's work out the next step together.",
+    "ctaButton": "Talk to Onda",
+    "backToInsights": "Back to Insights",
+    "tocLabel": "Contents"
+  },
+  "insightArticles": {
+    "crescimentoEmpresarial": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Business growth",
+      "title": "Your business has grown. But has its structure kept up?",
+      "intro": "Growth is, for most businesses, a central goal. More customers, more revenue, more people. But growth also brings a less-discussed effect: it increases operational complexity, often faster than the structure meant to support it.",
+      "sections": [
+        {
+          "heading": "When the operation stops being simple",
+          "paragraphs": [
+            "In the early days, many businesses run on simple processes: a spreadsheet for clients, a group chat for the team, a shared calendar for tasks. It works, because there are few people and little volume.",
+            "The problem shows up when the business grows and those same processes stay in place — only now with more clients, more people and more tasks happening at once. What used to be simple starts demanding more and more manual effort just to keep running."
+          ]
+        },
+        {
+          "heading": "Information scattered across tools and people",
+          "paragraphs": [
+            "It's common for a growing business to accumulate tools: one for invoicing, another for client management, another for internal communication, parallel spreadsheets to cover whatever's missing. Each tool solves part of the problem, but none has the full picture.",
+            "The result is scattered information — and every time someone needs an answer, they have to dig through several different places, or ask whoever 'knows'."
+          ]
+        },
+        {
+          "heading": "Over-reliance on manual processes",
+          "paragraphs": [
+            "Tasks that used to happen once a week start happening every day. Logging a request, updating a status, sending a confirmation — processes that, done manually, cost little time on their own, but that, multiplied by volume, start eating up a real chunk of the team's day.",
+            "This reliance on manual work isn't just an efficiency issue. It's also a risk: the more manual a process is, the more exposed it is to errors and things falling through the cracks."
+          ]
+        },
+        {
+          "heading": "Struggling to track customers, tasks and operations",
+          "paragraphs": [
+            "As a business grows, there are naturally more customers to track, more tasks running at once and more people involved in each process. Without a structure to organize that information, it becomes harder and harder to answer simple questions with confidence: where does this customer stand? Who owns this task? What's still left to do?"
+          ]
+        },
+        {
+          "heading": "Why structure should come before more complexity",
+          "paragraphs": [
+            "There's a common temptation: solve every new problem with a new tool, or with one more person dedicated to putting out fires. In the short term, it can look like it's working. In the medium term, it tends to add more complexity to a structure that was already under pressure.",
+            "Before adding more pieces to the puzzle, it's usually worth checking whether the puzzle itself needs rearranging — in other words, whether the company's processes need a different structure altogether."
+          ]
+        },
+        {
+          "heading": "When it makes sense to review the systems your business uses",
+          "paragraphs": [
+            "There's no universal moment when a business 'should' change systems. But there are recurring signs: information scattered across tools, reliance on manual processes, difficulty getting a clear view of the operation, or the sense that the team spends more time managing tools than working with customers.",
+            "When these signs start piling up, it's usually time to calmly assess whether the current structure still serves the business — or whether it has already become too small for it."
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "paragraphs": [
+            "Growth is a good thing — but it also demands attention. A structure that served the business well for years can, at some point, stop keeping up with its volume and complexity. Recognizing that moment is the first step to fixing it."
+          ]
+        }
+      ],
+      "ctaLabel": "NEXT STEP",
+      "ctaText": "Find out how a management system can help structure your operation.",
+      "ctaButton": "Explore Management Software",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "KEEP READING",
+      "related": [
+        { "title": "7 signs your business needs a management system", "routeKey": "insight-sinais" }
+      ]
+    },
+    "sinaisSistemaGestao": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Technology & software",
+      "title": "7 signs your business needs a management system",
+      "intro": "It's not always easy to pin down the exact moment a company's processes stop being enough. Usually, it's not a single event — it's an accumulation of small signs. We've gathered seven of the most common ones.",
+      "sections": [
+        {
+          "heading": "1. Information is scattered across spreadsheets and apps",
+          "paragraphs": [
+            "Every area of the business solved its own problem with whatever tool was at hand: a spreadsheet for clients, another for stock, an app for invoicing.",
+            "Consequence: nobody has a full view of the operation, and cross-referencing information between areas means copying, pasting and manually comparing data.",
+            "Worth asking: if you needed to answer a question right now that spanned two of these tools, how long would it take?"
+          ]
+        },
+        {
+          "heading": "2. The team relies on manual processes for recurring tasks",
+          "paragraphs": [
+            "Logging a request, updating a status, sending a notification — repetitive tasks still done by hand, one at a time.",
+            "Consequence: team time spent on repetitive work instead of work that actually needs their attention.",
+            "Worth asking: how many of these tasks always follow the same steps, no matter who's doing them?"
+          ]
+        },
+        {
+          "heading": "3. It's hard to track customers and opportunities",
+          "paragraphs": [
+            "Without a central system, tracking customers and sales opportunities ends up spread across emails, messages and the team's memory.",
+            "Consequence: opportunities that slip through, simply because nobody remembered to follow up at the right time.",
+            "Worth asking: could you say, right now, where every open opportunity actually stands?"
+          ]
+        },
+        {
+          "heading": "4. Processes depend too much on specific people",
+          "paragraphs": [
+            "Some processes only one person knows how to run, or only work because that person is keeping an eye on everything.",
+            "Consequence: the operation becomes vulnerable to absences, departures, or simply that person having a busier day than usual.",
+            "Worth asking: if that person were out for a week, would the process still run?"
+          ]
+        },
+        {
+          "heading": "5. There's no centralized view of the operation",
+          "paragraphs": [
+            "Understanding how the business is actually running — sales, ongoing tasks, project status — means pulling information from several different sources.",
+            "Consequence: decisions made on a partial view, because getting the full picture would take time that rarely exists.",
+            "Worth asking: can you get a clear, up-to-date view of the operation in a few minutes?"
+          ]
+        },
+        {
+          "heading": "6. Internal communication causes errors and duplicated work",
+          "paragraphs": [
+            "Important information travels through messages, emails and informal conversations, with no central, structured record.",
+            "Consequence: tasks done twice, information that gets lost, decisions that never reach the people who need them.",
+            "Worth asking: how often, in a week, does someone ask 'does anyone know where this is?'"
+          ]
+        },
+        {
+          "heading": "7. Growth makes things more disorganized instead of more capable",
+          "paragraphs": [
+            "In theory, growth should make a business more capable. In practice, without the right structure, growth multiplies the problems that already existed.",
+            "Consequence: more volume doesn't mean more efficiency — it often means more confusion.",
+            "Worth asking: does your operation feel more organized today than it did a year ago, or less?"
+          ]
+        },
+        {
+          "heading": "Conclusion",
+          "paragraphs": [
+            "Needing a system doesn't automatically mean building software from scratch. The first step is understanding the company's processes and calmly weighing the real alternatives — from adjusting existing tools to building a custom solution."
+          ]
+        }
+      ],
+      "ctaLabel": "NEXT STEP",
+      "ctaText": "Explore what a custom management system could look like for your business.",
+      "ctaButton": "Explore Management Software",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "KEEP READING",
+      "related": [
+        { "title": "Your business has grown. But has its structure kept up?", "routeKey": "insight-crescimento" },
+        { "title": "Custom software or off-the-shelf tools: what makes sense for your business?", "routeKey": "insight-comparacao" }
+      ]
+    },
+    "comparacaoSoftware": {
+      "eyebrow": "ONDA INSIGHTS",
+      "category": "Technology & software",
+      "title": "Custom software or off-the-shelf tools: what makes sense for your business?",
+      "intro": "There's no one-size-fits-all answer. For some businesses, an off-the-shelf tool solves the problem perfectly well. For others, only a custom-built solution truly keeps up with the operation. This article helps you figure out which path makes more sense for you.",
+      "sections": [
+        {
+          "heading": "What off-the-shelf tools are",
+          "paragraphs": [
+            "Off-the-shelf tools are already-built software products, designed to meet needs common to many businesses — client management, invoicing, task management, and so on. They typically run on a subscription and are ready to use right away."
+          ]
+        },
+        {
+          "heading": "Strengths and limitations of off-the-shelf tools",
+          "paragraphs": [
+            "Strengths: lower upfront cost, fast setup, maintenance handled by the vendor, and an integration ecosystem already tested by other businesses.",
+            "Limitations: they're generic by design, because they're built for many different companies at once. That means, on some points, the business ends up adapting to the tool rather than the other way around — and often paying for features it never actually uses."
+          ]
+        },
+        {
+          "heading": "What custom software is",
+          "paragraphs": [
+            "Custom software is built specifically around a company's processes, based on its real needs — not on a generic feature set designed to please everyone."
+          ]
+        },
+        {
+          "heading": "Strengths and limitations of custom development",
+          "paragraphs": [
+            "Strengths: the solution adapts to the business, includes only what actually makes sense for the operation, and can evolve as the business changes.",
+            "Limitations: it requires a higher upfront investment, a development period, and a serious upfront diagnosis — without which the risk of building the wrong solution goes up."
+          ]
+        },
+        {
+          "heading": "Upfront costs vs. the cost of evolving",
+          "paragraphs": [
+            "An off-the-shelf tool starts out cheaper to adopt. But as the business grows or its needs change, it can start requiring multiple subscriptions, plugins or parallel tools just to cover the gaps. Custom software costs more upfront, but tends to evolve more predictably, because the architecture was already designed around the business's real needs from day one."
+          ]
+        },
+        {
+          "heading": "Integrations and fitting your processes",
+          "paragraphs": [
+            "An off-the-shelf tool integrates well with what already exists on the market, but only within the limits the vendor itself has set. Custom software can be designed to integrate exactly with a company's specific tools and processes, though that flexibility always depends on the APIs and technical conditions available in each case."
+          ]
+        },
+        {
+          "heading": "When a ready-made solution is enough",
+          "paragraphs": [
+            "When a company's processes look similar to those of other businesses in the same sector and size, and when a tool's generic features already cover the real need, the off-the-shelf option tends to be the most efficient choice."
+          ]
+        },
+        {
+          "heading": "When custom software starts to make sense",
+          "paragraphs": [
+            "When a company's processes are specific or complex enough that no off-the-shelf tool keeps up with them well, or when depending on multiple disconnected tools has itself become a problem, custom development tends to pay off."
+          ]
+        },
+        {
+          "heading": "How to make an informed decision",
+          "paragraphs": [
+            "The decision shouldn't start with the technology, but with the processes. Before choosing between an off-the-shelf tool and a custom solution, it's worth mapping out how the business runs today, where the biggest friction points are, and only then weighing which of the two approaches — or a combination of both — best fits that reality."
+          ]
+        }
+      ],
+      "ctaLabel": "NEXT STEP",
+      "ctaText": "Find out how Onda builds management systems tailored to your business.",
+      "ctaButton": "Explore Management Software",
+      "ctaRouteKey": "software-gestao",
+      "relatedLabel": "KEEP READING",
+      "related": [
+        { "title": "7 signs your business needs a management system", "routeKey": "insight-sinais" }
+      ]
+    }
+  },
+  "softwareGestaoPage": {
+    "eyebrow": "MANAGEMENT SOFTWARE",
+    "h1": "A management system built around how your business actually works.",
+    "sub": "We help you figure out whether your business needs a management system — and, if it does, we build a solution designed around your processes, not a generic feature set.",
+    "ctaPrimary": "Request a free diagnosis",
+
+    "problemsLabel": "PROBLEMS A MANAGEMENT SYSTEM CAN SOLVE",
+    "problemsTitle": "Signs your operation is already asking for more structure.",
+    "problems": [
+      { "title": "Scattered information", "desc": "Data spread across spreadsheets, apps and conversations, with no single source of truth." },
+      { "title": "Manual processes", "desc": "Repetitive tasks that still depend on manual work, one at a time." },
+      { "title": "Lack of visibility", "desc": "Difficulty seeing, at a glance, how the operation is actually running." },
+      { "title": "Dependency on people", "desc": "Processes that only work because one specific person is keeping track of everything." }
+    ],
+
+    "modulesLabel": "MODULES & FEATURES",
+    "modulesTitle": "Examples of what a management system can include.",
+    "modules": ["Client and opportunity management", "Task and internal process management", "Stock or inventory control", "Bookings and scheduling", "Reports and dashboards", "User permissions and access", "Notifications and alerts", "Integrations with existing tools"],
+    "modulesCaveat": "These are possibilities, not a fixed package — every system is built only with the modules that make sense for the operation, after a diagnosis.",
+
+    "adaptLabel": "BUILT AROUND YOUR OPERATION",
+    "adaptTitle": "How we adapt the system to how the business already works.",
+    "adaptText": "Instead of asking the business to adapt to generic software, we start from the real process: how information flows today, who uses it, and what decisions depend on it. The system is designed from that reality, not the other way around.",
+
+    "whenCustomLabel": "WHEN CUSTOM MAKES SENSE",
+    "whenCustomTitle": "Custom doesn't always mean built from scratch.",
+    "whenCustomText": "In some cases, the right answer is integrating and configuring tools that already exist. In others, the processes are specific enough to justify building a solution from the ground up. That call is made case by case, based on the initial diagnosis — never before it.",
+
+    "processLabel": "HOW THE PROCESS WORKS",
+    "processTitle": "From diagnosis to a system up and running.",
+    "process": [
+      { "title": "Free initial diagnosis", "desc": "We assess the current processes and identify whether a management system makes sense." },
+      { "title": "Process mapping", "desc": "We understand, in detail, how the operation runs today." },
+      { "title": "Solution definition and proposal", "desc": "We present the scope, recommended modules and investment, before moving forward." },
+      { "title": "Development or configuration", "desc": "We build from scratch or adapt existing tools, whichever fits best." },
+      { "title": "Testing and deployment", "desc": "We validate the system with the people who'll use it day to day." },
+      { "title": "Support and evolution", "desc": "We stay available for adjustments as the operation changes." }
+    ],
+
+    "faqLabel": "FREQUENTLY ASKED QUESTIONS",
+    "faqTitle": "Before requesting a diagnosis.",
+    "faq": [
+      { "q": "Is this the same as Onda's Software page?", "a": "No. The Software page presents Onda's custom software development service more broadly. This page focuses specifically on management systems and helps you figure out whether your business needs one." },
+      { "q": "Do I need to build a system from scratch?", "a": "Not always. In some cases, the right answer is configuring or integrating tools that already exist. The initial diagnosis helps identify the right path." },
+      { "q": "How much does a custom management system cost?", "a": "It depends on the scope, modules and complexity. After the diagnosis, we present a proposal with a defined scope and investment." },
+      { "q": "Is the initial diagnosis really free?", "a": "Yes. It's there to understand the context and assess whether moving forward makes sense — it's not unlimited technical consulting, and it doesn't commit you to anything." },
+      { "q": "How long does implementation take?", "a": "It depends on complexity and the modules involved. The timeline is set after mapping the processes." }
+    ],
+
+    "ctaTitle": "Let's find out if your business needs a management system.",
+    "ctaSub": "Tell us how your operation runs today. We'll assess the context and tell you honestly whether a custom management system makes sense.",
+    "ctaButton": "Request a free diagnosis",
+    "ctaNote": "A preliminary assessment, no commitment. Not a substitute for in-depth technical consulting."
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",
