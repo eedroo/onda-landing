@@ -33,6 +33,10 @@
     "software": {
       "title": "Custom Software — Onda",
       "description": "We build custom software that simplifies operations and centralises information. Solutions designed around your business's real needs."
+    },
+    "websites": {
+      "title": "Website Design & Digital Development | Onda",
+      "description": "We build websites, landing pages, online stores and digital platforms combining strategy, design and technology to help businesses grow."
     }
   },
   "contactForm": {
@@ -210,6 +214,101 @@
       { "q": "Can I hire just one automation?", "a": "Yes. Automation and AI can be hired as standalone projects or integrated into a website or system built by Onda." },
       { "q": "Do you work with my industry?", "a": "We work with many types of businesses. We have particular interest in services, hospitality, tourism, wellness, healthcare, restaurants, retail and businesses that depend on digital processes to grow." }
     ]
+  },
+  "websitesPage": {
+    "eyebrow": "WEBSITES & DIGITAL EXPERIENCES",
+    "h1": "Your business deserves more than just being online.",
+    "sub": "We build websites and digital platforms that combine strategy, design and technology to present your business better, win opportunities and grow with you.",
+    "ctaPrimary": "Request a review of my project",
+
+    "problemsLabel": "DIGITAL PRESENCE SHOULD DO A JOB",
+    "problemsTitle": "Being online isn't the same as making the most of digital.",
+    "problemsSub": "Many businesses have a website, but few are actually using it as a growth tool.",
+    "problems": [
+      { "title": "A presence that doesn't represent the business", "desc": "The website hasn't kept pace with the company's quality, positioning or growth." },
+      { "title": "Visitors who don't turn into opportunities", "desc": "Information isn't organised, navigation is confusing, and visitors don't know what to do next." },
+      { "title": "An experience that doesn't quite work", "desc": "The website is slow, hard to use on mobile, or doesn't offer a decent user experience." },
+      { "title": "A structure that hasn't kept up with growth", "desc": "The business has evolved, but the website is still limited, cut off from the company's tools and processes." }
+    ],
+
+    "solutionsLabel": "DIGITAL SOLUTIONS",
+    "solutionsTitle": "The right structure for each goal.",
+    "solutionsSub": "Not every business needs the same website. We build digital solutions based on the size, goals and needs of each project.",
+    "solutions": [
+      {
+        "name": "Institutional websites",
+        "desc": "For businesses that need to communicate their value proposition better, present their services and build a professional digital presence.",
+        "features": ["Institutional pages", "Service presentation", "Portfolio and projects", "Contact forms", "Integration with external tools", "Technical SEO"]
+      },
+      {
+        "name": "Landing pages",
+        "desc": "Pages built around one specific action, such as capturing leads, promoting a service, presenting a campaign or a launch.",
+        "features": ["Conversion-focused structure", "Lead capture forms", "CRM and marketing integrations", "Tracking and analytics", "Testing and optimisation"]
+      },
+      {
+        "name": "E-commerce",
+        "desc": "Online stores designed to showcase products, manage sales and provide a simple, intuitive shopping experience.",
+        "features": ["Product catalogue", "Cart and checkout", "Payment integration", "Order management", "Logistics integrations", "Content and product management"]
+      },
+      {
+        "name": "Digital platforms",
+        "desc": "Digital experiences with specific functionality, built to meet needs that go beyond a conventional website.",
+        "features": ["Private areas", "Client portals", "Booking systems", "Dashboards", "Content management", "Integrations and APIs", "Custom functionality"]
+      }
+    ],
+    "solutionsNote": "The features listed are possibilities, not automatic inclusions in every project — implementation depends on the agreed scope and architecture.",
+
+    "layersLabel": "BEYOND DESIGN",
+    "layersTitle": "A good website is built in layers.",
+    "layers": [
+      { "name": "Strategy", "desc": "Before design, we understand the business, the audience and the goal of the digital presence." },
+      { "name": "Experience", "desc": "We organise information and journeys so visitors find what they need and know how to move forward." },
+      { "name": "Design", "desc": "We build a visual language consistent with the brand, with attention to hierarchy, legibility and consistency." },
+      { "name": "Technology", "desc": "We choose the architecture and tools suited to the project, favouring performance, maintenance and evolution." },
+      { "name": "Performance & visibility", "desc": "We factor in speed, responsiveness, technical SEO, accessibility and measuring results." }
+    ],
+
+    "integrationsLabel": "CONNECTED TO YOUR BUSINESS",
+    "integrationsTitle": "Your website doesn't need to work in isolation.",
+    "integrationsSub": "Where it makes sense, we connect the digital experience to the tools and processes already part of the business's operation.",
+    "integrationsCenter": "Your website",
+    "integrations": ["WhatsApp & contact channels", "Google Analytics", "Booking & scheduling", "Payment platforms", "CRM", "Email marketing", "Management systems", "External APIs"],
+    "integrationsCaveat": "Each integration's availability depends on the APIs, licences and technical conditions of the platforms involved.",
+
+    "processLabel": "THE ONDA PROCESS",
+    "processTitle": "From first understanding to the final experience.",
+    "process": [
+      { "title": "Discovery", "desc": "We understand the business, the goals, the audience and the problem the project needs to solve." },
+      { "title": "Structure", "desc": "We define architecture, pages, features, integrations and priorities." },
+      { "title": "Proposal", "desc": "We present the project's scope, technical approach, estimated timeline and investment." },
+      { "title": "Design & development", "desc": "We build the visual experience and implement the solution according to the approved scope." },
+      { "title": "Testing & rollout", "desc": "We validate responsiveness, functionality, performance and technical elements before launch." },
+      { "title": "Evolution", "desc": "We support the solution through maintenance and improvements, where contracted." }
+    ],
+
+    "techLabel": "TECHNOLOGY SHOULD SERVE THE GOAL",
+    "techTitle": "We don't pick tools because they're trendy. We pick them for what the project needs.",
+    "techSub": "Every project has different needs. The technology should match the goals, the complexity and how the solution needs to evolve.",
+    "techList": ["WordPress and other content management platforms", "Shopify and e-commerce solutions", "Custom development", "Modern web frameworks and technologies", "API-based integrations"],
+
+    "faqLabel": "FREQUENTLY ASKED QUESTIONS",
+    "faqTitle": "Before starting your project.",
+    "faq": [
+      { "q": "How much does it cost to build a website?", "a": "Cost depends on the type of solution, the number of pages, the features, the integrations and the project's complexity. Once we understand your needs, we present a proposal with defined scope and investment." },
+      { "q": "How long does it take to build a website?", "a": "It depends on the project's size and complexity, content availability and approval processes. The estimated timeline is set out in the proposal." },
+      { "q": "Does Onda work with WordPress?", "a": "Yes. We can work with WordPress and other platforms when they suit the project's goals. We also build custom solutions when the needs justify that approach." },
+      { "q": "Can I update my website's content myself?", "a": "Yes, when the project includes a suitable content management setup. Editing capabilities are defined during planning." },
+      { "q": "Will the website be optimised for mobile?", "a": "Responsiveness is part of our development approach. The experience should adapt to different screen sizes." },
+      { "q": "Does the website include SEO?", "a": "We cover the fundamentals of technical SEO, structure, indexing and content organisation. Ongoing SEO strategy and editorial production can be contracted separately." },
+      { "q": "Does Onda offer maintenance after launch?", "a": "Yes. We can support the website through maintenance and evolution plans, with conditions and scope defined separately." },
+      { "q": "Can I integrate the website with other tools?", "a": "Yes, where the technical conditions and APIs allow it. Integrations are assessed and specified before development." }
+    ],
+
+    "ctaLabel": "LET'S BUILD?",
+    "ctaTitle": "The next step for your business can start here.",
+    "ctaSub": "Tell us what you'd like to build, improve or transform. We'll review your project and work out the right solution.",
+    "ctaButton": "Request a review of my project",
+    "ctaNote": "No commitment. First, we want to understand what your business needs."
   },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",

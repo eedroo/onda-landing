@@ -5,6 +5,7 @@ import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import Home from './pages/Home.jsx'
 import Contacto from './pages/Contacto.jsx'
 import Software from './pages/Software.jsx'
+import Websites from './pages/Websites.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Mesma árvore de rotas do App.jsx (sem BrowserRouter — aqui usamos
@@ -23,6 +24,8 @@ export function renderApp(pathname) {
           <Route path="/en/contact" element={<Contacto />} />
           <Route path="/software" element={<Software />} />
           <Route path="/en/software" element={<Software />} />
+          <Route path="/websites" element={<Websites />} />
+          <Route path="/en/websites" element={<Websites />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

@@ -255,6 +255,12 @@ export const sharedCss = tokensCss + `
   /* ── COMPARISON NOTE (ComparisonSection) ── */
   .comparison-note { margin-top: var(--space-xl); font-size: 0.9rem; color: var(--muted); max-width: 680px; line-height: 1.7; }
 
+  /* ── TAG (etiqueta pequena — Creative.Onda, funcionalidades, stack tecnológica) ── */
+  .tag {
+    background: rgba(255,255,255,0.05); border: var(--hairline); color: var(--muted);
+    padding: 0.4rem 0.9rem; border-radius: var(--radius-pill); font-size: 0.8rem;
+  }
+
   /* ── FOOTER ── */
   footer {
     border-top: var(--hairline); padding: 3rem 2.5rem;
@@ -269,6 +275,15 @@ export const sharedCss = tokensCss + `
   /* ── FADE IN ── */
   .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Quem pede menos movimento vê o conteúdo logo, sem a transição de
+     entrada — aplica-se a qualquer página que use .fade-in (inclui as
+     sections do Sprint 3). Não toca nas animações próprias da Home
+     (Three.js do Hero, scroll storytelling do Problema) — isso fica para
+     uma passagem de acessibilidade dedicada, não parte deste sprint. */
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in { opacity: 1; transform: none; transition: none; }
+  }
 
   /* Visualmente oculto, mas presente no texto extraído por leitores de
      ecrã e crawlers — usado para repor o espaço que um <br/> não dá ao

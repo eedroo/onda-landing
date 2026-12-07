@@ -262,11 +262,22 @@ const css = `
     font-weight: 700; letter-spacing: -0.025em; color: var(--offwhite);
   }
   .planos-cta-title span { font-weight: 900; }
-  .spiral-svg { opacity: 0.5; }
+  /* max-width/height:auto em falta: o SVG tinha width="420" fixo e
+     ultrapassava ecrãs mais estreitos que isso — mesma causa do overflow
+     horizontal do .pb-glow acima, corrigida da mesma forma (cap, não
+     esconder: este elemento é sempre visível, não é um efeito de hover). */
+  .spiral-svg { opacity: 0.5; max-width: 100%; height: auto; }
 
   @media (max-width: 900px) {
     .planos-bento { grid-template-columns: 1fr; }
     .plano-box.tall { grid-row: auto; }
+    /* O glow segue o cursor do rato — não existe em touch, e os 500px/120px
+       do próprio elemento (invisíveis, opacity:0 em repouso) escapavam ao
+       overflow:hidden do pai o suficiente para causar overflow horizontal
+       da página inteira em ecrãs estreitos. Desativar abaixo de 900px
+       remove a causa sem mudar nada visível (o glow só aparece ao mover o
+       rato, que não existe nestes ecrãs). */
+    .pb-glow, .pb-border-glow { display: none; }
   }
   
   /* ── MÉTODO ── */
@@ -303,10 +314,7 @@ const css = `
     display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
   }
   .creative-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
-  .tag {
-    background: rgba(255,255,255,0.05); border: var(--hairline); color: var(--muted);
-    padding: 0.4rem 0.9rem; border-radius: 99px; font-size: 0.8rem;
-  }
+  /* .tag — partilhada, ver src/styles/shared.js */
 
   /* ── FAQ (secção embutida na Home — classes .faq-* partilhadas, ver src/styles/shared.js) ── */
   #faq { border-top: var(--hairline); }

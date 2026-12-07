@@ -33,6 +33,10 @@
     "software": {
       "title": "Software Personalizado — Onda",
       "description": "Desenvolvemos software personalizado que simplifica operações e centraliza informação. Soluções construídas a partir das necessidades reais do seu negócio."
+    },
+    "websites": {
+      "title": "Criação de Websites e Plataformas Digitais | Onda",
+      "description": "Desenvolvemos websites, landing pages, lojas online e plataformas digitais que combinam estratégia, design e tecnologia para fazer o seu negócio crescer."
     }
   },
   "contactForm": {
@@ -210,6 +214,101 @@
       { "q": "Posso contratar apenas uma automação?", "a": "Sim. Automação e IA podem ser contratadas como projetos independentes ou integradas num website ou sistema desenvolvido pela Onda." },
       { "q": "Trabalham com o meu setor?", "a": "Trabalhamos com diferentes tipos de negócios. Temos particular interesse em empresas de serviços, hotelaria, turismo, wellness, saúde, restauração, retalho e negócios que dependem de processos digitais para crescer." }
     ]
+  },
+  "websitesPage": {
+    "eyebrow": "WEBSITES & DIGITAL EXPERIENCES",
+    "h1": "O seu negócio merece mais do que apenas estar online.",
+    "sub": "Criamos websites e plataformas digitais que combinam estratégia, design e tecnologia para apresentar melhor o seu negócio, conquistar oportunidades e acompanhar o seu crescimento.",
+    "ctaPrimary": "Solicitar análise ao meu projeto",
+
+    "problemsLabel": "A PRESENÇA DIGITAL DEVE TER UMA FUNÇÃO",
+    "problemsTitle": "Estar online não significa estar a aproveitar o potencial do digital.",
+    "problemsSub": "Muitas empresas têm um website, mas poucas conseguem utilizá-lo verdadeiramente como uma ferramenta de crescimento.",
+    "problems": [
+      { "title": "Uma presença que não representa o negócio", "desc": "O website já não acompanha a qualidade, o posicionamento ou a evolução da empresa." },
+      { "title": "Visitantes que não se transformam em oportunidades", "desc": "A informação não está organizada, a navegação é confusa e o visitante não percebe qual deve ser o próximo passo." },
+      { "title": "Uma experiência pouco funcional", "desc": "O website é lento, difícil de utilizar em dispositivos móveis ou não oferece uma experiência adequada ao utilizador." },
+      { "title": "Uma estrutura que não acompanha o crescimento", "desc": "O negócio evoluiu, mas o website continua limitado, isolado das ferramentas e dos processos da empresa." }
+    ],
+
+    "solutionsLabel": "SOLUÇÕES DIGITAIS",
+    "solutionsTitle": "A estrutura certa para cada objetivo.",
+    "solutionsSub": "Nem todos os negócios precisam do mesmo website. Desenvolvemos soluções digitais de acordo com a dimensão, os objetivos e as necessidades de cada projeto.",
+    "solutions": [
+      {
+        "name": "Websites institucionais",
+        "desc": "Para empresas que precisam de comunicar melhor a sua proposta de valor, apresentar os seus serviços e construir uma presença digital profissional.",
+        "features": ["Páginas institucionais", "Apresentação de serviços", "Portefólio e projetos", "Formulários de contacto", "Integração com ferramentas externas", "SEO técnico"]
+      },
+      {
+        "name": "Landing pages",
+        "desc": "Páginas orientadas para uma ação específica, como captar contactos, divulgar um serviço, apresentar uma campanha ou promover um lançamento.",
+        "features": ["Estrutura orientada à conversão", "Formulários de captação", "Integrações com CRM e marketing", "Tracking e analytics", "Testes e otimização"]
+      },
+      {
+        "name": "E-commerce",
+        "desc": "Lojas online concebidas para apresentar produtos, gerir vendas e proporcionar uma experiência de compra simples e intuitiva.",
+        "features": ["Catálogo de produtos", "Carrinho e checkout", "Integração de pagamentos", "Gestão de encomendas", "Integrações logísticas", "Gestão de conteúdos e produtos"]
+      },
+      {
+        "name": "Plataformas digitais",
+        "desc": "Experiências digitais com funcionalidades específicas, desenvolvidas para responder a necessidades que ultrapassam um website convencional.",
+        "features": ["Áreas reservadas", "Portais de clientes", "Sistemas de reservas", "Dashboards", "Gestão de conteúdos", "Integrações e APIs", "Funcionalidades personalizadas"]
+      }
+    ],
+    "solutionsNote": "As funcionalidades apresentadas são possibilidades, não estão incluídas automaticamente em todos os projetos — a implementação depende do âmbito e da arquitetura acordados.",
+
+    "layersLabel": "PARA ALÉM DO DESIGN",
+    "layersTitle": "Um bom website é construído em várias camadas.",
+    "layers": [
+      { "name": "Estratégia", "desc": "Antes do design, entendemos o negócio, o público e o objetivo da presença digital." },
+      { "name": "Experiência", "desc": "Organizamos a informação e os percursos para que o utilizador encontre o que procura e saiba como avançar." },
+      { "name": "Design", "desc": "Criamos uma linguagem visual coerente com a marca, com atenção à hierarquia, legibilidade e consistência." },
+      { "name": "Tecnologia", "desc": "Escolhemos a arquitetura e as ferramentas adequadas ao projeto, privilegiando desempenho, manutenção e evolução." },
+      { "name": "Performance e visibilidade", "desc": "Consideramos velocidade, responsividade, SEO técnico, acessibilidade e medição de resultados." }
+    ],
+
+    "integrationsLabel": "CONECTADO AO SEU NEGÓCIO",
+    "integrationsTitle": "O website não precisa de funcionar isoladamente.",
+    "integrationsSub": "Quando faz sentido, conectamos a experiência digital às ferramentas e aos processos que já fazem parte da operação da empresa.",
+    "integrationsCenter": "O seu website",
+    "integrations": ["WhatsApp e canais de contacto", "Google Analytics", "Reservas e agendamento", "Plataformas de pagamento", "CRM", "Email marketing", "Sistemas de gestão", "APIs externas"],
+    "integrationsCaveat": "A disponibilidade de cada integração depende das APIs, licenças e condições técnicas das plataformas envolvidas.",
+
+    "processLabel": "O PROCESSO ONDA",
+    "processTitle": "Do primeiro entendimento à experiência final.",
+    "process": [
+      { "title": "Descoberta", "desc": "Entendemos o negócio, os objetivos, o público e o problema que o projeto precisa de resolver." },
+      { "title": "Estrutura", "desc": "Definimos arquitetura, páginas, funcionalidades, integrações e prioridades." },
+      { "title": "Proposta", "desc": "Apresentamos o âmbito do projeto, a abordagem técnica, os prazos estimados e o investimento." },
+      { "title": "Design e desenvolvimento", "desc": "Construímos a experiência visual e implementamos a solução de acordo com o âmbito aprovado." },
+      { "title": "Testes e implementação", "desc": "Validamos responsividade, funcionalidades, desempenho e os elementos técnicos antes do lançamento." },
+      { "title": "Evolução", "desc": "Acompanhamos a solução através de manutenção e melhorias, quando contratadas." }
+    ],
+
+    "techLabel": "A TECNOLOGIA DEVE SERVIR O OBJETIVO",
+    "techTitle": "Não escolhemos ferramentas por tendência. Escolhemos pelo que o projeto precisa.",
+    "techSub": "Cada projeto tem necessidades diferentes. A tecnologia deve responder aos objetivos, à complexidade e à capacidade de evolução da solução.",
+    "techList": ["WordPress e outras plataformas de gestão de conteúdos", "Shopify e soluções de e-commerce", "Desenvolvimento personalizado", "Frameworks e tecnologias web modernas", "Integrações através de APIs"],
+
+    "faqLabel": "PERGUNTAS FREQUENTES",
+    "faqTitle": "Antes de começar o seu projeto.",
+    "faq": [
+      { "q": "Quanto custa desenvolver um website?", "a": "O investimento depende do tipo de solução, da quantidade de páginas, das funcionalidades, das integrações e da complexidade do projeto. Após entendermos as necessidades, apresentamos uma proposta com âmbito e investimento definidos." },
+      { "q": "Quanto tempo demora a desenvolver um website?", "a": "Depende da dimensão e complexidade do projeto, da disponibilidade dos conteúdos e dos processos de aprovação. O prazo estimado é definido na proposta." },
+      { "q": "A Onda trabalha com WordPress?", "a": "Sim. Podemos trabalhar com WordPress e outras plataformas quando são adequadas aos objetivos do projeto. Também desenvolvemos soluções personalizadas quando as necessidades justificam essa abordagem." },
+      { "q": "Posso atualizar o conteúdo do meu website?", "a": "Sim, quando o projeto inclui uma estrutura de gestão de conteúdos adequada. As possibilidades de edição são definidas durante o planeamento." },
+      { "q": "O website será otimizado para telemóveis?", "a": "A responsividade faz parte da abordagem de desenvolvimento. A experiência deve adaptar-se a diferentes dimensões de ecrã." },
+      { "q": "O website inclui SEO?", "a": "Consideramos os fundamentos de SEO técnico, estrutura, indexação e organização de conteúdos. Estratégias contínuas de SEO e produção editorial podem ser contratadas separadamente." },
+      { "q": "A Onda faz manutenção depois do lançamento?", "a": "Sim. Podemos acompanhar o website através de planos de manutenção e evolução, com condições e âmbito definidos separadamente." },
+      { "q": "Posso integrar o website com outras ferramentas?", "a": "Sim, quando existem condições técnicas e APIs adequadas. As integrações são avaliadas e especificadas antes do desenvolvimento." }
+    ],
+
+    "ctaLabel": "VAMOS CONSTRUIR?",
+    "ctaTitle": "O próximo passo para o seu negócio pode começar aqui.",
+    "ctaSub": "Conte-nos o que pretende construir, melhorar ou transformar. Vamos analisar o seu projeto e perceber qual é a solução mais adequada.",
+    "ctaButton": "Solicitar análise ao meu projeto",
+    "ctaNote": "Sem compromisso. Primeiro, queremos compreender o que o seu negócio precisa."
   },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",
