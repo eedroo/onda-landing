@@ -808,6 +808,7 @@ function ManifestoSection() {
    Planos bento ITEM
 ───────────────────────────────────────────── */
 function PlanosBento() {
+  const { t } = useLanguage();
   const boxRefs = useRef([]);
 
   useEffect(() => {
@@ -845,53 +846,30 @@ function PlanosBento() {
     return () => window.removeEventListener('mousemove', onMove);
   }, []);
 
-  const planos = [
-    {
-      name: 'One',
-      tall: false,
-      desc: 'Para negócios que precisam de ser encontrados. Otimizamos a presença da sua empresa no Google, trabalhamos SEO local, avaliações e conteúdo para aumentar a visibilidade e facilitar que novos clientes encontrem o seu negócio. A partir de €99 + IVA/mês.',
-    },
-    {
-      name: 'Websites',
-      tall: false,
-      desc: 'A sua empresa merece mais do que uma presença online. Criamos websites profissionais, rápidos e pensados para apresentar o negócio, comunicar os seus serviços e transformar visitantes em oportunidades. Landing pages, websites institucionais e plataformas digitais. Desde €249 + IVA.',
-    },
-    {
-      name: 'Solutions',
-      tall: false,
-      desc: 'Transformamos processos empresariais em sistemas digitais. Mapeamos como a sua empresa funciona e desenvolvemos sistemas personalizados para organizar clientes, equipas, processos, dados e operações. CRM, dashboards, gestão, reservas, workflows e integrações. Projetos personalizados.',
-    },
-    {
-      name: 'Automation',
-      tall: false,
-      desc: 'Faça a tecnologia trabalhar por si. Automatizamos tarefas, conectamos ferramentas e utilizamos IA para reduzir trabalho manual, acelerar processos e tornar a operação mais eficiente. Emails, notificações, workflows, lead capture, relatórios, chatbots e assistentes IA. Projetos personalizados.',
-    },
-  ];
+  const planos = t('homePage.planos');
 
   return (
     <div className="planos-bento fade-in">
       {planos.map((p, i) => (
         <div
           key={p.name}
-          className={`plano-box${p.tall ? ' tall' : ''}`}
+          className="plano-box"
           ref={el => boxRefs.current[i] = el}
         >
           {/* Elemento glow que segue o cursor */}
           <div className="pb-track">
             <div className="pb-glow" />
           </div>
-          
-
 
           {/* Conteúdo por cima */}
           <div className="pb-content">
-  <div className="plano-box-dot" />
-  <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
-    <div className="plano-box-name">{p.name}</div>
-    <p className="plano-box-desc">{p.desc}</p>
-    <a href="#contacto" className="plano-box-cta">Conhecer →</a>
-  </div>
-</div>
+            <div className="plano-box-dot" />
+            <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
+              <div className="plano-box-name">{p.name}</div>
+              <p className="plano-box-desc">{p.desc}</p>
+              <a href="#contacto" className="plano-box-cta">{t('homePage.planoCta')}</a>
+            </div>
+          </div>
         </div>
       ))}
     </div>
@@ -918,29 +896,6 @@ function LineBreak() {
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
-const METODO_STEPS = [
-  { title: 'Diagnóstico', desc: 'Começamos pelo negócio. Entendemos os seus objetivos, processos, ferramentas, desafios e oportunidades.' },
-  { title: 'Estratégia', desc: 'Desenhamos a solução. Definimos o que deve ser construído, integrado ou automatizado — e o que não precisa de ser.' },
-  { title: 'Construção', desc: 'Transformamos a estratégia em tecnologia. Desenvolvemos websites, sistemas, integrações e automações adaptados à realidade da empresa.' },
-  { title: 'Evolução', desc: 'Uma boa solução não termina no lançamento. Analisamos resultados, recolhemos feedback e evoluímos a estrutura à medida que o negócio cresce.' },
-];
-
-const DIF_GENERIC_ITEMS = ['Ferramentas desconectadas', 'Processos manuais', 'Informação espalhada', 'Tarefas repetitivas', 'Sistemas que não acompanham o negócio'];
-const DIF_CUSTOM_ITEMS = ['Uma infraestrutura digital integrada', 'Processos mais simples e organizados', 'Informação centralizada', 'Automação onde faz sentido', 'Tecnologia preparada para evoluir'];
-
-const CREATIVE_TAGS = ['Branding', 'Direção Criativa', 'Campanhas', 'Fotografia', 'Vídeo', 'Conteúdo Editorial', 'Moda'];
-
-const FAQS = [
-  { q: 'Quanto custa trabalhar com a Onda?', a: 'Depende do tipo de solução. Temos serviços com preços definidos, como a nossa presença digital e websites, e projetos personalizados de software, automação e IA que são orçamentados de acordo com a complexidade. Os projetos começam em €249 + IVA para websites e €99 + IVA/mês para presença digital.' },
-  { q: 'A Onda trabalha apenas com empresas de Lisboa?', a: 'Não. A Onda está sediada em Lisboa e trabalha com empresas em Portugal e noutros mercados através de processos digitais.' },
-  { q: 'Vocês fazem apenas websites?', a: 'Não. Websites são apenas uma das nossas soluções. Desenvolvemos também software personalizado, sistemas internos, automações e soluções com IA.' },
-  { q: 'Preciso saber exatamente o que a minha empresa precisa antes de contactar a Onda?', a: 'Não. Aliás, preferimos que não. Começamos por compreender o problema e a forma como a empresa funciona. A partir daí, identificamos a solução mais adequada.' },
-  { q: 'Quanto tempo demora um projeto?', a: 'Depende do projeto. Uma landing page pode ser desenvolvida rapidamente, enquanto sistemas personalizados exigem diagnóstico, planeamento, desenvolvimento e testes. O prazo é definido antes do início do projeto.' },
-  { q: 'A Onda trabalha com manutenção depois do projeto?', a: 'Sim. Depois da implementação, podemos continuar a acompanhar a solução através de manutenção, suporte e evolução, de acordo com as necessidades do negócio.' },
-  { q: 'Posso contratar apenas uma automação?', a: 'Sim. Automação e IA podem ser contratadas como projetos independentes ou integradas num website ou sistema desenvolvido pela Onda.' },
-  { q: 'Trabalham com o meu setor?', a: 'Trabalhamos com diferentes tipos de negócios. Temos particular interesse em empresas de serviços, hotelaria, turismo, wellness, saúde, restauração, retalho e negócios que dependem de processos digitais para crescer.' },
-];
-
 export default function Home() {
   const navScrolled = useNavScroll();
   useFadeIn();
@@ -996,9 +951,9 @@ export default function Home() {
       <section id="planos">
         <div className="planos-hero fade-in">
           <SectionHeading
-            label="Pranchas"
-            title={<>Encontre a solução<LineBreak />certa para o seu negócio.</>}
-            sub="Da presença digital à transformação da operação, construímos a estrutura necessária para o próximo movimento da sua empresa."
+            label={t('homePage.planosLabel')}
+            title={<>{t('homePage.planosTitleLine1')}<LineBreak />{t('homePage.planosTitleLine2')}</>}
+            sub={t('homePage.planosSub')}
             titleClassName="planos-hero-title"
             subClassName="planos-hero-sub"
           />
@@ -1014,19 +969,19 @@ export default function Home() {
             <path d="M60 60 m0 -20 a20 20 0 1 1 -0.1 0" stroke="white" strokeWidth="0.5" fill="none" opacity="0.3"/>
             <path d="M60 60 m0 -10 a10 10 0 1 1 -0.1 0" stroke="white" strokeWidth="0.4" fill="none" opacity="0.2"/>
           </svg>
-          <p className="planos-cta-title">Quer levar o seu negócio para o próximo <span>nível?</span></p>
+          <p className="planos-cta-title">{t('homePage.planosCtaTitle')} <span>{t('homePage.planosCtaTitleSpan')}</span></p>
           <Button variant="primary" href="#contacto" style={{ fontSize:'1rem', padding:'0.9rem 2.2rem' }}>
-            Falar com a Onda
+            {t('homePage.planosCtaButton')}
           </Button>
         </div>
       </section>
 
       <section id="metodo">
         <div className="fade-in">
-          <SectionHeading label="Como trabalhamos" title="O Método Onda" />
+          <SectionHeading label={t('homePage.metodoLabel')} title={t('homePage.metodoTitle')} />
         </div>
         <ProcessSteps
-          items={METODO_STEPS}
+          items={t('homePage.metodoSteps')}
           listClassName="metodo-steps"
           stepClassName="metodo-step"
           numClassName="step-num"
@@ -1037,35 +992,35 @@ export default function Home() {
 
       <ComparisonSection
         id="diferencial"
-        label="Porquê a Onda"
-        title={<>Menos ferramentas.<LineBreak />Mais estrutura.</>}
-        genericTitle="O que muitas empresas acabam por ter"
-        customTitle="O que a Onda constrói"
-        genericItems={DIF_GENERIC_ITEMS}
-        customItems={DIF_CUSTOM_ITEMS}
+        label={t('homePage.diferencialLabel')}
+        title={<>{t('homePage.diferencialTitleLine1')}<LineBreak />{t('homePage.diferencialTitleLine2')}</>}
+        genericTitle={t('homePage.diferencialGenericTitle')}
+        customTitle={t('homePage.diferencialCustomTitle')}
+        genericItems={t('homePage.diferencialGenericItems')}
+        customItems={t('homePage.diferencialCustomItems')}
       />
 
       <section id="creative">
         <div className="creative-inner fade-in">
           <div>
-            <p className="section-label">Divisão criativa</p>
+            <p className="section-label">{t('homePage.creativeLabel')}</p>
             <h2 className="section-title">Creative<span style={{ color:'var(--accent)' }}>.</span>Onda</h2>
-            <p className="section-sub" style={{ marginTop:'1rem' }}>Quando a estratégia encontra a expressão. Para marcas que precisam de mais do que tecnologia. Direção criativa, branding, campanhas, fotografia, vídeo e conteúdo editorial para construir marcas com identidade e diferenciação.</p>
+            <p className="section-sub" style={{ marginTop:'1rem' }}>{t('homePage.creativeDesc')}</p>
             <div className="creative-tags">
-              {CREATIVE_TAGS.map(t => (
-                <span key={t} className="tag">{t}</span>
+              {t('homePage.creativeTags').map(tag => (
+                <span key={tag} className="tag">{tag}</span>
               ))}
             </div>
-            <Button variant="primary" href="#contacto" style={{ marginTop:'2rem', display:'inline-block' }}>Conhecer Creative →</Button>
+            <Button variant="primary" href="#contacto" style={{ marginTop:'2rem', display:'inline-block' }}>{t('homePage.creativeButton')}</Button>
           </div>
           <div style={{ textAlign:'center' }}>
             <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(61,142,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'5rem' }}>✦</div>
-            <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>Uma extensão da Onda<LineBreak />para projetos que pedem uma abordagem mais criativa.</p>
+            <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>{t('homePage.creativeCaptionLine1')}<LineBreak />{t('homePage.creativeCaptionLine2')}</p>
           </div>
         </div>
       </section>
 
-      <FaqSection id="faq" label="Perguntas frequentes" title="Respostas diretas." items={FAQS} />
+      <FaqSection id="faq" label={t('homePage.faqLabel')} title={t('homePage.faqTitle')} items={t('homePage.faq')} />
 
       <CTASection
         id="cta-final"

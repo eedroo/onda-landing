@@ -158,6 +158,59 @@
     "ctaButton": "Solicitar diagnóstico gratuito",
     "ctaNote": "Sem compromisso. Todos os pedidos são analisados pela equipa da Onda."
   },
+  "homePage": {
+    "planosLabel": "Pranchas",
+    "planosTitleLine1": "Encontre a solução",
+    "planosTitleLine2": "certa para o seu negócio.",
+    "planosSub": "Da presença digital à transformação da operação, construímos a estrutura necessária para o próximo movimento da sua empresa.",
+    "planos": [
+      { "name": "One", "desc": "Para negócios que precisam de ser encontrados. Otimizamos a presença da sua empresa no Google, trabalhamos SEO local, avaliações e conteúdo para aumentar a visibilidade e facilitar que novos clientes encontrem o seu negócio. A partir de €99 + IVA/mês." },
+      { "name": "Websites", "desc": "A sua empresa merece mais do que uma presença online. Criamos websites profissionais, rápidos e pensados para apresentar o negócio, comunicar os seus serviços e transformar visitantes em oportunidades. Landing pages, websites institucionais e plataformas digitais. Desde €249 + IVA." },
+      { "name": "Solutions", "desc": "Transformamos processos empresariais em sistemas digitais. Mapeamos como a sua empresa funciona e desenvolvemos sistemas personalizados para organizar clientes, equipas, processos, dados e operações. CRM, dashboards, gestão, reservas, workflows e integrações. Projetos personalizados." },
+      { "name": "Automation", "desc": "Faça a tecnologia trabalhar por si. Automatizamos tarefas, conectamos ferramentas e utilizamos IA para reduzir trabalho manual, acelerar processos e tornar a operação mais eficiente. Emails, notificações, workflows, lead capture, relatórios, chatbots e assistentes IA. Projetos personalizados." }
+    ],
+    "planoCta": "Conhecer →",
+    "planosCtaTitle": "Quer levar o seu negócio para o próximo",
+    "planosCtaTitleSpan": "nível?",
+    "planosCtaButton": "Falar com a Onda",
+
+    "metodoLabel": "Como trabalhamos",
+    "metodoTitle": "O Método Onda",
+    "metodoSteps": [
+      { "title": "Diagnóstico", "desc": "Começamos pelo negócio. Entendemos os seus objetivos, processos, ferramentas, desafios e oportunidades." },
+      { "title": "Estratégia", "desc": "Desenhamos a solução. Definimos o que deve ser construído, integrado ou automatizado — e o que não precisa de ser." },
+      { "title": "Construção", "desc": "Transformamos a estratégia em tecnologia. Desenvolvemos websites, sistemas, integrações e automações adaptados à realidade da empresa." },
+      { "title": "Evolução", "desc": "Uma boa solução não termina no lançamento. Analisamos resultados, recolhemos feedback e evoluímos a estrutura à medida que o negócio cresce." }
+    ],
+
+    "diferencialLabel": "Porquê a Onda",
+    "diferencialTitleLine1": "Menos ferramentas.",
+    "diferencialTitleLine2": "Mais estrutura.",
+    "diferencialGenericTitle": "O que muitas empresas acabam por ter",
+    "diferencialCustomTitle": "O que a Onda constrói",
+    "diferencialGenericItems": ["Ferramentas desconectadas", "Processos manuais", "Informação espalhada", "Tarefas repetitivas", "Sistemas que não acompanham o negócio"],
+    "diferencialCustomItems": ["Uma infraestrutura digital integrada", "Processos mais simples e organizados", "Informação centralizada", "Automação onde faz sentido", "Tecnologia preparada para evoluir"],
+
+    "creativeLabel": "Divisão criativa",
+    "creativeDesc": "Quando a estratégia encontra a expressão. Para marcas que precisam de mais do que tecnologia. Direção criativa, branding, campanhas, fotografia, vídeo e conteúdo editorial para construir marcas com identidade e diferenciação.",
+    "creativeTags": ["Branding", "Direção Criativa", "Campanhas", "Fotografia", "Vídeo", "Conteúdo Editorial", "Moda"],
+    "creativeButton": "Conhecer Creative →",
+    "creativeCaptionLine1": "Uma extensão da Onda",
+    "creativeCaptionLine2": "para projetos que pedem uma abordagem mais criativa.",
+
+    "faqLabel": "Perguntas frequentes",
+    "faqTitle": "Respostas diretas.",
+    "faq": [
+      { "q": "Quanto custa trabalhar com a Onda?", "a": "Depende do tipo de solução. Temos serviços com preços definidos, como a nossa presença digital e websites, e projetos personalizados de software, automação e IA que são orçamentados de acordo com a complexidade. Os projetos começam em €249 + IVA para websites e €99 + IVA/mês para presença digital." },
+      { "q": "A Onda trabalha apenas com empresas de Lisboa?", "a": "Não. A Onda está sediada em Lisboa e trabalha com empresas em Portugal e noutros mercados através de processos digitais." },
+      { "q": "Vocês fazem apenas websites?", "a": "Não. Websites são apenas uma das nossas soluções. Desenvolvemos também software personalizado, sistemas internos, automações e soluções com IA." },
+      { "q": "Preciso saber exatamente o que a minha empresa precisa antes de contactar a Onda?", "a": "Não. Aliás, preferimos que não. Começamos por compreender o problema e a forma como a empresa funciona. A partir daí, identificamos a solução mais adequada." },
+      { "q": "Quanto tempo demora um projeto?", "a": "Depende do projeto. Uma landing page pode ser desenvolvida rapidamente, enquanto sistemas personalizados exigem diagnóstico, planeamento, desenvolvimento e testes. O prazo é definido antes do início do projeto." },
+      { "q": "A Onda trabalha com manutenção depois do projeto?", "a": "Sim. Depois da implementação, podemos continuar a acompanhar a solução através de manutenção, suporte e evolução, de acordo com as necessidades do negócio." },
+      { "q": "Posso contratar apenas uma automação?", "a": "Sim. Automação e IA podem ser contratadas como projetos independentes ou integradas num website ou sistema desenvolvido pela Onda." },
+      { "q": "Trabalham com o meu setor?", "a": "Trabalhamos com diferentes tipos de negócios. Temos particular interesse em empresas de serviços, hotelaria, turismo, wellness, saúde, restauração, retalho e negócios que dependem de processos digitais para crescer." }
+    ]
+  },
   "hero": {
     "eyebrow": "Transformação Digital · Lisboa",
     "h1Line1": "Transformamos negócios",

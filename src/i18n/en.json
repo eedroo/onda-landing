@@ -158,6 +158,59 @@
     "ctaButton": "Request a free diagnostic",
     "ctaNote": "No commitment. Every request is reviewed by the Onda team."
   },
+  "homePage": {
+    "planosLabel": "Plans",
+    "planosTitleLine1": "Find the right",
+    "planosTitleLine2": "solution for your business.",
+    "planosSub": "From digital presence to full operational transformation, we build the structure your business needs for its next move.",
+    "planos": [
+      { "name": "One", "desc": "For businesses that need to be found. We optimise your company's presence on Google, work on local SEO, reviews and content to boost visibility and make it easier for new customers to find your business. From €99 + VAT/month." },
+      { "name": "Websites", "desc": "Your business deserves more than an online presence. We build fast, professional websites designed to present your business, communicate your services and turn visitors into opportunities. Landing pages, institutional websites and digital platforms. From €249 + VAT." },
+      { "name": "Solutions", "desc": "We turn business processes into digital systems. We map how your business works and build custom systems to organise clients, teams, processes, data and operations. CRM, dashboards, management, bookings, workflows and integrations. Custom-scoped projects." },
+      { "name": "Automation", "desc": "Make technology work for you. We automate tasks, connect tools and use AI to cut manual work, speed up processes and make operations more efficient. Emails, notifications, workflows, lead capture, reports, chatbots and AI assistants. Custom-scoped projects." }
+    ],
+    "planoCta": "Learn more →",
+    "planosCtaTitle": "Want to take your business to the next",
+    "planosCtaTitleSpan": "level?",
+    "planosCtaButton": "Talk to Onda",
+
+    "metodoLabel": "How we work",
+    "metodoTitle": "The Onda Method",
+    "metodoSteps": [
+      { "title": "Diagnostic", "desc": "We start with the business. We understand your goals, processes, tools, challenges and opportunities." },
+      { "title": "Strategy", "desc": "We design the solution. We define what needs to be built, integrated or automated — and what doesn't." },
+      { "title": "Build", "desc": "We turn strategy into technology. We build websites, systems, integrations and automations suited to the business's reality." },
+      { "title": "Evolution", "desc": "A good solution doesn't end at launch. We analyse results, gather feedback and evolve the structure as the business grows." }
+    ],
+
+    "diferencialLabel": "Why Onda",
+    "diferencialTitleLine1": "Fewer tools.",
+    "diferencialTitleLine2": "More structure.",
+    "diferencialGenericTitle": "What many businesses end up with",
+    "diferencialCustomTitle": "What Onda builds",
+    "diferencialGenericItems": ["Disconnected tools", "Manual processes", "Scattered information", "Repetitive tasks", "Systems that don't keep up with the business"],
+    "diferencialCustomItems": ["An integrated digital infrastructure", "Simpler, more organised processes", "Centralised information", "Automation where it makes sense", "Technology built to evolve"],
+
+    "creativeLabel": "Creative division",
+    "creativeDesc": "Where strategy meets expression. For brands that need more than technology. Creative direction, branding, campaigns, photography, video and editorial content to build brands with identity and distinction.",
+    "creativeTags": ["Branding", "Creative Direction", "Campaigns", "Photography", "Video", "Editorial Content", "Fashion"],
+    "creativeButton": "Discover Creative →",
+    "creativeCaptionLine1": "An extension of Onda",
+    "creativeCaptionLine2": "for projects that call for a more creative approach.",
+
+    "faqLabel": "Frequently asked questions",
+    "faqTitle": "Straight answers.",
+    "faq": [
+      { "q": "How much does it cost to work with Onda?", "a": "It depends on the type of solution. We have fixed-price services, like our digital presence and websites plans, and custom software, automation and AI projects quoted by complexity. Projects start at €249 + VAT for websites and €99 + VAT/month for digital presence." },
+      { "q": "Does Onda only work with businesses in Lisbon?", "a": "No. Onda is based in Lisbon and works with businesses across Portugal and other markets through digital processes." },
+      { "q": "Do you only build websites?", "a": "No. Websites are just one of our solutions. We also build custom software, internal systems, automations and AI solutions." },
+      { "q": "Do I need to know exactly what my business needs before contacting Onda?", "a": "No. In fact, we'd rather you didn't. We start by understanding the problem and how the business works. From there, we identify the right solution." },
+      { "q": "How long does a project take?", "a": "It depends on the project. A landing page can be built quickly, while custom systems need diagnostics, planning, development and testing. The timeline is set before the project starts." },
+      { "q": "Does Onda offer maintenance after the project?", "a": "Yes. After launch, we can continue supporting the solution through maintenance, support and ongoing development, based on the business's needs." },
+      { "q": "Can I hire just one automation?", "a": "Yes. Automation and AI can be hired as standalone projects or integrated into a website or system built by Onda." },
+      { "q": "Do you work with my industry?", "a": "We work with many types of businesses. We have particular interest in services, hospitality, tourism, wellness, healthcare, restaurants, retail and businesses that depend on digital processes to grow." }
+    ]
+  },
   "hero": {
     "eyebrow": "Digital Transformation · Lisbon",
     "h1Line1": "We turn businesses",
