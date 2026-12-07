@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { useLanguage } from '../i18n/LanguageProvider.jsx'
+import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
 import MobileNav from './MobileNav.jsx'
 

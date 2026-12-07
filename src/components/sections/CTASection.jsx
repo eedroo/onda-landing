@@ -1,4 +1,4 @@
-import Button from './Button.jsx'
+import Button from '../ui/Button.jsx'
 
 // Bloco de conversão final — título + subtítulo + botão, centrado. Repete-se
 // (de propósito: é o padrão de conversão único do site) em Home (3x) e

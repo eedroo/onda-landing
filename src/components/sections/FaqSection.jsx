@@ -1,4 +1,4 @@
-import FaqAccordion from './FaqAccordion.jsx'
+import FaqAccordion from '../ui/FaqAccordion.jsx'
 
 // Par "heading + FaqAccordion" repetido identicamente em Home e Software.
 export default function FaqSection({ id, label, title, items }) {

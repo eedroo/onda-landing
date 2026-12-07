@@ -1,5 +1,5 @@
-import { useLanguage } from '../i18n/LanguageProvider.jsx'
-import { anchorPath, pathFor } from '../routes.js'
+import { useLanguage } from '../../i18n/LanguageProvider.jsx'
+import { anchorPath, pathFor } from '../../routes.js'
 
 const FOOTER_ANCHOR_ITEMS = [
   { anchor: 'problema', labelKey: 'footer.sobre' },

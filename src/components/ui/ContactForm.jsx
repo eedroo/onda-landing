@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useLanguage } from '../i18n/LanguageProvider.jsx'
+import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 
 // Componente reutilizável — o formulário de contacto completo, com o seu
 // próprio estado. `onSubmitted` é opcional (usado pelo Sprint 1 para o

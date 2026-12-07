@@ -1,9 +1,9 @@
 import { useLanguage } from "../i18n/LanguageProvider.jsx";
-import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
-import ContactForm from "../components/ContactForm.jsx";
-import Seo from "../components/Seo.jsx";
-import StructuredData, { organizationJsonLd } from "../components/StructuredData.jsx";
+import Header from "../components/layout/Header.jsx";
+import Footer from "../components/layout/Footer.jsx";
+import ContactForm from "../components/ui/ContactForm.jsx";
+import Seo from "../components/seo/Seo.jsx";
+import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
 import { NAV_ANCHOR_ITEMS, anchorPath, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";

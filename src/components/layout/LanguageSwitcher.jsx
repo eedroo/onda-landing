@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useLanguage } from '../i18n/LanguageProvider.jsx'
-import { equivalentPathInOtherLang } from '../routes.js'
+import { useLanguage } from '../../i18n/LanguageProvider.jsx'
+import { equivalentPathInOtherLang } from '../../routes.js'
 
 // Seletor de idioma — encaminha sempre para a página equivalente no outro
 // idioma quando ela existe; caso contrário cai para a home desse idioma
