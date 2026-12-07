@@ -243,6 +243,15 @@ export const sharedCss = tokensCss + `
   .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
   .form-privacy { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
 
+  /* ── CTA SECTION (CTASection) ── */
+  .cta-inner { max-width: 680px; margin: 0 auto; }
+  .cta-wave-big { font-size: 5rem; line-height: 1; margin-bottom: var(--space-md); }
+  .cta-sub { margin: 0 auto var(--space-xl); text-align: center; }
+  .cta-note { margin-top: var(--space-lg); font-size: 0.82rem; color: var(--muted); }
+
+  /* ── COMPARISON NOTE (ComparisonSection) ── */
+  .comparison-note { margin-top: var(--space-xl); font-size: 0.9rem; color: var(--muted); max-width: 680px; line-height: 1.7; }
+
   /* ── FOOTER ── */
   footer {
     border-top: var(--hairline); padding: 3rem 2.5rem;

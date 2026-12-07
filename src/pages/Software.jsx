@@ -1,7 +1,12 @@
 import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
-import FaqAccordion from "../components/FaqAccordion.jsx";
+import Button from "../components/Button.jsx";
+import SectionHeading from "../components/SectionHeading.jsx";
+import CTASection from "../components/CTASection.jsx";
+import ComparisonSection from "../components/ComparisonSection.jsx";
+import FaqSection from "../components/FaqSection.jsx";
+import ProcessSteps from "../components/ProcessSteps.jsx";
 import Seo from "../components/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -52,13 +57,8 @@ const css = `
   .sw-process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
   #sw-comparacao { border-top: var(--hairline); }
-  .sw-comparison-note { margin-top: 2rem; font-size: 0.9rem; color: var(--muted); max-width: 680px; line-height: 1.7; }
-
   #sw-faq { border-top: var(--hairline); }
-
   #sw-cta { border-top: var(--hairline); text-align: center; }
-  .sw-cta-inner { max-width: 680px; margin: 0 auto; }
-  .sw-cta-note { margin-top: 1.25rem; font-size: 0.82rem; color: var(--muted); }
 
   @media (max-width: 900px) {
     .sw-systems-grid, .sw-process-list { grid-template-columns: 1fr; }
@@ -101,13 +101,12 @@ export default function Software() {
           <p className="section-label">{t('softwarePage.eyebrow')}</p>
           <h1>{t('softwarePage.h1')}</h1>
           <p className="sw-hero-sub">{t('softwarePage.sub')}</p>
-          <a href={contactoPath} className="btn-primary">{t('softwarePage.ctaPrimary')}</a>
+          <Button variant="primary" href={contactoPath}>{t('softwarePage.ctaPrimary')}</Button>
         </div>
       </section>
 
       <section id="sw-problemas">
-        <p className="section-label">{t('softwarePage.problemsLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.problemsTitle')}</h2>
+        <SectionHeading label={t('softwarePage.problemsLabel')} title={t('softwarePage.problemsTitle')} />
         <div className="sw-problem-list fade-in">
           {t('softwarePage.problems').map((p, i) => (
             <div key={i} className="sw-problem-item"><div className="sw-problem-dot" />{p}</div>
@@ -116,8 +115,7 @@ export default function Software() {
       </section>
 
       <section id="sw-sistemas">
-        <p className="section-label">{t('softwarePage.systemsLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.systemsTitle')}</h2>
+        <SectionHeading label={t('softwarePage.systemsLabel')} title={t('softwarePage.systemsTitle')} />
         <div className="sw-systems-grid fade-in">
           {systems.map((s, i) => (
             <div key={i} className="sw-system-card">
@@ -130,8 +128,7 @@ export default function Software() {
       </section>
 
       <section id="sw-modulos">
-        <p className="section-label">{t('softwarePage.modulesLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.modulesTitle')}</h2>
+        <SectionHeading label={t('softwarePage.modulesLabel')} title={t('softwarePage.modulesTitle')} />
         <div className="sw-modules-list fade-in">
           {modules.map((m, i) => (
             <div key={i} className="sw-module-item"><div className="sw-module-dot" />{m}</div>
@@ -142,63 +139,39 @@ export default function Software() {
       </section>
 
       <section id="sw-processo">
-        <p className="section-label">{t('softwarePage.processLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.processTitle')}</h2>
-        <div className="sw-process-list fade-in">
-          {process.map((step, i) => (
-            <div key={i} className="sw-process-step">
-              <div className="sw-process-num">{String(i + 1).padStart(2, '0')}</div>
-              <div className="sw-process-title">{step.title}</div>
-              <div className="sw-process-desc">{step.desc}</div>
-            </div>
-          ))}
-        </div>
+        <SectionHeading label={t('softwarePage.processLabel')} title={t('softwarePage.processTitle')} />
+        <ProcessSteps
+          items={process}
+          listClassName="sw-process-list"
+          stepClassName="sw-process-step"
+          numClassName="sw-process-num"
+          titleClassName="sw-process-title"
+          descClassName="sw-process-desc"
+        />
       </section>
 
-      <section id="sw-comparacao">
-        <p className="section-label">{t('softwarePage.comparisonLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.comparisonTitle')}</h2>
-        <div className="dif-grid fade-in">
-          <div className="dif-card">
-            <div className="dif-card-title">{t('softwarePage.comparisonGenericTitle')}</div>
-            <div className="dif-items">
-              {genericItems.map((item, i) => (
-                <div key={i} className="dif-item strike"><div className="dif-dot gray" />{item}</div>
-              ))}
-            </div>
-          </div>
-          <div className="dif-card" style={{ borderColor: 'rgba(61,142,255,0.2)' }}>
-            <div className="dif-card-title" style={{ color: 'var(--accent)' }}>{t('softwarePage.comparisonCustomTitle')}</div>
-            <div className="dif-items">
-              {customItems.map((item, i) => (
-                <div key={i} className="dif-item highlight"><div className="dif-dot blue" />{item}</div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <p className="sw-comparison-note">{t('softwarePage.comparisonNote')}</p>
-      </section>
+      <ComparisonSection
+        id="sw-comparacao"
+        label={t('softwarePage.comparisonLabel')}
+        title={t('softwarePage.comparisonTitle')}
+        genericTitle={t('softwarePage.comparisonGenericTitle')}
+        customTitle={t('softwarePage.comparisonCustomTitle')}
+        genericItems={genericItems}
+        customItems={customItems}
+        note={t('softwarePage.comparisonNote')}
+      />
 
-      <section id="sw-faq">
-        <p className="section-label">{t('softwarePage.faqLabel')}</p>
-        <h2 className="section-title">{t('softwarePage.faqTitle')}</h2>
-        <FaqAccordion items={faq} />
-      </section>
+      <FaqSection id="sw-faq" label={t('softwarePage.faqLabel')} title={t('softwarePage.faqTitle')} items={faq} />
 
-      <section id="sw-cta">
-        <div className="sw-cta-inner fade-in">
-          <h2 className="section-title">{t('softwarePage.ctaTitle')}</h2>
-          <p className="section-sub" style={{ margin: '0 auto 2rem' }}>{t('softwarePage.ctaSub')}</p>
-          <a
-            href={contactoPath}
-            className="btn-primary"
-            onClick={() => trackEvent('cta_click', { cta: 'diagnostico_gratuito', page: 'software', page_language: lang })}
-          >
-            {t('softwarePage.ctaButton')}
-          </a>
-          <p className="sw-cta-note">{t('softwarePage.ctaNote')}</p>
-        </div>
-      </section>
+      <CTASection
+        id="sw-cta"
+        title={t('softwarePage.ctaTitle')}
+        sub={t('softwarePage.ctaSub')}
+        buttonLabel={t('softwarePage.ctaButton')}
+        buttonHref={contactoPath}
+        buttonOnClick={() => trackEvent('cta_click', { cta: 'diagnostico_gratuito', page: 'software', page_language: lang })}
+        note={t('softwarePage.ctaNote')}
+      />
 
       <Footer onHome={false} />
     </>

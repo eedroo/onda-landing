@@ -3,8 +3,13 @@ import * as THREE from "three";
 import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
-import FaqAccordion from "../components/FaqAccordion.jsx";
 import ContactForm from "../components/ContactForm.jsx";
+import Button from "../components/Button.jsx";
+import SectionHeading from "../components/SectionHeading.jsx";
+import CTASection from "../components/CTASection.jsx";
+import ComparisonSection from "../components/ComparisonSection.jsx";
+import FaqSection from "../components/FaqSection.jsx";
+import ProcessSteps from "../components/ProcessSteps.jsx";
 import Seo from "../components/Seo.jsx";
 import StructuredData, { organizationJsonLd, websiteJsonLd } from "../components/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -308,8 +313,7 @@ const css = `
 
   /* ── CTA FINAL ── */
   #cta-final { border-top: var(--hairline); text-align: center; }
-  .cta-final-inner { max-width: 680px; margin: 0 auto; }
-  .cta-wave-big { font-size: 5rem; line-height: 1; margin-bottom: 1rem; }
+  /* .cta-inner / .cta-wave-big — partilhadas, ver CTASection e src/styles/shared.js */
 
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
   #contacto { border-top: var(--hairline); }
@@ -914,6 +918,18 @@ function LineBreak() {
 /* ─────────────────────────────────────────────
    MAIN COMPONENT
 ───────────────────────────────────────────── */
+const METODO_STEPS = [
+  { title: 'Diagnóstico', desc: 'Começamos pelo negócio. Entendemos os seus objetivos, processos, ferramentas, desafios e oportunidades.' },
+  { title: 'Estratégia', desc: 'Desenhamos a solução. Definimos o que deve ser construído, integrado ou automatizado — e o que não precisa de ser.' },
+  { title: 'Construção', desc: 'Transformamos a estratégia em tecnologia. Desenvolvemos websites, sistemas, integrações e automações adaptados à realidade da empresa.' },
+  { title: 'Evolução', desc: 'Uma boa solução não termina no lançamento. Analisamos resultados, recolhemos feedback e evoluímos a estrutura à medida que o negócio cresce.' },
+];
+
+const DIF_GENERIC_ITEMS = ['Ferramentas desconectadas', 'Processos manuais', 'Informação espalhada', 'Tarefas repetitivas', 'Sistemas que não acompanham o negócio'];
+const DIF_CUSTOM_ITEMS = ['Uma infraestrutura digital integrada', 'Processos mais simples e organizados', 'Informação centralizada', 'Automação onde faz sentido', 'Tecnologia preparada para evoluir'];
+
+const CREATIVE_TAGS = ['Branding', 'Direção Criativa', 'Campanhas', 'Fotografia', 'Vídeo', 'Conteúdo Editorial', 'Moda'];
+
 const FAQS = [
   { q: 'Quanto custa trabalhar com a Onda?', a: 'Depende do tipo de solução. Temos serviços com preços definidos, como a nossa presença digital e websites, e projetos personalizados de software, automação e IA que são orçamentados de acordo com a complexidade. Os projetos começam em €249 + IVA para websites e €99 + IVA/mês para presença digital.' },
   { q: 'A Onda trabalha apenas com empresas de Lisboa?', a: 'Não. A Onda está sediada em Lisboa e trabalha com empresas em Portugal e noutros mercados através de processos digitais.' },
@@ -961,8 +977,8 @@ export default function Home() {
             {t('hero.sub')}
           </p>
           <div className="hero-actions">
-            <a href="#contacto" className="btn-primary" onClick={() => trackEvent('cta_click', { cta: 'hero_primary' })}>{t('hero.ctaPrimary')}</a>
-            <a href="#planos" className="btn-ghost" onClick={() => trackEvent('cta_click', { cta: 'hero_ghost' })}>{t('hero.ctaGhost')}</a>
+            <Button variant="primary" href="#contacto" onClick={() => trackEvent('cta_click', { cta: 'hero_primary' })}>{t('hero.ctaPrimary')}</Button>
+            <Button variant="ghost" href="#planos" onClick={() => trackEvent('cta_click', { cta: 'hero_ghost' })}>{t('hero.ctaGhost')}</Button>
           </div>
         </div>
         <div className="hero-scroll">
@@ -979,9 +995,13 @@ export default function Home() {
 
       <section id="planos">
         <div className="planos-hero fade-in">
-          <p className="section-label">Pranchas</p>
-          <h2 className="planos-hero-title">Encontre a solução<LineBreak />certa para o seu negócio.</h2>
-          <p className="planos-hero-sub">Da presença digital à transformação da operação, construímos a estrutura necessária para o próximo movimento da sua empresa.</p>
+          <SectionHeading
+            label="Pranchas"
+            title={<>Encontre a solução<LineBreak />certa para o seu negócio.</>}
+            sub="Da presença digital à transformação da operação, construímos a estrutura necessária para o próximo movimento da sua empresa."
+            titleClassName="planos-hero-title"
+            subClassName="planos-hero-sub"
+          />
         </div>
 
         <PlanosBento />
@@ -995,57 +1015,35 @@ export default function Home() {
             <path d="M60 60 m0 -10 a10 10 0 1 1 -0.1 0" stroke="white" strokeWidth="0.4" fill="none" opacity="0.2"/>
           </svg>
           <p className="planos-cta-title">Quer levar o seu negócio para o próximo <span>nível?</span></p>
-          <a href="#contacto" className="btn-primary" style={{ fontSize:'1rem', padding:'0.9rem 2.2rem' }}>
+          <Button variant="primary" href="#contacto" style={{ fontSize:'1rem', padding:'0.9rem 2.2rem' }}>
             Falar com a Onda
-          </a>
+          </Button>
         </div>
       </section>
 
       <section id="metodo">
         <div className="fade-in">
-          <p className="section-label">Como trabalhamos</p>
-          <h2 className="section-title">O Método Onda</h2>
+          <SectionHeading label="Como trabalhamos" title="O Método Onda" />
         </div>
-        <div className="metodo-steps fade-in">
-          {[
-            { n:'01', title:'Diagnóstico', desc:'Começamos pelo negócio. Entendemos os seus objetivos, processos, ferramentas, desafios e oportunidades.' },
-            { n:'02', title:'Estratégia',  desc:'Desenhamos a solução. Definimos o que deve ser construído, integrado ou automatizado — e o que não precisa de ser.' },
-            { n:'03', title:'Construção',  desc:'Transformamos a estratégia em tecnologia. Desenvolvemos websites, sistemas, integrações e automações adaptados à realidade da empresa.' },
-            { n:'04', title:'Evolução',    desc:'Uma boa solução não termina no lançamento. Analisamos resultados, recolhemos feedback e evoluímos a estrutura à medida que o negócio cresce.' },
-          ].map(s => (
-            <div key={s.n} className="metodo-step">
-              <div className="step-num">{s.n}</div>
-              <div className="step-title">{s.title}</div>
-              <div className="step-desc">{s.desc}</div>
-            </div>
-          ))}
-        </div>
+        <ProcessSteps
+          items={METODO_STEPS}
+          listClassName="metodo-steps"
+          stepClassName="metodo-step"
+          numClassName="step-num"
+          titleClassName="step-title"
+          descClassName="step-desc"
+        />
       </section>
 
-      <section id="diferencial">
-        <div className="fade-in">
-          <p className="section-label">Porquê a Onda</p>
-          <h2 className="section-title">Menos ferramentas.<LineBreak />Mais estrutura.</h2>
-        </div>
-        <div className="dif-grid fade-in">
-          <div className="dif-card">
-            <div className="dif-card-title">O que muitas empresas acabam por ter</div>
-            <div className="dif-items">
-              {['Ferramentas desconectadas','Processos manuais','Informação espalhada','Tarefas repetitivas','Sistemas que não acompanham o negócio'].map((item,i) => (
-                <div key={i} className="dif-item strike"><div className="dif-dot gray" />{item}</div>
-              ))}
-            </div>
-          </div>
-          <div className="dif-card" style={{ borderColor:'rgba(61,142,255,0.2)' }}>
-            <div className="dif-card-title" style={{ color:'var(--accent)' }}>O que a Onda constrói</div>
-            <div className="dif-items">
-              {['Uma infraestrutura digital integrada','Processos mais simples e organizados','Informação centralizada','Automação onde faz sentido','Tecnologia preparada para evoluir'].map((item,i) => (
-                <div key={i} className="dif-item highlight"><div className="dif-dot blue" />{item}</div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      <ComparisonSection
+        id="diferencial"
+        label="Porquê a Onda"
+        title={<>Menos ferramentas.<LineBreak />Mais estrutura.</>}
+        genericTitle="O que muitas empresas acabam por ter"
+        customTitle="O que a Onda constrói"
+        genericItems={DIF_GENERIC_ITEMS}
+        customItems={DIF_CUSTOM_ITEMS}
+      />
 
       <section id="creative">
         <div className="creative-inner fade-in">
@@ -1054,11 +1052,11 @@ export default function Home() {
             <h2 className="section-title">Creative<span style={{ color:'var(--accent)' }}>.</span>Onda</h2>
             <p className="section-sub" style={{ marginTop:'1rem' }}>Quando a estratégia encontra a expressão. Para marcas que precisam de mais do que tecnologia. Direção criativa, branding, campanhas, fotografia, vídeo e conteúdo editorial para construir marcas com identidade e diferenciação.</p>
             <div className="creative-tags">
-              {['Branding','Direção Criativa','Campanhas','Fotografia','Vídeo','Conteúdo Editorial','Moda'].map(t => (
+              {CREATIVE_TAGS.map(t => (
                 <span key={t} className="tag">{t}</span>
               ))}
             </div>
-            <a href="#contacto" className="btn-primary" style={{ marginTop:'2rem', display:'inline-block' }}>Conhecer Creative →</a>
+            <Button variant="primary" href="#contacto" style={{ marginTop:'2rem', display:'inline-block' }}>Conhecer Creative →</Button>
           </div>
           <div style={{ textAlign:'center' }}>
             <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(61,142,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'5rem' }}>✦</div>
@@ -1067,23 +1065,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq">
-        <div className="fade-in">
-          <p className="section-label">Perguntas frequentes</p>
-          <h2 className="section-title">Respostas diretas.</h2>
-        </div>
-        <FaqAccordion items={FAQS} />
-      </section>
+      <FaqSection id="faq" label="Perguntas frequentes" title="Respostas diretas." items={FAQS} />
 
-      <section id="cta-final">
-        <div className="cta-final-inner fade-in">
-          <div className="cta-wave-big">🌊</div>
-          <p className="section-label">Pronto para surfar?</p>
-          <h2 className="section-title" style={{ fontSize:'clamp(2rem,5vw,4rem)' }}>O seu próximo movimento<LineBreak />começa aqui.</h2>
-          <p className="section-sub" style={{ margin:'1.5rem auto 2.5rem', textAlign:'center' }}>Conte-nos como a sua empresa funciona hoje. Vamos identificar onde a tecnologia pode organizar, simplificar e acelerar o seu negócio.</p>
-          <a href="#contacto" className="btn-primary" style={{ fontSize:'1.05rem', padding:'1rem 2.5rem' }}>Falar com a Onda</a>
-        </div>
-      </section>
+      <CTASection
+        id="cta-final"
+        wave="🌊"
+        label="Pronto para surfar?"
+        title={<>O seu próximo movimento<LineBreak />começa aqui.</>}
+        titleStyle={{ fontSize: 'clamp(2rem,5vw,4rem)' }}
+        sub="Conte-nos como a sua empresa funciona hoje. Vamos identificar onde a tecnologia pode organizar, simplificar e acelerar o seu negócio."
+        subStyle={{ margin: '1.5rem auto 2.5rem' }}
+        buttonLabel="Falar com a Onda"
+        buttonHref="#contacto"
+        buttonStyle={{ fontSize: '1.05rem', padding: '1rem 2.5rem' }}
+      />
 
       <section id="contacto">
         <div className="fade-in" style={{ maxWidth:'720px' }}>

@@ -1,0 +1,20 @@
+import Button from './Button.jsx'
+
+// Bloco de conversão final — título + subtítulo + botão, centrado. Repete-se
+// (de propósito: é o padrão de conversão único do site) em Home (3x) e
+// Software (1x). `wave`/`label` são opcionais porque nem toda a instância os
+// usa (Home's #cta-final tem emoji + eyebrow, Software's #sw-cta não).
+export default function CTASection({ id, wave, label, title, titleStyle, sub, subStyle, buttonLabel, buttonHref, buttonStyle, buttonOnClick, note }) {
+  return (
+    <section id={id}>
+      <div className="cta-inner fade-in">
+        {wave && <div className="cta-wave-big">{wave}</div>}
+        {label && <p className="section-label">{label}</p>}
+        <h2 className="section-title" style={titleStyle}>{title}</h2>
+        {sub && <p className="section-sub cta-sub" style={subStyle}>{sub}</p>}
+        <Button variant="primary" href={buttonHref} style={buttonStyle} onClick={buttonOnClick}>{buttonLabel}</Button>
+        {note && <p className="cta-note">{note}</p>}
+      </div>
+    </section>
+  )
+}
