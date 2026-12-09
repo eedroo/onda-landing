@@ -7,7 +7,12 @@ import { tokensCss } from '../design-system/tokens.js'
 // (nav-*, footer-*, form-*, fade-in, sr-only) é contrato partilhado — mudar
 // aqui afeta todas as páginas.
 export const sharedCss = tokensCss + `
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap');
+  /* Sprint 9 — as 4 fontes oficiais (Anton, Inter Tight, JetBrains Mono,
+     Instrument Serif) já chegam via @onda/design-system/styles.css,
+     importado uma única vez em src/main.jsx (ver Sprint 8 Fase 2). O
+     @import do Google Fonts para Space Grotesk/Inter que estava aqui foi
+     removido — essas famílias deixaram de ser usadas em qualquer ficheiro
+     do site (ver var(--font-sans) abaixo). */
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,24 +20,54 @@ export const sharedCss = tokensCss + `
     --black:    #080808;
     --offwhite: #F0EEE8;
     --muted:    #888680;
-    --accent:   #3D8EFF;
     --card:     #111111;
-    --border:   rgba(255,255,255,0.08);
+
+    /* Sprint 9 — colisões de nome com @onda/design-system/tokens.css
+       (ver auditoria do Sprint 8.2), resolvidas deliberadamente:
+
+       --accent: adota o azul oficial da marca (var(--azul), #2340FF),
+       em vez do azul próprio que o site usava (#3D8EFF). Usar só para
+       FUNDOS/bordas/elementos decorativos (botões, linhas, pontos) —
+       nunca como cor de texto: a própria documentação do Design System
+       nota que "azul puro não é cor de texto no tema escuro" (falha o
+       contraste mínimo de 4.5:1 abaixo de 24px). Para texto, usar
+       --accent-text (ver abaixo) — e foi exatamente isso que mudou em
+       todas as páginas: eyebrows, números de passo e links passam a usar
+       --accent-text, não --accent.
+
+       --accent-text: token novo, mesmo valor que o Design System define
+       (#8FA0FF) — cor de texto/link acentuada, com contraste adequado
+       sobre o fundo Profundo.
+
+       --border: adota o valor oficial do tema escuro do Design System
+       (rgba(255,255,255,0.14), era 0.08) — hairlines ligeiramente mais
+       visíveis, decisão estética alinhada à nova identidade.
+
+       --radius-sm/--radius-pill: ver src/design-system/tokens.js. */
+    --accent:      var(--azul);
+    --accent-text: #8FA0FF;
+    --border:      rgba(255,255,255,0.14);
   }
 
   html { scroll-behavior: smooth; }
 
+  /* .o-root (Design System): fundo/cor/fonte de base para quem usa só
+     classes o-*/t-* sem React. Aplicamos a mesma classe ao <body> (ver
+     index.html/agendar.html) para que toda a página viva oficialmente
+     dentro do contexto visual do Design System — mas continuamos a
+     declarar background/color aqui também, explicitamente, para nunca
+     depender só da cascata de um stylesheet carregado noutro sítio. */
   body {
     background: var(--black);
     color: var(--offwhite);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.65;
     overflow-x: hidden;
   }
 
   h1,h2,h3,h4,h5 {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
@@ -50,7 +85,8 @@ export const sharedCss = tokensCss + `
     border-bottom: var(--hairline);
   }
   .nav-logo {
-    font-family: 'Space Grotesk', sans-serif;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: var(--font-sans);
     font-weight: 700; font-size: 2rem;
     letter-spacing: -0.04em; color: var(--offwhite);
     text-decoration: none;
@@ -65,22 +101,26 @@ export const sharedCss = tokensCss + `
     transition: color var(--transition-fast);
   }
   .nav-links a:hover { color: var(--offwhite); }
+  /* Sprint 9 — recibo "brand" do Design System (ver .btn-primary abaixo):
+     pill sólida na cor da marca, com a seta de ação própria do DS. */
   .nav-cta {
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
+    background: var(--azul);
+    border: 1px solid var(--azul);
     color: var(--offwhite);
     padding: 0.55rem 1.4rem;
     border-radius: var(--radius-pill);
     font-size: 0.9rem; font-weight: 500;
-    cursor: pointer; transition: all 0.25s;
-    font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: all var(--dur-base) var(--ease-mare);
+    font-family: var(--font-sans);
     text-decoration: none;
     letter-spacing: 0.01em;
+    display: inline-flex; align-items: center; gap: 0.4rem;
   }
+  .nav-cta::after { content: '↘'; font-size: 0.85em; }
   .nav-cta:hover {
-    background: var(--offwhite);
-    color: var(--black);
-    border-color: var(--offwhite);
+    background: transparent;
+    color: var(--offwhite);
+    border-color: var(--azul);
   }
   .nav-right { display: flex; align-items: center; gap: 1.25rem; }
   .nav-lang-desktop {
@@ -121,7 +161,7 @@ export const sharedCss = tokensCss + `
     align-items: center; gap: 1.75rem;
   }
   .mobile-nav-links a {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.6rem; font-weight: 600; color: var(--offwhite); text-decoration: none;
   }
   .mobile-nav-lang {
@@ -130,24 +170,31 @@ export const sharedCss = tokensCss + `
     padding: 0.5rem 1.25rem; border-radius: var(--radius-pill);
   }
 
-  /* ── BOTÕES (CTA — qualquer página) ── */
+  /* ── BOTÕES (CTA — qualquer página) ──
+     Sprint 9 — mapeamento aprovado no Sprint 8 Fase 2: primary → "brand"
+     (pill sólida na cor da marca, com seta ↘, recibo oficial do Design
+     System) e ghost → "secondary" (pill transparente com contorno). Isto
+     muda deliberadamente a cor do CTA principal de branco para azul da
+     marca — decisão já aprovada, não uma reinterpretação nova. */
   .btn-primary {
-    background: var(--offwhite);
-    color: var(--black);
-    border: 1px solid transparent;
+    background: var(--azul);
+    color: var(--offwhite);
+    border: 1px solid var(--azul);
     padding: 0.85rem 2rem;
     border-radius: var(--radius-pill);
     font-size: 0.95rem; font-weight: 600;
-    cursor: pointer; transition: all 0.25s;
-    font-family: 'Space Grotesk', sans-serif;
-    text-decoration: none; display: inline-block;
+    cursor: pointer; transition: all var(--dur-base) var(--ease-mare);
+    font-family: var(--font-sans);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
   }
+  .btn-primary::after { content: '↘'; font-size: 0.9em; transition: transform var(--dur-base) var(--ease-mare); }
   .btn-primary:hover {
     background: transparent;
     color: var(--offwhite);
-    border-color: rgba(255,255,255,0.35);
+    border-color: var(--azul);
     transform: translateY(-1px);
   }
+  .btn-primary:hover::after { transform: translate(2px,2px); }
   .btn-ghost {
     background: transparent;
     color: var(--offwhite);
@@ -156,16 +203,16 @@ export const sharedCss = tokensCss + `
     border-radius: var(--radius-pill);
     font-size: 0.95rem; font-weight: 500;
     cursor: pointer; transition: all var(--transition-fast);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     text-decoration: none; display: inline-block;
   }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.4); }
+  .btn-ghost:hover { border-color: var(--azul); }
 
   /* ── SECTIONS (tipografia base de qualquer secção, em qualquer página) ── */
   section { padding: 7rem 2.5rem; }
   .section-label {
     font-size: 0.75rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent);
+    text-transform: uppercase; color: var(--accent-text);
     margin-bottom: 1rem;
   }
   .section-title {
@@ -187,18 +234,18 @@ export const sharedCss = tokensCss + `
   }
   .comparison-divider { width: 0.5px; background: var(--border); align-self: stretch; }
   .comparison-col-title {
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; font-weight: 600;
+    font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600;
     letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: var(--space-lg);
   }
   .comparison-col-title-generic { color: var(--muted); }
-  .comparison-col-title-custom { color: var(--accent); }
+  .comparison-col-title-custom { color: var(--accent-text); }
   .comparison-items { display: flex; flex-direction: column; }
   .comparison-item {
     padding: var(--space-sm) 0; border-bottom: var(--hairline);
   }
   .comparison-item:last-child { border-bottom: none; padding-bottom: 0; }
   .comparison-item-generic { color: var(--muted); text-decoration: line-through; font-size: 0.95rem; }
-  .comparison-item-custom { color: var(--offwhite); font-size: 1.15rem; font-family: 'Space Grotesk', sans-serif; }
+  .comparison-item-custom { color: var(--offwhite); font-size: 1.15rem; font-family: var(--font-sans); }
 
   /* ── FAQ (FaqAccordion) ── */
   .faq-grid {
@@ -208,14 +255,14 @@ export const sharedCss = tokensCss + `
   .faq-item { background: var(--card); padding: 2rem; cursor: pointer; transition: background var(--transition-fast); }
   .faq-item:hover { background: #151515; }
   .faq-q {
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600;
+    font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600;
     color: var(--offwhite); margin-bottom: 0.75rem;
     display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
   }
   .faq-toggle {
     width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%;
     border: var(--hairline); display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; color: var(--accent); transition: transform var(--transition-base);
+    font-size: 1rem; color: var(--accent-text); transition: transform var(--transition-base);
   }
   .faq-item.open .faq-toggle { transform: rotate(45deg); }
   .faq-a {
@@ -231,19 +278,19 @@ export const sharedCss = tokensCss + `
   .form-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
   .form-input, .form-select {
     background: var(--card); border: var(--hairline); color: var(--offwhite);
-    padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    padding: 0.75rem 1rem; border-radius: var(--radius-input); font-size: 0.9rem; font-family: var(--font-sans);
     transition: border-color var(--transition-fast); appearance: none; -webkit-appearance: none;
   }
-  .form-input:focus, .form-select:focus { outline: none; border-color: var(--accent); }
+  .form-input:focus, .form-select:focus { outline: none; border-color: var(--azul); }
   .form-input::placeholder { color: rgba(136,134,128,0.5); }
   .form-select option { background: #111; color: var(--offwhite); }
   .form-submit {
-    grid-column: 1 / -1; background: var(--offwhite); color: var(--black); border: none;
+    grid-column: 1 / -1; background: var(--azul); color: var(--offwhite); border: 1px solid var(--azul);
     padding: 1rem 2rem; border-radius: var(--radius-pill); font-size: 1rem; font-weight: 600;
-    font-family: 'Space Grotesk', sans-serif; cursor: pointer; transition: all var(--transition-fast);
+    font-family: var(--font-sans); cursor: pointer; transition: all var(--dur-base) var(--ease-mare);
     margin-top: 1rem; width: 100%;
   }
-  .form-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+  .form-submit:hover { background: transparent; color: var(--offwhite); transform: translateY(-1px); }
   .form-privacy { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
 
   /* ── CTA SECTION (CTASection) ── */
@@ -266,7 +313,11 @@ export const sharedCss = tokensCss + `
     border-top: var(--hairline); padding: 3rem 2.5rem;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--offwhite); }
+  .footer-logo {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-sans); font-weight: 700; font-size: 1.3rem;
+    letter-spacing: -0.02em; color: var(--offwhite);
+  }
   .footer-links { display: flex; gap: 2rem; list-style: none; }
   .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color var(--transition-fast); }
   .footer-links a:hover { color: var(--offwhite); }
