@@ -9,6 +9,17 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  // @onda/design-system distribui os componentes como .jsx fonte (não
+  // pré-compilado) — ver o pacote (exports aponta para src/react/*.jsx).
+  // Por defeito, o build SSR do Vite externaliza dependências de
+  // node_modules (fica um `import` normal no bundle de saída, resolvido
+  // pelo próprio Node em runtime) — e o Node não sabe interpretar .jsx
+  // sozinho. noExternal força o Vite a processar este pacote através do
+  // mesmo pipeline (incluindo a transformação JSX) usado para o resto da
+  // app, também nos builds SSR (scripts/prerender.mjs).
+  ssr: {
+    noExternal: ['@onda/design-system'],
+  },
   build: {
     rollupOptions: {
       input: {
