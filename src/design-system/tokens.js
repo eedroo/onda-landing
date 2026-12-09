@@ -1,8 +1,18 @@
-// Tokens do Design System — nomeia a escala de espaçamento, raios, contornos,
-// transições e tipografia JÁ usada em todo o código. Evolução, não
-// reinvenção: nenhum valor visual muda aqui, só ganham nome. As cores ficam
-// onde já estavam (src/styles/shared.js :root) — já eram custom properties
-// bem feitas, não precisam de mover.
+// Tokens do site — nomeia a escala de espaçamento, raios, contornos,
+// transições e tipografia já usada em todo o código.
+//
+// Sprint 9: resolve deliberadamente as 4 colisões de nome com
+// @onda/design-system (tokens.css), identificadas na auditoria do
+// Sprint 8.2. Nenhuma fica a depender da ordem de carregamento/cascata.
+// As cores em si continuam em src/styles/shared.js :root (ver decisões
+// lá documentadas) — aqui só os não-cromáticos.
+//
+//   --radius-pill  → adotado o valor do DS (999px, era 99px). Puramente
+//                    cosmético, sem risco (nenhuma diferença visível).
+//   --radius-sm    → adotado o valor do DS (16px, era 10px). Seguro:
+//                    a única utilização que tinha (inputs do formulário)
+//                    foi movida para --radius-input (8px), o token que o
+//                    próprio DS reserva para esse caso — não --radius-sm.
 //
 // Breakpoints (não há var() dentro de @media, por isso ficam como convenção
 // documentada aqui, não como custom property): 900px (tablet/mobile),
@@ -20,11 +30,11 @@ export const tokensCss = `
     --space-3xl: 4rem;
     --space-4xl: 7rem;
 
-    /* Raios */
-    --radius-sm: 10px;
+    /* Raios — radius-sm e radius-pill alinhados ao valor oficial do DS */
+    --radius-sm: 16px;
     --radius-md: 16px;
     --radius-lg: 20px;
-    --radius-pill: 99px;
+    --radius-pill: 999px;
 
     /* Contorno — "0.5px solid var(--border)" usado em todo o site */
     --hairline: 0.5px solid var(--border);
