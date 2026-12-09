@@ -21,15 +21,15 @@ const css = `
   .cr-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .cr-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .cr-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.05; margin: 0.75rem 0 1.5rem; letter-spacing: -0.01em; }
+  .cr-hero h1 { font-family: var(--font-sans); font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.05; margin: 0.75rem 0 1.5rem; letter-spacing: -0.01em; }
   .cr-hero-sub { font-size: 1.2rem; color: var(--muted); max-width: 620px; line-height: 1.7; margin-bottom: 2.25rem; }
 
   /* Abordagem — headline grande em itálico, texto corrido ao lado. */
   #cr-abordagem { border-top: var(--hairline); display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start; }
-  .cr-approach-title { font-family: 'Space Grotesk', sans-serif; font-style: italic; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 600; line-height: 1.3; color: var(--offwhite); }
+  .cr-approach-title { font-family: var(--font-sans); font-style: italic; font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 600; line-height: 1.3; color: var(--offwhite); }
   .cr-approach-text { font-size: 1.05rem; color: var(--muted); line-height: 1.8; padding-top: 0.5rem; }
 
   /* Áreas criativas — grelha assimétrica 2x2, cada grupo com número grande
@@ -37,23 +37,23 @@ const css = `
   #cr-areas { border-top: var(--hairline); }
   .cr-areas-eyebrow {
     font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 1rem;
+    color: var(--accent-text); margin-bottom: 1rem;
   }
-  .cr-areas-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 700; margin-bottom: 3rem; max-width: 700px; }
+  .cr-areas-title { font-family: var(--font-sans); font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 700; margin-bottom: 3rem; max-width: 700px; }
   .cr-areas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
   .cr-area {
     padding: 2.5rem 2rem; border-top: var(--hairline); border-left: var(--hairline);
   }
   .cr-area:nth-child(2n) { border-left: none; }
   .cr-area:nth-child(1), .cr-area:nth-child(2) { border-top: none; }
-  .cr-area-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.25rem; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 1rem; }
-  .cr-area-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--offwhite); margin-bottom: 1.25rem; }
+  .cr-area-num { font-family: var(--font-sans); font-size: 2.25rem; font-weight: 700; color: var(--border); line-height: 1; margin-bottom: 1rem; }
+  .cr-area-name { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; color: var(--offwhite); margin-bottom: 1.25rem; }
   .cr-area-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
   /* Relação com a Onda — texto centrado, mais contido. */
   #cr-relacao { border-top: var(--hairline); text-align: center; }
   .cr-relacao-inner { max-width: 680px; margin: 0 auto; }
-  .cr-relacao-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 1.5rem; }
+  .cr-relacao-title { font-family: var(--font-sans); font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 1.5rem; }
   .cr-relacao-text { font-size: 1.05rem; color: var(--muted); line-height: 1.8; }
 
   #cr-cta { border-top: var(--hairline); text-align: center; }

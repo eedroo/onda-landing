@@ -36,7 +36,7 @@ export default function ContactForm({ onSubmitted }) {
     return (
       <div className="fade-in" style={{ marginTop: '3rem', textAlign: 'center', padding: '3rem', background: 'var(--card)', border: '0.5px solid var(--border)', borderRadius: '20px', maxWidth: '480px' }}>
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🌊</div>
-        <h3 style={{ fontFamily: "'Space Grotesk',sans-serif", marginBottom: '0.5rem' }}>{t('contactForm.sentTitle')}</h3>
+        <h3 style={{ fontFamily: "var(--font-sans)", marginBottom: '0.5rem' }}>{t('contactForm.sentTitle')}</h3>
         <p style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>{t('contactForm.sentDesc')}</p>
       </div>
     )

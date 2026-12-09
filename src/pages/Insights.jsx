@@ -19,10 +19,10 @@ const css = `
   .in-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .in-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .in-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .in-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .in-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; }
 
   #in-categorias { border-top: var(--hairline); }
@@ -35,9 +35,9 @@ const css = `
     padding: 2rem 0; border-bottom: var(--hairline);
   }
   .in-articles-list .in-article:first-child { border-top: var(--hairline); }
-  .in-article-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+  .in-article-num { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--accent-text); }
   .in-article-category { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
-  .in-article-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; max-width: 680px; }
+  .in-article-title { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; max-width: 680px; }
   .in-article-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 620px; margin-bottom: 1rem; }
 
   #in-cta { border-top: var(--hairline); text-align: center; }

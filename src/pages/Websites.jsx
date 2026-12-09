@@ -28,10 +28,10 @@ const css = `
   .ws-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .ws-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .ws-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .ws-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .ws-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
 
   /* Problema — lista editorial numerada (ver nota no Sprint 3: evitar
@@ -43,10 +43,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .ws-problem-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .ws-problem-title { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .ws-problem-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* O que desenvolvemos — lista editorial, não grid de cartões de preço.
@@ -59,8 +59,8 @@ const css = `
     padding: 2rem 0; border-bottom: var(--hairline);
   }
   .ws-solutions-list .ws-solution:first-child { border-top: var(--hairline); }
-  .ws-solution-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
-  .ws-solution-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; }
+  .ws-solution-num { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--accent-text); }
+  .ws-solution-name { font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; }
   .ws-solution-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 640px; margin-bottom: 1.25rem; }
   .ws-solution-features { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .ws-solutions-note { margin-top: 2rem; font-size: 0.82rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
@@ -75,7 +75,7 @@ const css = `
     padding: 1.25rem 0; border-bottom: var(--hairline); align-items: baseline;
   }
   .ws-layers-list .ws-layer-row:first-child { border-top: var(--hairline); }
-  .ws-layer-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
+  .ws-layer-name { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
   .ws-layer-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* Integrações — ecossistema: nó central + nós à volta, ligados por
@@ -89,7 +89,7 @@ const css = `
     width: 120px; height: 120px; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center; text-align: center;
-    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.85rem;
+    font-family: var(--font-sans); font-weight: 600; font-size: 0.85rem;
     color: var(--offwhite); padding: 0.5rem; z-index: 2;
   }
   .ws-ecosystem-node {
@@ -108,10 +108,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .ws-process-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .ws-process-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .ws-process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
   /* Tecnologia — lista simples de tags, não uma lista "para impressionar". */

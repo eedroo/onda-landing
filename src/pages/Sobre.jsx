@@ -18,10 +18,10 @@ const css = `
   .sb-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .sb-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .sb-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .sb-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .sb-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; }
 
   /* Quem somos / Visão — texto corrido editorial, sem listas, para marcar
@@ -40,17 +40,17 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .sb-think-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .sb-think-title { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .sb-think-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* O que nos orienta — manifesto visual: 3 linhas grandes centradas. */
   #sb-manifesto { border-top: var(--hairline); text-align: center; }
-  .sb-manifesto-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 700; margin: 0 auto 2.5rem; max-width: 700px; }
+  .sb-manifesto-title { font-family: var(--font-sans); font-size: clamp(1.8rem, 4vw, 2.75rem); font-weight: 700; margin: 0 auto 2.5rem; max-width: 700px; }
   .sb-manifesto-list { display: flex; flex-direction: column; gap: 1rem; align-items: center; }
-  .sb-manifesto-item { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); }
+  .sb-manifesto-item { font-family: var(--font-sans); font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); }
 
   /* As nossas áreas — 3 capacidades + nota Creative.Onda. */
   #sb-areas { border-top: var(--hairline); }
@@ -60,7 +60,7 @@ const css = `
     padding: 1.5rem 0; border-bottom: var(--hairline); align-items: center;
   }
   .sb-areas-list .sb-area-row:first-child { border-top: var(--hairline); }
-  .sb-area-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
+  .sb-area-name { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
   .sb-area-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
   .sb-creative-note { margin-top: 2rem; font-size: 0.95rem; color: var(--offwhite); max-width: 640px; line-height: 1.6; }
 
@@ -158,7 +158,7 @@ export default function Sobre() {
         </div>
         <p className="sb-creative-note fade-in">
           {t('sobrePage.creativeNote')}{' '}
-          <a href={pathFor('creative', lang)} style={{ color: 'var(--accent)' }}>{t('sobrePage.creativeLink')} →</a>
+          <a href={pathFor('creative', lang)} style={{ color: 'var(--accent-text)' }}>{t('sobrePage.creativeLink')} →</a>
         </p>
       </section>
 

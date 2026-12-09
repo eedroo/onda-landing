@@ -18,10 +18,10 @@ const css = `
   .so-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .so-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .so-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .so-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .so-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
 
   /* A nossa abordagem — 3 princípios editoriais, sem caixas. */
@@ -29,8 +29,8 @@ const css = `
   .so-approach-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
   .so-approach { padding-left: 1.5rem; border-left: var(--hairline); }
   .so-approach-list .so-approach:first-child { padding-left: 0; border-left: none; }
-  .so-approach-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.75rem; display: block; }
-  .so-approach-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
+  .so-approach-num { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; color: var(--accent-text); margin-bottom: 0.75rem; display: block; }
+  .so-approach-title { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .so-approach-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* As três soluções — o centro da página: lista editorial grande, cada
@@ -45,9 +45,9 @@ const css = `
     padding: 3rem 0; border-bottom: var(--hairline);
   }
   .so-solutions-list .so-solution:first-child { border-top: var(--hairline); }
-  .so-solution-num { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--border); line-height: 1; }
-  .so-solution-name { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
-  .so-solution-headline { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.75rem; max-width: 620px; }
+  .so-solution-num { font-family: var(--font-sans); font-size: 2.5rem; font-weight: 700; color: var(--border); line-height: 1; }
+  .so-solution-name { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.75rem; }
+  .so-solution-headline { font-family: var(--font-sans); font-size: 1.6rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.75rem; max-width: 620px; }
   .so-solution-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 620px; margin-bottom: 1.25rem; }
   .so-solution-items { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
 
@@ -56,7 +56,7 @@ const css = `
   .so-choose-list { margin-top: 3rem; max-width: 820px; }
   .so-choose-row { padding: 1.5rem 0; border-bottom: var(--hairline); }
   .so-choose-list .so-choose-row:first-child { border-top: var(--hairline); }
-  .so-choose-q { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .so-choose-q { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .so-choose-a { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
   .so-choose-note { margin-top: 2rem; font-size: 0.82rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
   .so-choose-cta { margin-top: 2rem; }
@@ -68,10 +68,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .so-process-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .so-process-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .so-process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
   #so-cta { border-top: var(--hairline); text-align: center; }

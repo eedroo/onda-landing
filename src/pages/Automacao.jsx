@@ -19,10 +19,10 @@ const css = `
   .au-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .au-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .au-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .au-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .au-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
 
   /* Problema — lista editorial numerada (ProcessSteps), mesma linguagem
@@ -34,10 +34,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .au-problem-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .au-problem-title { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .au-problem-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* O que desenvolvemos — lista editorial número+nome+descrição+tags,
@@ -49,8 +49,8 @@ const css = `
     padding: 2rem 0; border-bottom: var(--hairline);
   }
   .au-solutions-list .au-solution:first-child { border-top: var(--hairline); }
-  .au-solution-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
-  .au-solution-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; }
+  .au-solution-num { font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--accent-text); }
+  .au-solution-name { font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 0.6rem; }
   .au-solution-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; max-width: 640px; margin-bottom: 1.25rem; }
   .au-solution-features { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .au-solutions-note { margin-top: 2rem; font-size: 0.82rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
@@ -65,7 +65,7 @@ const css = `
     padding: 1.25rem 0; border-bottom: var(--hairline); align-items: baseline;
   }
   .au-areas-list .au-area-row:first-child { border-top: var(--hairline); }
-  .au-area-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
+  .au-area-name { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
   .au-area-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   /* Como funciona uma automação — diagrama de fluxo próprio: nós ligados
@@ -80,10 +80,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--black); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem; flex-shrink: 0;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem; flex-shrink: 0;
   }
-  .au-flow-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .au-flow-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .au-flow-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 
   /* IA com função — comparação editorial de três abordagens, sem caixas. */
@@ -91,14 +91,14 @@ const css = `
   .au-approaches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
   .au-approach { padding-left: 1.5rem; border-left: var(--hairline); }
   .au-approaches .au-approach:first-child { padding-left: 0; border-left: none; }
-  .au-approach-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
+  .au-approach-title { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .au-approach-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
   .au-ai-highlight { margin-top: 2.5rem; padding-top: 1.75rem; border-top: var(--hairline); font-size: 1.05rem; color: var(--offwhite); max-width: 680px; line-height: 1.6; }
 
   /* Tecnologia — categorias com tags, não uma lista "para impressionar". */
   #au-tecnologia { border-top: var(--hairline); }
   .au-tech-categories { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; margin-top: 3rem; }
-  .au-tech-cat-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 1rem; }
+  .au-tech-cat-name { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 1rem; }
   .au-tech-cat-items { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .au-tech-caveat { margin-top: 2rem; font-size: 0.82rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
 
@@ -110,7 +110,7 @@ const css = `
     padding: 1.25rem 0; border-bottom: var(--hairline); align-items: baseline;
   }
   .au-security-list .au-security-row:first-child { border-top: var(--hairline); }
-  .au-security-name { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
+  .au-security-name { font-family: var(--font-sans); font-size: 1.1rem; font-weight: 600; color: var(--offwhite); }
   .au-security-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
 
   #au-processo { border-top: var(--hairline); }
@@ -120,10 +120,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .au-process-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .au-process-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .au-process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
   #au-faq { border-top: var(--hairline); }

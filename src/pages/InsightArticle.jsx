@@ -21,11 +21,11 @@ const css = `
   .ar-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .ar-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
   .ar-hero-category { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
-  .ar-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin: 0 0 1.5rem; }
+  .ar-hero h1 { font-family: var(--font-sans); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin: 0 0 1.5rem; }
   .ar-hero-intro { font-size: 1.15rem; color: var(--offwhite); max-width: 700px; line-height: 1.8; }
 
   /* Índice — âncoras simples, só aparece a partir de um certo número de
@@ -35,14 +35,14 @@ const css = `
   .ar-toc-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
   .ar-toc-list { display: flex; flex-direction: column; gap: 0.75rem; max-width: 700px; }
   .ar-toc-list a { color: var(--offwhite); font-size: 0.95rem; text-decoration: none; border-bottom: var(--hairline); padding-bottom: 0.75rem; display: block; }
-  .ar-toc-list a:hover { color: var(--accent); }
+  .ar-toc-list a:hover { color: var(--accent-text); }
 
   #ar-corpo { border-top: var(--hairline); }
   .ar-body { max-width: 700px; }
   .ar-section { padding: 2.5rem 0; border-bottom: var(--hairline); }
   .ar-body .ar-section:first-child { padding-top: 0; }
   .ar-body .ar-section:last-child { border-bottom: none; }
-  .ar-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 1.25rem; scroll-margin-top: 6rem; }
+  .ar-section h2 { font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; color: var(--offwhite); margin-bottom: 1.25rem; scroll-margin-top: 6rem; }
   .ar-section p { font-size: 1.02rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.1rem; }
   .ar-section p:last-child { margin-bottom: 0; }
 
@@ -50,14 +50,14 @@ const css = `
      uma caixa discreta alinhada à esquerda, parte do corpo do artigo. */
   #ar-cta-contextual { border-top: var(--hairline); }
   .ar-inline-cta { max-width: 700px; padding: 2rem; border: var(--hairline); border-radius: var(--radius-md); }
-  .ar-inline-cta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .ar-inline-cta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0.75rem; }
   .ar-inline-cta-text { font-size: 1.1rem; color: var(--offwhite); margin-bottom: 1.25rem; max-width: 560px; }
 
   #ar-relacionados { border-top: var(--hairline); }
   .ar-related-list { display: flex; flex-direction: column; gap: 0; max-width: 700px; margin-top: 1.5rem; }
   .ar-related-item { padding: 1.25rem 0; border-bottom: var(--hairline); font-size: 1rem; color: var(--offwhite); text-decoration: none; }
   .ar-related-list .ar-related-item:first-child { border-top: var(--hairline); }
-  .ar-related-item:hover { color: var(--accent); }
+  .ar-related-item:hover { color: var(--accent-text); }
 
   .ar-back-link { display: inline-block; margin: 2.5rem 0 4rem; font-size: 0.9rem; color: var(--muted); }
 `;

@@ -24,10 +24,10 @@ const css = `
   .sw-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .sw-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .sw-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .sw-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .sw-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 2rem; }
 
   #sw-problemas { border-top: var(--hairline); }
@@ -48,10 +48,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .sw-system-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .sw-system-name { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .sw-system-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   .sw-finance-note { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); max-width: 640px; line-height: 1.6; }
 
@@ -69,10 +69,10 @@ const css = `
     width: 2.75rem; height: 2.75rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.25rem;
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.25rem;
   }
-  .sw-process-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
+  .sw-process-title { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.4rem; }
   .sw-process-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
   #sw-comparacao { border-top: var(--hairline); }

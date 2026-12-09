@@ -102,13 +102,13 @@ const css = `
   .prob-inner { width: 100%; max-width: 680px; }
   .prob-label-top {
     font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 0.75rem;
+    color: var(--accent-text); margin-bottom: 0.75rem;
     opacity: 0; transform: translateY(16px);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
   .prob-label-top.vis { opacity: 1; transform: translateY(0); }
   .prob-headline {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
     letter-spacing: -0.025em; color: var(--offwhite); margin-bottom: 3rem;
     opacity: 0; transform: translateY(20px);
@@ -125,10 +125,10 @@ const css = `
   .prob-row:first-child { border-top: var(--hairline); }
   .prob-row.vis { opacity: 1; transform: translateX(0); }
   .prob-row-num {
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; font-weight: 600;
+    font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600;
     color: rgba(255,255,255,0.18); letter-spacing: 0.08em; transition: color 0.3s;
   }
-  .prob-row.vis .prob-row-num { color: var(--accent); }
+  .prob-row.vis .prob-row-num { color: var(--accent-text); }
   .prob-row-text { font-size: 1.15rem; color: var(--muted); line-height: 1.5; transition: color 0.3s; }
   .prob-row.vis .prob-row-text { color: var(--offwhite); }
   .prob-stat-wrap {
@@ -138,10 +138,10 @@ const css = `
   }
   .prob-stat-wrap.vis { opacity: 1; transform: translateY(0); }
   .prob-stat-num {
-    font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 6vw, 5rem);
+    font-family: var(--font-sans); font-size: clamp(3rem, 6vw, 5rem);
     font-weight: 700; letter-spacing: -0.04em; color: var(--offwhite); line-height: 1; white-space: nowrap;
   }
-  .prob-stat-num span { color: var(--accent); }
+  .prob-stat-num span { color: var(--accent-text); }
   .prob-stat-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; max-width: 280px; }
   @media (max-width: 900px) {
     .prob-sticky { padding: 0 1.5rem; }
@@ -152,7 +152,7 @@ const css = `
   #planos { border-top: var(--hairline); padding: 7rem 2.5rem; }
   .planos-hero { margin-bottom: 5rem; }
   .planos-hero-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-size: var(--text-display);
     font-weight: 700; line-height: 1.05;
     letter-spacing: -0.03em; color: var(--offwhite);
@@ -228,7 +228,7 @@ const css = `
     background: var(--offwhite);
   }
   .plano-box-name {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.5rem; font-weight: 700;
     color: var(--offwhite); letter-spacing: -0.02em;
   }
@@ -257,7 +257,7 @@ const css = `
     align-items: center; gap: 2rem; text-align: center;
   }
   .planos-cta-title {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(1.8rem, 3vw, 2.8rem);
     font-weight: 700; letter-spacing: -0.025em; color: var(--offwhite);
   }
@@ -296,12 +296,12 @@ const css = `
     width: 3.5rem; height: 3.5rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 700;
-    color: var(--accent); margin-bottom: 1.5rem; position: relative; z-index: 1;
+    font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700;
+    color: var(--accent-text); margin-bottom: 1.5rem; position: relative; z-index: 1;
     transition: background 0.3s, border-color 0.3s;
   }
   .metodo-step:hover .step-num { background: rgba(61,142,255,0.1); border-color: var(--accent); }
-  .step-title { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
+  .step-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
 
   /* ── DIFERENCIAL (secção embutida na Home — classes .dif-* partilhadas, ver src/styles/shared.js) ── */
@@ -352,7 +352,7 @@ const css = `
   }
   .manifesto-p {
     font-size: clamp(2.5rem, 3vw, 4.2rem);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--font-sans);
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: -0.01em;
@@ -369,7 +369,7 @@ const css = `
     font-size: 0.78rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-sans);
     text-align: center;
     color: rgba(240,238,232,0.35);
   }
@@ -1012,7 +1012,7 @@ export default function Home() {
         <div className="creative-inner fade-in">
           <div>
             <p className="section-label">{t('homePage.creativeLabel')}</p>
-            <h2 className="section-title">Creative<span style={{ color:'var(--accent)' }}>.</span>Onda</h2>
+            <h2 className="section-title">Creative<span style={{ color:'var(--accent-text)' }}>.</span>Onda</h2>
             <p className="section-sub" style={{ marginTop:'1rem' }}>{t('homePage.creativeDesc')}</p>
             <div className="creative-tags">
               {t('homePage.creativeTags').map(tag => (

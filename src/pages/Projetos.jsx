@@ -20,10 +20,10 @@ const css = `
   .pr-hero-eyebrow {
     display: flex; align-items: center; gap: var(--space-sm);
     font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-lg);
+    text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-lg);
   }
   .pr-hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-  .pr-hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
+  .pr-hero h1 { font-family: var(--font-sans); font-size: clamp(2.4rem, 5vw, 4rem); margin: 0.75rem 0 1.25rem; }
   .pr-hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 640px; line-height: 1.7; }
 
   #pr-trabalho { border-top: var(--hairline); }
@@ -38,9 +38,9 @@ const css = `
     aspect-ratio: 16 / 10;
   }
   .pr-project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .pr-project-num { font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; display: block; }
+  .pr-project-num { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; color: var(--accent-text); margin-bottom: 1rem; display: block; }
   .pr-project-category { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
-  .pr-project-name { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--offwhite); margin-bottom: 1rem; }
+  .pr-project-name { font-family: var(--font-sans); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; color: var(--offwhite); margin-bottom: 1rem; }
   .pr-project-desc { font-size: 0.98rem; color: var(--muted); line-height: 1.7; max-width: 480px; margin-bottom: 1.5rem; }
 
   #pr-cta { border-top: var(--hairline); text-align: center; }
