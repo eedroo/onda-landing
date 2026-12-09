@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { Farol } from "@onda/design-system";
 import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
@@ -189,7 +190,7 @@ const css = `
     width: 500px; height: 500px;
     left: 50%; top: 50%;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(61,142,255,0.25) 0%, rgba(61,142,255,0.08) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(35,64,255,0.25) 0%, rgba(35,64,255,0.08) 40%, transparent 70%);
     filter: blur(20px);
     opacity: 0;
     pointer-events: none;
@@ -208,7 +209,7 @@ const css = `
     width: 120px; height: 120px;
     left: 50%; top: 50%;
     border-radius: 50%;
-    background: rgba(61,142,255,0.9);
+    background: rgba(35,64,255,0.9);
     filter: blur(8px);
     opacity: 0;
     pointer-events: none;
@@ -300,7 +301,7 @@ const css = `
     color: var(--accent-text); margin-bottom: 1.5rem; position: relative; z-index: 1;
     transition: background 0.3s, border-color 0.3s;
   }
-  .metodo-step:hover .step-num { background: rgba(61,142,255,0.1); border-color: var(--accent); }
+  .metodo-step:hover .step-num { background: rgba(35,64,255,0.1); border-color: var(--accent); }
   .step-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
 
@@ -846,7 +847,7 @@ function PlanosBento() {
     /* Borda via box-shadow — só onde o cursor está próximo */
     const glowIntensity = (proximity * 0.6).toFixed(2);
     box.style.boxShadow = proximity > 0.05
-      ? `0 0 0 1.5px rgba(61,142,255,${glowIntensity}), 0 0 ${20 * proximity}px rgba(61,142,255,${(proximity * 0.15).toFixed(2)})`
+      ? `0 0 0 1.5px rgba(35,64,255,${glowIntensity}), 0 0 ${20 * proximity}px rgba(35,64,255,${(proximity * 0.15).toFixed(2)})`
       : '';
   });
 };
@@ -1022,7 +1023,7 @@ export default function Home() {
             <Button variant="primary" href="#contacto" style={{ marginTop:'2rem', display:'inline-block' }}>{t('homePage.creativeButton')}</Button>
           </div>
           <div style={{ textAlign:'center' }}>
-            <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(61,142,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'5rem' }}>✦</div>
+            <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(35,64,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center' }}><Farol size={64} aria-hidden="true" /></div>
             <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>{t('homePage.creativeCaptionLine1')}<LineBreak />{t('homePage.creativeCaptionLine2')}</p>
           </div>
         </div>

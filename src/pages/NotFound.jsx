@@ -48,12 +48,12 @@ export default function NotFound() {
       <Link
         to={home}
         style={{
-          background: '#F0EEE8', color: '#080808', padding: '0.85rem 2rem',
-          borderRadius: '99px', fontWeight: 600, textDecoration: 'none',
-          fontFamily: "var(--font-sans)",
+          background: 'var(--azul)', color: '#F0EEE8', padding: '0.85rem 2rem',
+          borderRadius: 'var(--radius-pill)', fontWeight: 600, textDecoration: 'none',
+          fontFamily: "var(--font-sans)", display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
         }}
       >
-        {c.cta}
+        {c.cta} <span aria-hidden="true">↘</span>
       </Link>
     </div>
   )
