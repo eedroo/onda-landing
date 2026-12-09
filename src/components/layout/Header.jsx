@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { Farol } from '@onda/design-system'
 import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
 import MobileNav from './MobileNav.jsx'
@@ -14,7 +15,7 @@ export default function Header({ scrolled, navItems, ctaHref, ctaLabel, logoHref
 
   return (
     <nav className={scrolled ? 'scrolled' : ''}>
-      <a href={logoHref} className="nav-logo">✦ ONDA</a>
+      <a href={logoHref} className="nav-logo"><Farol size={22} aria-hidden="true" /> ONDA</a>
 
       <ul className="nav-links">
         {navItems.map((item) => (

@@ -1,3 +1,4 @@
+import { Farol } from '@onda/design-system'
 import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 import { anchorPath, pathFor } from '../../routes.js'
 
@@ -21,7 +22,7 @@ export default function Footer({ onHome = true }) {
 
   return (
     <footer>
-      <div className="footer-logo">✦ ONDA</div>
+      <div className="footer-logo"><Farol size={18} aria-hidden="true" /> ONDA</div>
       <ul className="footer-links">
         {links.map((l) => (
           <li key={l.path}><a href={l.path}>{l.label}</a></li>
