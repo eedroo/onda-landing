@@ -59,9 +59,19 @@ const css = `
      mais cedo no DOM, mesmo com z-index menor — regra do stacking context). */
   section { position: relative; z-index: 2; }
   #wave-line { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; pointer-events: none; opacity: 0.26; }
-  #wave-line path { fill: none; stroke: var(--accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  #wave-line path {
+    fill: none; stroke: var(--accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke;
+    animation: waveFlicker 7s ease-in-out infinite;
+  }
+  @keyframes waveFlicker {
+    0%, 100% { stroke-opacity: 0.55; }
+    50% { stroke-opacity: 1; }
+  }
   @media (max-width: 900px) { #wave-line { display: none; } }
-  @media (prefers-reduced-motion: reduce) { #wave-line { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #wave-line { display: none; }
+    #wave-line path { animation: none; }
+  }
 
   /* ── HERO ── */
   #hero {
@@ -255,7 +265,12 @@ const css = `
     display: flex; align-items: baseline; gap: 1.5rem; max-width: 800px;
     padding: 1.5rem 0; border-top: var(--hairline); margin-top: 2rem;
   }
-  .corrente-one .cor-n { color: var(--muted); font-family: var(--font-sans); font-size: 0.85rem; }
+  .corrente-one .cor-one-tag {
+    flex: none; color: var(--accent-text); font-family: var(--font-sans);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid var(--accent-text); border-radius: 999px; padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+  }
   .corrente-one h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
   .corrente-one p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; flex: 1; }
   .corrente-one .cor-cta { font-size: 0.8rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
@@ -318,16 +333,29 @@ const css = `
      (.creative-glow, controlado via JS em Home() — ver sectionProgress). */
   #creative { border-top: var(--hairline); }
   .creative-inner {
-    background: var(--card); border: var(--hairline); border-radius: 24px; padding: 4rem;
+    border: var(--hairline); border-radius: 24px; padding: 4rem;
     display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-    position: relative; overflow: hidden;
   }
+  /* base: "Luz" oficial do Design System (.o-luz .o-luz--mare, ver
+     node_modules/@onda/design-system/src/css/components.css) — gradiente com
+     grão incorporado (nunca gradiente sem grão, regra do DS). Aqui ganha uma
+     deriva lenta própria da Home (animação abaixo), sem alterar o pacote. */
+  #creative .o-luz::before { animation: creativeDrift 22s ease-in-out infinite; }
+  @keyframes creativeDrift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(3%, -2.5%) scale(1.06); }
+  }
+  /* brilho adicional que segue o rato e intensifica ao entrar na secção */
   .creative-glow {
     position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; pointer-events: none;
-    background: radial-gradient(120% 140% at 85% 20%, var(--accent-soft, rgba(31,92,107,0.35)), transparent 60%);
+    background: radial-gradient(360px at var(--mx, 50%) var(--my, 50%), var(--accent-text), transparent 70%);
+    mix-blend-mode: soft-light;
   }
-  .creative-glow.on { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .creative-glow { opacity: 1 !important; } }
+  .creative-glow.on { opacity: 0.55; }
+  @media (prefers-reduced-motion: reduce) {
+    .creative-glow { opacity: 0.35 !important; }
+    #creative .o-luz::before { animation: none; }
+  }
   .creative-inner > div:not(.creative-glow) { position: relative; z-index: 1; }
   .creative-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   /* .tag — partilhada, ver src/styles/shared.js */
@@ -343,7 +371,14 @@ const css = `
     clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.22,1,.36,1);
   }
   .case-card.revealed { clip-path: inset(0 0 0 0); }
-  .case-card img { width: 100%; height: 120%; object-fit: cover; object-position: top; will-change: transform; }
+  .case-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .case-glow {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,0.22), transparent 70%);
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .case-card:hover .case-glow { opacity: 1; }
+  @media (hover: none) { .case-glow { display: none; } }
   .case-meta { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
   .case-meta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .case-meta h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin: 0.4rem 0 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
@@ -742,19 +777,14 @@ function TypewriterText({ text, style }) {
    PROBLEMA — scroll storytelling
 ───────────────────────────────────────────── */
 function ProblemaSection() {
+  const { t } = useLanguage();
   const trackRef  = useRef(null);
   const headerRef = useRef(null);
   const titleRef  = useRef(null);
   const rowRefs   = useRef([]);
   const statRef   = useRef(null);
 
-  const problems = [
-    'A sua empresa funciona, mas muitos processos ainda dependem de WhatsApp, Excel, emails e tarefas manuais.',
-    'A informação está espalhada por diferentes ferramentas e é difícil saber exatamente o que está a acontecer.',
-    'A equipa perde tempo com tarefas repetitivas que poderiam ser automatizadas.',
-    'Os clientes chegam por diferentes canais, mas não existe um sistema central para acompanhar cada oportunidade.',
-    'O negócio cresceu — mas a estrutura digital não acompanhou esse crescimento.',
-  ];
+  const problems = t('homePage.problemaItems');
 
   useEffect(() => {
     const track = trackRef.current;
@@ -802,8 +832,8 @@ if (statRef.current && !statRef.current.classList.contains('vis') && statVisible
       <div className="prob-scroll-track" ref={trackRef}>
         <div className="prob-sticky">
           <div className="prob-inner">
-            <p className="prob-label-top" ref={headerRef}>O problema</p>
-            <h2 className="prob-headline" ref={titleRef}>Já passou por isto?</h2>
+            <p className="prob-label-top" ref={headerRef}>{t('homePage.problemaLabel')}</p>
+            <h2 className="prob-headline" ref={titleRef}>{t('homePage.problemaTitle')}</h2>
             {problems.map((item, i) => (
               <div key={i} className="prob-row" ref={el => rowRefs.current[i] = el}>
                 <span className="prob-row-num">0{i + 1}</span>
@@ -811,8 +841,8 @@ if (statRef.current && !statRef.current.classList.contains('vis') && statVisible
               </div>
             ))}
             <div className="prob-stat-wrap" ref={statRef}>
-              <div className="prob-stat-num">+<span id="count7">0</span> em 10</div>
-              <p className="prob-stat-desc">empresas ainda dependem de processos manuais que fazem perder tempo, informação e oportunidades. O problema nem sempre é falta de trabalho — é falta de estrutura.</p>
+              <div className="prob-stat-num">+<span id="count7">0</span> {t('homePage.problemaStatUnit')}</div>
+              <p className="prob-stat-desc">{t('homePage.problemaStatDesc')}</p>
             </div>
           </div>
         </div>
@@ -891,8 +921,10 @@ function SolucoesCorrentes() {
       const total = rect.height - window.innerHeight;
       const prog = Math.max(0, Math.min(1, -rect.top / total));
       if (fillRef.current) fillRef.current.style.width = `${(prog * 100).toFixed(1)}%`;
-      itemRefs.current.forEach((el, i) => el && el.classList.toggle('on', prog >= (i + 1) / 4));
-      branchRefs.current.forEach((el, i) => el && el.classList.toggle('active', prog >= (i + 1) / 4));
+      // item 0 fica visível assim que a secção fixa (prog=0); os seguintes
+      // vão aparecendo ao longo do scroll, com folga no fim para leitura.
+      itemRefs.current.forEach((el, i) => el && el.classList.toggle('on', prog >= i / 3));
+      branchRefs.current.forEach((el, i) => el && el.classList.toggle('active', prog >= i / 3));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -936,7 +968,7 @@ function SolucoesCorrentes() {
       {/* "One" — serviço de visibilidade pontual, não uma 4ª capacidade
           equivalente às três acima (ver auditoria da Sprint 9). */}
       <div className="corrente-one fade-in">
-        <span className="cor-n">—</span>
+        <span className="cor-one-tag">{t('homePage.planoOneTag')}</span>
         <div>
           <h4>{one.name}</h4>
           <p>{one.desc}</p>
@@ -1177,8 +1209,17 @@ export default function Home() {
           <SectionHeading label={t('nav.projetos')} title={t('homePage.projetosTitle')} sub={t('homePage.projetosSub')} />
         </div>
         <div className="projetos-grid">
-          <div className="case-card" id="case-card">
-            <img src="/projetos/diego/diego-home-desktop.jpg" alt={t('homePage.projetosCaseAlt')} />
+          <div
+            className="case-card"
+            id="case-card"
+            onMouseMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+              e.currentTarget.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+            }}
+          >
+            <img src="/projetos/diego/diego-home-mobile.jpg" alt={t('homePage.projetosCaseAlt')} />
+            <div className="case-glow" aria-hidden="true" />
             <div className="case-meta">
               <span className="case-meta-label">{t('homePage.projetosCaseLabel')}</span>
               <h3>Diego</h3>
@@ -1202,7 +1243,14 @@ export default function Home() {
       />
 
       <section id="creative">
-        <div className="creative-inner fade-in">
+        <div
+          className="creative-inner o-luz o-luz--mare fade-in"
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+            e.currentTarget.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+          }}
+        >
           <div className="creative-glow" id="creative-glow" />
           <div>
             <p className="section-label">{t('homePage.creativeLabel')}</p>

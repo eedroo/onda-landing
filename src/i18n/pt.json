@@ -212,6 +212,18 @@
     "ctaNote": "Sem compromisso. Todos os pedidos são analisados pela equipa da Onda."
   },
   "homePage": {
+    "problemaLabel": "O problema",
+    "problemaTitle": "Já passou por isto?",
+    "problemaItems": [
+      "A sua empresa funciona, mas muitos processos ainda dependem de WhatsApp, Excel, emails e tarefas manuais.",
+      "A informação está espalhada por diferentes ferramentas e é difícil saber exatamente o que está a acontecer.",
+      "A equipa perde tempo com tarefas repetitivas que poderiam ser automatizadas.",
+      "Os clientes chegam por diferentes canais, mas não existe um sistema central para acompanhar cada oportunidade.",
+      "O negócio cresceu — mas a estrutura digital não acompanhou esse crescimento."
+    ],
+    "problemaStatUnit": "em 10",
+    "problemaStatDesc": "empresas ainda dependem de processos manuais que fazem perder tempo, informação e oportunidades. O problema nem sempre é falta de trabalho — é falta de estrutura.",
+
     "planosLabel": "Pranchas",
     "planosTitleLine1": "Encontre a solução",
     "planosTitleLine2": "certa para o seu negócio.",
@@ -223,6 +235,7 @@
       { "name": "Automation", "desc": "Faça a tecnologia trabalhar por si. Automatizamos tarefas, conectamos ferramentas e utilizamos IA para reduzir trabalho manual, acelerar processos e tornar a operação mais eficiente. Emails, notificações, workflows, lead capture, relatórios, chatbots e assistentes IA. Projetos personalizados." }
     ],
     "planoCta": "Conhecer →",
+    "planoOneTag": "Serviço à parte",
     "planosCtaTitle": "Quer levar o seu negócio para o próximo",
     "planosCtaTitleSpan": "nível?",
     "planosCtaButton": "Falar com a Onda",

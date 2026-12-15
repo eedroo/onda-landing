@@ -212,6 +212,18 @@
     "ctaNote": "No commitment. Every request is reviewed by the Onda team."
   },
   "homePage": {
+    "problemaLabel": "The problem",
+    "problemaTitle": "Does this sound familiar?",
+    "problemaItems": [
+      "Your business runs, but many processes still rely on WhatsApp, Excel, emails and manual tasks.",
+      "Information is scattered across different tools and it's hard to know exactly what's going on.",
+      "The team loses time on repetitive tasks that could be automated.",
+      "Customers arrive through different channels, but there's no central system to track each opportunity.",
+      "The business has grown — but the digital structure hasn't kept up."
+    ],
+    "problemaStatUnit": "in 10",
+    "problemaStatDesc": "businesses still depend on manual processes that waste time, information and opportunities. The problem isn't always a lack of effort — it's a lack of structure.",
+
     "planosLabel": "Plans",
     "planosTitleLine1": "Find the right",
     "planosTitleLine2": "solution for your business.",
@@ -223,6 +235,7 @@
       { "name": "Automation", "desc": "Make technology work for you. We automate tasks, connect tools and use AI to cut manual work, speed up processes and make operations more efficient. Emails, notifications, workflows, lead capture, reports, chatbots and AI assistants. Custom-scoped projects." }
     ],
     "planoCta": "Learn more →",
+    "planoOneTag": "Standalone service",
     "planosCtaTitle": "Want to take your business to the next",
     "planosCtaTitleSpan": "level?",
     "planosCtaButton": "Talk to Onda",
