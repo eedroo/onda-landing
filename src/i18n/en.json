@@ -236,6 +236,13 @@
       { "title": "Evolution", "desc": "A good solution doesn't end at launch. We analyse results, gather feedback and evolve the structure as the business grows." }
     ],
 
+    "projetosTitle": "Work built with intent.",
+    "projetosSub": "We explore problems, structure solutions and build digital experiences that respond to each business's real needs.",
+    "projetosCaseLabel": "Digital Experience / Website Development",
+    "projetosCaseAlt": "Diego — digital project by Onda",
+    "projetosSide": "A multi-page website for a professional Portuguese tennis player, with a career section, editorial archive and a custom visual identity.",
+    "projetosCta": "View project",
+
     "diferencialLabel": "Why Onda",
     "diferencialTitleLine1": "Fewer tools.",
     "diferencialTitleLine2": "More structure.",

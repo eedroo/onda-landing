@@ -236,6 +236,13 @@
       { "title": "Evolução", "desc": "Uma boa solução não termina no lançamento. Analisamos resultados, recolhemos feedback e evoluímos a estrutura à medida que o negócio cresce." }
     ],
 
+    "projetosTitle": "Trabalho desenvolvido com intenção.",
+    "projetosSub": "Exploramos problemas, estruturamos soluções e desenvolvemos experiências digitais que respondem às necessidades de cada negócio.",
+    "projetosCaseLabel": "Digital Experience / Website Development",
+    "projetosCaseAlt": "Diego — projeto digital da Onda",
+    "projetosSide": "Website multi-página para um tenista profissional português, com secção de carreira, arquivo editorial e identidade visual própria.",
+    "projetosCta": "Ver projeto",
+
     "diferencialLabel": "Porquê a Onda",
     "diferencialTitleLine1": "Menos ferramentas.",
     "diferencialTitleLine2": "Mais estrutura.",

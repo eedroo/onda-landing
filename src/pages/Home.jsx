@@ -48,6 +48,7 @@ const css = `
     --azul: #1F5C6B;
     --accent: #1F5C6B;
     --accent-text: #7FD4E0;
+    --accent-soft: rgba(31,92,107,0.35);
   }
 
   /* ── FIO DE ONDA PERSISTENTE ── espiral contínua que atravessa a Home
@@ -85,6 +86,12 @@ const css = `
     position: relative; z-index: 2;
     padding: 0 2.5rem;
     max-width: 820px;
+    /* #hero é display:flex — sem min-width:0, um flex item não encolhe
+       para lá do seu conteúdo mínimo (ex.: a palavra mais longa do
+       parágrafo), o que a 360px empurrava este bloco ~20px para lá da
+       viewport. Bug pré-existente, não introduzido pela Sprint 10 —
+       encontrado ao validar responsividade a 360px, corrigido aqui. */
+    min-width: 0;
   }
   .hero-eyebrow {
     font-size: 0.78rem; font-weight: 500;
@@ -267,7 +274,9 @@ const css = `
     .corrente-path { display: none; }
   }
   
-  /* ── MÉTODO ── */
+  /* ── MÉTODO ── Sprint 10: .metodo-progress-fill (novo) sobrepõe-se à linha
+     ::before já existente, e preenche com o scroll — cada passo acende
+     (.lit) em sequência (ver sectionProgress() em Home()). */
   #metodo { border-top: var(--hairline); }
   .metodo-steps {
     display: grid; grid-template-columns: repeat(4,1fr);
@@ -278,36 +287,86 @@ const css = `
     top: 2rem; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem);
     height: 0.5px; background: var(--border);
   }
-  .metodo-step { padding: 0 2rem 0 0; position: relative; }
+  .metodo-progress-wrap { position: relative; overflow: hidden; }
+  .metodo-progress-fill {
+    position: absolute; top: calc(4rem + 2rem); left: calc(12.5% + 1rem); right: calc(12.5% + 1rem); height: 0.5px;
+    background: var(--accent-text); z-index: 1; transform: scaleX(0); transform-origin: left;
+  }
+  .metodo-step { padding: 0 2rem 0 0; position: relative; opacity: 0.45; transition: opacity 0.4s ease; }
+  .metodo-step.lit { opacity: 1; }
   .step-num {
     width: 3.5rem; height: 3.5rem; border-radius: 50%;
     background: var(--card); border: var(--hairline);
     display: flex; align-items: center; justify-content: center;
     font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700;
-    color: var(--accent-text); margin-bottom: 1.5rem; position: relative; z-index: 1;
+    color: var(--accent-text); margin-bottom: 1.5rem; position: relative; z-index: 2;
     transition: background 0.3s, border-color 0.3s;
   }
   .metodo-step:hover .step-num { background: rgba(35,64,255,0.1); border-color: var(--accent); }
+  .metodo-step.lit .step-num { background: var(--accent-soft, rgba(31,92,107,0.35)); border-color: var(--accent-text); }
   .step-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) {
+    .metodo-step { opacity: 1 !important; }
+    .metodo-progress-fill { transform: scaleX(1) !important; }
+  }
 
   /* ── DIFERENCIAL (secção embutida na Home — classes .dif-* partilhadas, ver src/styles/shared.js) ── */
   #diferencial { border-top: var(--hairline); }
 
-  /* ── CREATIVE ── */
+  /* ── CREATIVE ── Sprint 10: brilho intensifica-se ao entrar na secção
+     (.creative-glow, controlado via JS em Home() — ver sectionProgress). */
   #creative { border-top: var(--hairline); }
   .creative-inner {
     background: var(--card); border: var(--hairline); border-radius: 24px; padding: 4rem;
     display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    position: relative; overflow: hidden;
   }
+  .creative-glow {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; pointer-events: none;
+    background: radial-gradient(120% 140% at 85% 20%, var(--accent-soft, rgba(31,92,107,0.35)), transparent 60%);
+  }
+  .creative-glow.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .creative-glow { opacity: 1 !important; } }
+  .creative-inner > div:not(.creative-glow) { position: relative; z-index: 1; }
   .creative-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   /* .tag — partilhada, ver src/styles/shared.js */
+
+  /* ── PROJETOS (nova secção — Sprint 10) ── Caso real Diego (único material
+     confirmado, ver auditoria da Sprint 9/Etapa D) — wipe de revelação
+     (clip-path) ao entrar no ecrã + parallax leve na imagem. */
+  #projetos { border-top: var(--hairline); }
+  .projetos-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+  .case-card {
+    border: var(--hairline); border-radius: var(--radius-md); overflow: hidden;
+    aspect-ratio: 4/5; position: relative; background: var(--card);
+    clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.22,1,.36,1);
+  }
+  .case-card.revealed { clip-path: inset(0 0 0 0); }
+  .case-card img { width: 100%; height: 120%; object-fit: cover; object-position: top; will-change: transform; }
+  .case-meta { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  .case-meta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+  .case-meta h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin: 0.4rem 0 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+  .projetos-side p { color: var(--muted); max-width: 42ch; line-height: 1.7; margin-bottom: 1.5rem; }
+  @media (max-width: 900px) { .projetos-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .case-card { clip-path: inset(0 0 0 0) !important; } }
 
   /* ── FAQ (secção embutida na Home — classes .faq-* partilhadas, ver src/styles/shared.js) ── */
   #faq { border-top: var(--hairline); }
 
-  /* ── CTA FINAL ── */
-  #cta-final { border-top: var(--hairline); text-align: center; }
+  /* ── CTA FINAL ── Sprint 10: o brilho cresce ao entrar na secção — o fio
+     de onda (ver Home()) desvanece-se perto daqui, como se o percurso
+     "chegasse ao destino" ("entra na onda" — ver tema aprovado). */
+  #cta-final { border-top: var(--hairline); text-align: center; position: relative; overflow: hidden; }
+  #cta-final::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px;
+    transform: translate(-50%,-50%) scale(0.5); z-index: 0; opacity: 0;
+    background: radial-gradient(circle, var(--accent-soft, rgba(31,92,107,0.35)), transparent 65%);
+    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.22,1,.36,1);
+  }
+  #cta-final.glow-on::before { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  #cta-final .cta-inner { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { #cta-final::before { opacity: 1 !important; transform: translate(-50%,-50%) scale(1) !important; } }
   /* .cta-inner / .cta-wave-big — partilhadas, ver CTASection e src/styles/shared.js */
 
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
@@ -905,6 +964,17 @@ function waveX(y, w) {
   return cx + Math.sin((y / period) * Math.PI * 2) * amp;
 }
 
+// Progresso genérico de uma secção a atravessar o ecrã (0 quando o topo
+// ainda está no fundo da janela, 1 quando já passou bem o centro) — usado
+// pelo Método, Projetos, Creative.Onda e CTA final: secções mais curtas,
+// sem pin/sticky, que só reagem enquanto atravessam o ecrã (ver uso em Home()).
+function sectionProgress(el) {
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const start = vh, end = vh * 0.35;
+  return Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+}
+
 function WaveLine() {
   const pathRef = useRef(null);
   const svgRef = useRef(null);
@@ -962,6 +1032,50 @@ export default function Home() {
   const { lang, t } = useLanguage();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
+
+  // Sprint 10 — Método (linha de progresso + passos acendem em sequência),
+  // Projetos (wipe da imagem ao entrar), Creative.Onda (brilho intensifica)
+  // e CTA final (brilho cresce + fio de onda desvanece-se perto do fim):
+  // todas secções curtas, sem pin/sticky, só reagem enquanto atravessam o
+  // ecrã — ver sectionProgress() acima.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const metodoSection = document.getElementById('metodo');
+    const metodoFill = document.getElementById('metodo-progress-fill');
+    const metodoSteps = metodoSection ? metodoSection.querySelectorAll('.metodo-step') : [];
+
+    const projetosSection = document.getElementById('projetos');
+    const caseCard = document.getElementById('case-card');
+
+    const creativeSection = document.getElementById('creative');
+    const creativeGlow = document.getElementById('creative-glow');
+
+    const ctaSection = document.getElementById('cta-final');
+    const wave = document.getElementById('wave-line');
+
+    const onScroll = () => {
+      if (metodoSection) {
+        const p = sectionProgress(metodoSection);
+        if (metodoFill) metodoFill.style.transform = `scaleX(${p.toFixed(3)})`;
+        metodoSteps.forEach((el, i) => el.classList.toggle('lit', p >= (i + 0.5) / metodoSteps.length));
+      }
+      if (projetosSection && caseCard && sectionProgress(projetosSection) > 0.15) {
+        caseCard.classList.add('revealed');
+      }
+      if (creativeSection && creativeGlow) {
+        creativeGlow.classList.toggle('on', sectionProgress(creativeSection) > 0.25);
+      }
+      if (ctaSection) {
+        const p = sectionProgress(ctaSection);
+        ctaSection.classList.toggle('glow-on', p > 0.2);
+        if (wave) wave.style.opacity = String(0.26 * (1 - p));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <>
@@ -1042,14 +1156,39 @@ export default function Home() {
         <div className="fade-in">
           <SectionHeading label={t('homePage.metodoLabel')} title={t('homePage.metodoTitle')} />
         </div>
-        <ProcessSteps
-          items={t('homePage.metodoSteps')}
-          listClassName="metodo-steps"
-          stepClassName="metodo-step"
-          numClassName="step-num"
-          titleClassName="step-title"
-          descClassName="step-desc"
-        />
+        <div className="metodo-progress-wrap">
+          <div className="metodo-progress-fill" id="metodo-progress-fill" />
+          <ProcessSteps
+            items={t('homePage.metodoSteps')}
+            listClassName="metodo-steps"
+            stepClassName="metodo-step"
+            numClassName="step-num"
+            titleClassName="step-title"
+            descClassName="step-desc"
+          />
+        </div>
+      </section>
+
+      {/* ── PROJETOS (nova secção) — caso real Diego, único material
+          confirmado (ver auditoria da Sprint 9/Etapa D); nenhum outro
+          projeto/cliente/resultado é inventado. ── */}
+      <section id="projetos">
+        <div className="fade-in">
+          <SectionHeading label={t('nav.projetos')} title={t('homePage.projetosTitle')} sub={t('homePage.projetosSub')} />
+        </div>
+        <div className="projetos-grid">
+          <div className="case-card" id="case-card">
+            <img src="/projetos/diego/diego-home-desktop.jpg" alt={t('homePage.projetosCaseAlt')} />
+            <div className="case-meta">
+              <span className="case-meta-label">{t('homePage.projetosCaseLabel')}</span>
+              <h3>Diego</h3>
+            </div>
+          </div>
+          <div className="projetos-side fade-in">
+            <p>{t('homePage.projetosSide')}</p>
+            <Button variant="ghost" href={pathFor('projeto-diego', lang)}>{t('homePage.projetosCta')}</Button>
+          </div>
+        </div>
       </section>
 
       <ComparisonSection
@@ -1064,6 +1203,7 @@ export default function Home() {
 
       <section id="creative">
         <div className="creative-inner fade-in">
+          <div className="creative-glow" id="creative-glow" />
           <div>
             <p className="section-label">{t('homePage.creativeLabel')}</p>
             <h2 className="section-title">Creative<span style={{ color:'var(--accent-text)' }}>.</span>Onda</h2>
