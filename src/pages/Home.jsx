@@ -59,18 +59,25 @@ const css = `
      mais cedo no DOM, mesmo com z-index menor — regra do stacking context). */
   section { position: relative; z-index: 2; }
   #wave-line { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; pointer-events: none; opacity: 0.26; }
-  #wave-line path {
-    fill: none; stroke: var(--accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke;
-    animation: waveFlicker 7s ease-in-out infinite;
+  #wave-line path.wave-base { fill: none; stroke: var(--accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  /* comete — uma luz curta que percorre o fio inteiro rapidamente, de vez
+     em quando (ver intervalo aleatório no JS, função WaveLine). */
+  #wave-line path.wave-comet {
+    fill: none; stroke: var(--offwhite); stroke-width: 2.5; vector-effect: non-scaling-stroke;
+    stroke-dasharray: 3 97; stroke-dashoffset: 100; opacity: 0;
+    filter: drop-shadow(0 0 4px var(--accent-text));
   }
-  @keyframes waveFlicker {
-    0%, 100% { stroke-opacity: 0.55; }
-    50% { stroke-opacity: 1; }
+  #wave-line path.wave-comet.run { animation: waveComet 2.4s ease-in-out; }
+  @keyframes waveComet {
+    0% { stroke-dashoffset: 100; opacity: 0; }
+    6% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { stroke-dashoffset: -3; opacity: 0; }
   }
   @media (max-width: 900px) { #wave-line { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     #wave-line { display: none; }
-    #wave-line path { animation: none; }
+    #wave-line path.wave-comet { display: none; }
   }
 
   /* ── HERO ── */
@@ -236,6 +243,26 @@ const css = `
      horizontal do .pb-glow acima, corrigida da mesma forma (cap, não
      esconder: este elemento é sempre visível, não é um efeito de hover). */
   .spiral-svg { opacity: 0.5; max-width: 100%; height: auto; }
+  /* ondulação — propaga-se do centro para fora, como uma pedra lançada
+     num lago parado (ver feedback do utilizador, Sprint 10). */
+  .spiral-svg path {
+    opacity: 0; transform-box: fill-box; transform-origin: center;
+    animation: ripple 3.6s ease-out infinite;
+  }
+  .spiral-svg path:nth-child(5) { animation-delay: 0s; }    /* r10 — centro */
+  .spiral-svg path:nth-child(4) { animation-delay: 0.3s; }  /* r20 */
+  .spiral-svg path:nth-child(3) { animation-delay: 0.6s; }  /* r30 */
+  .spiral-svg path:nth-child(2) { animation-delay: 0.9s; }  /* r40 */
+  .spiral-svg path:nth-child(1) { animation-delay: 1.2s; }  /* r50 — fora */
+  @keyframes ripple {
+    0% { opacity: 0; transform: scale(0.75); }
+    18% { opacity: 1; transform: scale(1); }
+    45% { opacity: 0.3; transform: scale(1.05); }
+    100% { opacity: 0; transform: scale(1.05); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .spiral-svg path { opacity: 0.4 !important; animation: none !important; transform: none !important; }
+  }
 
 
   /* ── SOLUÇÕES: "Três correntes" (substitui o bento 2x2) ──
@@ -393,15 +420,36 @@ const css = `
      de onda (ver Home()) desvanece-se perto daqui, como se o percurso
      "chegasse ao destino" ("entra na onda" — ver tema aprovado). */
   #cta-final { border-top: var(--hairline); text-align: center; position: relative; overflow: hidden; }
+  /* Fundo construído de raiz em CSS (sem reutilizar a Luz do Design System):
+     três manchas radiais em deriva lenta + uma quarta que segue o cursor. */
   #cta-final::before {
-    content: ''; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px;
-    transform: translate(-50%,-50%) scale(0.5); z-index: 0; opacity: 0;
-    background: radial-gradient(circle, var(--accent-soft, rgba(31,92,107,0.35)), transparent 65%);
-    transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.22,1,.36,1);
+    content: ''; position: absolute; inset: -15%; z-index: 0; opacity: 0;
+    background:
+      radial-gradient(38% 45% at 22% 28%, rgba(53,196,196,0.30), transparent 62%),
+      radial-gradient(45% 50% at 78% 72%, rgba(18,58,74,0.65), transparent 66%),
+      radial-gradient(55% 60% at 50% 102%, rgba(6,10,13,0.92), transparent 72%);
+    background-size: 160% 160%;
+    background-repeat: no-repeat;
+    animation: ctaDrift 26s ease-in-out infinite alternate;
+    transition: opacity 1.2s ease;
   }
-  #cta-final.glow-on::before { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  @keyframes ctaDrift {
+    0% { background-position: 0% 10%, 100% 90%, 50% 100%; }
+    100% { background-position: 18% 0%, 82% 100%, 54% 92%; }
+  }
+  /* mancha que segue o cursor */
+  #cta-final::after {
+    content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(127,212,224,0.30), transparent 70%);
+    transition: opacity 0.4s ease;
+  }
+  #cta-final.glow-on::before { opacity: 1; }
+  #cta-final.glow-on::after { opacity: 1; }
   #cta-final .cta-inner { position: relative; z-index: 1; }
-  @media (prefers-reduced-motion: reduce) { #cta-final::before { opacity: 1 !important; transform: translate(-50%,-50%) scale(1) !important; } }
+  @media (prefers-reduced-motion: reduce) {
+    #cta-final::before { opacity: 1 !important; animation: none !important; }
+    #cta-final::after { display: none; }
+  }
   /* .cta-inner / .cta-wave-big — partilhadas, ver CTASection e src/styles/shared.js */
 
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
@@ -1009,12 +1057,14 @@ function sectionProgress(el) {
 
 function WaveLine() {
   const pathRef = useRef(null);
+  const cometRef = useRef(null);
   const svgRef = useRef(null);
 
   useEffect(() => {
     const svg = svgRef.current;
     const path = pathRef.current;
-    if (!svg || !path) return;
+    const comet = cometRef.current;
+    if (!svg || !path || !comet) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const build = () => {
@@ -1023,18 +1073,35 @@ function WaveLine() {
       const h = document.body.scrollHeight;
       const pts = [];
       for (let y = 0; y <= h; y += 24) pts.push(`${waveX(y, w).toFixed(1)},${y}`);
-      path.setAttribute('d', `M${pts.join(' L')}`);
+      const d = `M${pts.join(' L')}`;
+      path.setAttribute('d', d);
+      comet.setAttribute('d', d);
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.style.height = `${h}px`;
     };
     build();
     window.addEventListener('resize', build);
-    return () => window.removeEventListener('resize', build);
+
+    // Comete: percorre o fio inteiro de vez em quando (não contínuo).
+    let timer;
+    const runComet = () => {
+      comet.classList.remove('run');
+      void comet.offsetWidth; // força reflow para reiniciar a animação
+      comet.classList.add('run');
+      timer = setTimeout(runComet, 8000 + Math.random() * 7000);
+    };
+    timer = setTimeout(runComet, 3000);
+
+    return () => {
+      window.removeEventListener('resize', build);
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
     <svg ref={svgRef} id="wave-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <path ref={pathRef} d="" />
+      <path ref={pathRef} className="wave-base" d="" />
+      <path ref={cometRef} className="wave-comet" d="" pathLength="100" />
     </svg>
   );
 }
@@ -1106,7 +1173,18 @@ export default function Home() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+
+    const onCtaMouseMove = (e) => {
+      const r = ctaSection.getBoundingClientRect();
+      ctaSection.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      ctaSection.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    };
+    if (ctaSection) ctaSection.addEventListener('mousemove', onCtaMouseMove);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (ctaSection) ctaSection.removeEventListener('mousemove', onCtaMouseMove);
+    };
   }, []);
 
   return (
