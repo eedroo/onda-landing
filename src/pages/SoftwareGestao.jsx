@@ -99,6 +99,7 @@ export default function SoftwareGestao() {
         path={pathFor('software-gestao', lang)}
         lang={lang}
         alternatePath={otherLangPath('software-gestao', lang)}
+        image="/insights/software-gestao.jpg"
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 

@@ -15,6 +15,15 @@ import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
 // Criada como componente partilhado desde o início (ao contrário de
 // Software/Websites/Automação) porque aqui a repetição é real e imediata:
 // 3 artigos com a mesma anatomia, não 1 página com uma variação pontual.
+// Imagens de capa reais do lote editorial de dez/2026 (Drive, pasta "07 Blog
+// e Google") — versão "_texto" (com título já composto na imagem),
+// priorizada a pedido. Servem também como og:image/twitter:image (Seo).
+const COVER_IMAGE = {
+  'insight-crescimento': '/insights/crescimento-empresarial.jpg',
+  'insight-sinais': '/insights/sinais-sistema-gestao.jpg',
+  'insight-comparacao': '/insights/software-personalizado-vs-pronto.jpg',
+};
+
 const css = `
   .ar-hero { padding-top: 8rem; }
   .ar-hero-inner { max-width: 760px; }
@@ -27,6 +36,8 @@ const css = `
   .ar-hero-category { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
   .ar-hero h1 { font-family: var(--font-sans); font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin: 0 0 1.5rem; }
   .ar-hero-intro { font-size: 1.15rem; color: var(--offwhite); max-width: 700px; line-height: 1.8; }
+  .ar-cover { margin-top: 3rem; border: var(--hairline); border-radius: var(--radius-md); overflow: hidden; }
+  .ar-cover img { display: block; width: 100%; height: auto; }
 
   /* Índice — âncoras simples, só aparece a partir de um certo número de
      secções (3 artigos têm índice; nada impede uma página mais curta de
@@ -79,6 +90,7 @@ export default function InsightArticle({ articleKey, routeKey }) {
     'insight-sinais': 'insightSinais',
     'insight-comparacao': 'insightComparacao',
   }[routeKey];
+  const coverImage = COVER_IMAGE[routeKey];
 
   return (
     <>
@@ -90,6 +102,7 @@ export default function InsightArticle({ articleKey, routeKey }) {
         path={pathFor(routeKey, lang)}
         lang={lang}
         alternatePath={otherLangPath(routeKey, lang)}
+        image={coverImage}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
       <StructuredData
@@ -99,6 +112,7 @@ export default function InsightArticle({ articleKey, routeKey }) {
           description: t(`seo.${seoKey}.description`),
           path: pathFor(routeKey, lang),
           lang,
+          image: coverImage,
         })}
       />
 
@@ -110,6 +124,11 @@ export default function InsightArticle({ articleKey, routeKey }) {
           <p className="ar-hero-category">{t(`${base}.category`)}</p>
           <h1>{t(`${base}.title`)}</h1>
           <p className="ar-hero-intro">{t(`${base}.intro`)}</p>
+          {coverImage && (
+            <div className="ar-cover fade-in">
+              <img src={coverImage} alt={t(`${base}.title`)} width="1200" height="630" loading="eager" />
+            </div>
+          )}
         </div>
       </section>
 
