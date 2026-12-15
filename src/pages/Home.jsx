@@ -22,6 +22,46 @@ import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
    GLOBAL STYLES
 ───────────────────────────────────────────── */
 const css = `
+  /* Sprint 10 — paleta "Maré Funda", só na Home (aprovada na proposta v2).
+     Redefine --azul/--accent/--accent-text SÓ enquanto o <style> desta
+     página está montado (cada página tem o seu próprio <style>,
+     substituído ao navegar) — não é uma alteração aos tokens oficiais do
+     Design System (src/design-system/tokens.js e o tokens.css do pacote
+     ficam intocados), é uma simulação aplicada só aqui, como pedido.
+     Usa :root (não body): o :root do pacote DS tem a mesma especificidade
+     (pseudo-classe = 0,1,0) e só por vir depois no CSS concatenado é que
+     esta redefinição ganha — um seletor "body" (0,0,1) nunca ganharia.
+     --azul é redefinido porque .btn-primary/.nav-cta/.form-submit (ver
+     shared.js) usam var(--azul) diretamente, não var(--accent). Header/
+     Footer, que também vivem dentro desta página, herdam os valores por
+     cascata de custom property — por isso o CTA do nav também muda de
+     cor só na Home.
+
+     Porque body[data-theme="dark"] e não :root: o <body> desta app tem
+     data-theme="dark" (ver index.html, Sprint 9) — e o tokens.css do DS
+     define as cores com o seletor ":root, [data-theme=\"dark\"]". Esse
+     "[data-theme=\"dark\"]" tem a MESMA especificidade de :root (0,1,0) e
+     passa a ser a declaração própria do <body> (não herdada), por isso
+     um simples ":root {...}" nunca ganha aqui — tem de corresponder ao
+     <body> diretamente, com especificidade igual ou maior. */
+  body[data-theme="dark"] {
+    --azul: #1F5C6B;
+    --accent: #1F5C6B;
+    --accent-text: #7FD4E0;
+  }
+
+  /* ── FIO DE ONDA PERSISTENTE ── espiral contínua que atravessa a Home
+     inteira (ver #wave-line mais abaixo) — thread narrativo "entra na
+     onda", aprovado na proposta v2. Todas as <section> ganham a sua
+     própria camada de stacking acima do fio (senão uma secção sem
+     position: relative pintaria ATRÁS de um elemento position:absolute
+     mais cedo no DOM, mesmo com z-index menor — regra do stacking context). */
+  section { position: relative; z-index: 2; }
+  #wave-line { position: absolute; left: 0; top: 0; width: 100%; z-index: 1; pointer-events: none; opacity: 0.26; }
+  #wave-line path { fill: none; stroke: var(--accent-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  @media (max-width: 900px) { #wave-line { display: none; } }
+  @media (prefers-reduced-motion: reduce) { #wave-line { display: none; } }
+
   /* ── HERO ── */
   #hero {
     position: relative; min-height: 100vh;
@@ -163,95 +203,6 @@ const css = `
     font-size: 1rem; color: var(--muted);
     max-width: 480px; line-height: 1.7;
   }
-  .planos-bento {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 1rem;
-  }
- 
-  /* Glow cursor effect */
-.plano-box {
-    background: #080808;
-    border: 1.5px solid rgba(255,255,255,0.18);
-    border-radius: var(--radius-md);
-    padding: 0;
-    display: flex; flex-direction: column;
-    position: relative; overflow: hidden;
-    cursor: default;
-  }
-  .pb-track {
-    position: absolute; inset: 0;
-    overflow: hidden; border-radius: var(--radius-md);
-    pointer-events: none; z-index: 0;
-  }
- .pb-glow {
-    position: absolute;
-    width: 500px; height: 500px;
-    left: 50%; top: 50%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(35,64,255,0.25) 0%, rgba(35,64,255,0.08) 40%, transparent 70%);
-    filter: blur(20px);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.5s;
-  }
-
-.pb-border-track {
-    position: absolute; inset: -1px;
-    border-radius: 17px;
-    overflow: hidden;
-    pointer-events: none; z-index: 2;
-  }
-  .pb-border-glow {
-    position: absolute;
-    width: 120px; height: 120px;
-    left: 50%; top: 50%;
-    border-radius: 50%;
-    background: rgba(35,64,255,0.9);
-    filter: blur(8px);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.3s;
-  }
-
-  .pb-content {
-    position: relative; z-index: 1;
-    padding: 2.5rem;
-    display: flex; flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem; height: 100%;
-  }
-  .plano-box-dot {
-    width: 20px; height: 20px; border-radius: 50%;
-    background: var(--offwhite);
-  }
-  .plano-box-name {
-    font-family: var(--font-sans);
-    font-size: 1.5rem; font-weight: 700;
-    color: var(--offwhite); letter-spacing: -0.02em;
-  }
-  .plano-box-desc {
-    font-size: 0.92rem; color: var(--muted);
-    line-height: 1.7; flex: 1;
-  }
-  .plano-box-cta {
-    font-size: 0.82rem; font-weight: 500;
-    color: rgba(255,255,255,0.4); text-decoration: none;
-    display: flex; align-items: center; gap: 0.4rem;
-    transition: color 0.2s; margin-top: auto;
-  }
-  .plano-box:hover .plano-box-cta { color: var(--offwhite); }
-  .plano-box.tall { grid-row: 1 / 3; }
-  .plano-box:hover {
-    background-clip: padding-box;
-    
-  }
-  
-
-
   .planos-cta-wrap {
     margin-top: 5rem;
     display: flex; flex-direction: column;
@@ -269,16 +220,51 @@ const css = `
      esconder: este elemento é sempre visível, não é um efeito de hover). */
   .spiral-svg { opacity: 0.5; max-width: 100%; height: auto; }
 
+
+  /* ── SOLUÇÕES: "Três correntes" (substitui o bento 2x2) ──
+     Sprint 10: scroll-scrub — uma linha central separa-se em três traços,
+     cada um revela uma das 3 capacidades reais (Websites/Software/
+     Automação). "One" (serviço de SEO local) deixa de ser um 4º pilar
+     visualmente equivalente — fica como item secundário, fora do pin,
+     consistente com a auditoria da Sprint 9 (não é uma das 3 capacidades
+     centrais da Onda). */
+  .correntes-track { height: 260vh; position: relative; }
+  .correntes-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .correntes-stage { position: relative; height: 820px; }
+  .corrente-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .corrente-path path { fill: none; stroke: rgba(255,255,255,0.3); stroke-width: 1.4; vector-effect: non-scaling-stroke; transition: stroke .4s ease, stroke-width .4s ease; }
+  .corrente-path path.active { stroke: var(--accent-text); stroke-width: 2; }
+  .corrente-item { position: absolute; width: 440px; max-width: 42vw; opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .corrente-item.on { opacity: 1; transform: none; }
+  .corrente-item .cor-n { font-family: var(--font-sans); color: var(--accent-text); font-size: 0.85rem; font-weight: 700; }
+  .corrente-item h4 { font-family: var(--font-sans); font-size: 1.3rem; font-weight: 700; color: var(--offwhite); margin: 0.5rem 0; }
+  .corrente-item p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+  .corrente-item .cor-cta { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.5); text-decoration: none; display: inline-flex; gap: 0.4rem; margin-top: 0.75rem; transition: color 0.2s; }
+  .corrente-item .cor-cta:hover { color: var(--offwhite); }
+  .correntes-progress { max-width: 800px; margin-top: 1.5rem; }
+  .correntes-progress-track { height: 2px; background: var(--border); position: relative; border-radius: 2px; overflow: hidden; }
+  .correntes-progress-fill { position: absolute; inset: 0; width: 0%; background: var(--accent-text); }
+  .corrente-one {
+    display: flex; align-items: baseline; gap: 1.5rem; max-width: 800px;
+    padding: 1.5rem 0; border-top: var(--hairline); margin-top: 2rem;
+  }
+  .corrente-one .cor-n { color: var(--muted); font-family: var(--font-sans); font-size: 0.85rem; }
+  .corrente-one h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+  .corrente-one p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; flex: 1; }
+  .corrente-one .cor-cta { font-size: 0.8rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .corrente-one .cor-cta:hover { color: var(--offwhite); }
+
   @media (max-width: 900px) {
-    .planos-bento { grid-template-columns: 1fr; }
-    .plano-box.tall { grid-row: auto; }
-    /* O glow segue o cursor do rato — não existe em touch, e os 500px/120px
-       do próprio elemento (invisíveis, opacity:0 em repouso) escapavam ao
-       overflow:hidden do pai o suficiente para causar overflow horizontal
-       da página inteira em ecrãs estreitos. Desativar abaixo de 900px
-       remove a causa sem mudar nada visível (o glow só aparece ao mover o
-       rato, que não existe nestes ecrãs). */
-    .pb-glow, .pb-border-glow { display: none; }
+    .correntes-track { height: 220vh; }
+    .correntes-stage { height: 900px; }
+    .corrente-item { width: auto; max-width: none; left: 8% !important; right: 8%; }
+    .corrente-one { flex-direction: column; gap: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .correntes-track { height: auto; }
+    .correntes-pin { position: static; height: auto; padding: 2rem 0; }
+    .corrente-item { opacity: 1 !important; transform: none !important; transition: none; position: static !important; width: auto !important; max-width: none !important; left: auto !important; top: auto !important; margin-bottom: 2rem; }
+    .corrente-path { display: none; }
   }
   
   /* ── MÉTODO ── */
@@ -327,13 +313,18 @@ const css = `
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
   #contacto { border-top: var(--hairline); }
 
-  /* ── MANIFESTO ── */
+  /* ── MANIFESTO ── Sprint 10: "O Convite" — a secção fica position:sticky
+     dentro de um track mais alto (.manifesto-track), para o scroll demorar
+     mais a atravessá-la e a revelação por scroll (useScrollTypewriter, já
+     existente, inalterada) ter espaço para respirar — a mecânica de
+     revelação em si não muda, só o tempo/scroll que leva a percorrê-la. */
+  .manifesto-track { height: 200vh; position: relative; }
   #manifesto {
+    position: sticky; top: 0;
     min-height: 100vh;
     border-top: var(--hairline);
     display: grid;
     grid-template-columns: 1fr 1.8fr;
-    position: relative;
     overflow: hidden;
   }
   .manifesto-left {
@@ -377,10 +368,15 @@ const css = `
   .tw-char { display: inline; }
 
   @media (max-width: 900px) {
+    .manifesto-track { height: 160vh; }
     #manifesto { grid-template-columns: 1fr; }
     .manifesto-left { min-height: 60vw; }
     .manifesto-right { padding: 3rem 1.5rem; }
     .manifesto-p { font-size: 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .manifesto-track { height: auto; }
+    #manifesto { position: static; }
   }
 
   @media (max-width: 900px) {
@@ -779,6 +775,7 @@ function ManifestoSection() {
   const line2 = 'Transformamos processos manuais, informação dispersa e tarefas repetitivas em sistemas mais simples, conectados e preparados para evoluir.';
 
   return (
+    <div className="manifesto-track">
     <section id="manifesto">
 
       {/* ESQUERDA — dodecaedro grande + mini no canto inferior direito */}
@@ -810,81 +807,135 @@ function ManifestoSection() {
       </div>
 
     </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   Planos bento ITEM
-───────────────────────────────────────────── */
-function PlanosBento() {
-  const { t } = useLanguage();
-  const boxRefs = useRef([]);
-
-  useEffect(() => {
-    const onMove = (e) => {
-  boxRefs.current.forEach((box) => {
-    if (!box) return;
-    const glow  = box.querySelector('.pb-glow');
-    const track = box.querySelector('.pb-track');
-    if (!glow || !track) return;
-
-    const rect    = track.getBoundingClientRect();
-    const offsetX = e.clientX - rect.left - rect.width / 2;
-    const offsetY = e.clientY - rect.top  - rect.height / 2;
-
-    /* Distância do cursor ao centro do card */
-    const dist = Math.sqrt(offsetX * offsetX + offsetY * offsetY);
-    const maxDist = 900;
-    const proximity = Math.max(0, 1 - dist / maxDist);
-
-    /* Glow interior */
-    glow.animate(
-      [{ transform: `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px))` }],
-      { duration: 300, fill: 'forwards' }
-    );
-    glow.style.opacity = String(proximity);
-
-    /* Borda via box-shadow — só onde o cursor está próximo */
-    const glowIntensity = (proximity * 0.6).toFixed(2);
-    box.style.boxShadow = proximity > 0.05
-      ? `0 0 0 1.5px rgba(35,64,255,${glowIntensity}), 0 0 ${20 * proximity}px rgba(35,64,255,${(proximity * 0.15).toFixed(2)})`
-      : '';
-  });
-};
-   window.addEventListener('mousemove', onMove);
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
-
-  const planos = t('homePage.planos');
-
-  return (
-    <div className="planos-bento fade-in">
-      {planos.map((p, i) => (
-        <div
-          key={p.name}
-          className="plano-box"
-          ref={el => boxRefs.current[i] = el}
-        >
-          {/* Elemento glow que segue o cursor */}
-          <div className="pb-track">
-            <div className="pb-glow" />
-          </div>
-
-          {/* Conteúdo por cima */}
-          <div className="pb-content">
-            <div className="plano-box-dot" />
-            <div style={{ display:'flex', flexDirection:'column', gap:'1.25rem' }}>
-              <div className="plano-box-name">{p.name}</div>
-              <p className="plano-box-desc">{p.desc}</p>
-              <a href="#contacto" className="plano-box-cta">{t('homePage.planoCta')}</a>
-            </div>
-          </div>
-        </div>
-      ))}
     </div>
   );
 }
 
+/* ─────────────────────────────────────────────
+   SOLUÇÕES — "Três correntes" (substitui o bento 2x2 — ver CSS)
+───────────────────────────────────────────── */
+const SOLUCOES_ROUTE_KEYS = ['websites', 'software', 'automacao-ia'];
+
+function SolucoesCorrentes() {
+  const { t, lang } = useLanguage();
+  const trackRef = useRef(null);
+  const itemRefs = useRef([]);
+  const branchRefs = useRef([]);
+  const fillRef = useRef(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const onScroll = () => {
+      const rect = track.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      const prog = Math.max(0, Math.min(1, -rect.top / total));
+      if (fillRef.current) fillRef.current.style.width = `${(prog * 100).toFixed(1)}%`;
+      itemRefs.current.forEach((el, i) => el && el.classList.toggle('on', prog >= (i + 1) / 4));
+      branchRefs.current.forEach((el, i) => el && el.classList.toggle('active', prog >= (i + 1) / 4));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const planos = t('homePage.planos');
+  const one = planos[0];
+  const correntes = planos.slice(1);
+
+  return (
+    <>
+      <div className="correntes-track" ref={trackRef}>
+        <div className="correntes-pin">
+          <div className="correntes-stage">
+            <svg className="corrente-path" viewBox="0 0 800 820" preserveAspectRatio="none" aria-hidden="true">
+              <path ref={el => branchRefs.current[0] = el} d="M0,410 C200,410 250,410 800,115" />
+              <path ref={el => branchRefs.current[1] = el} d="M0,410 C200,410 250,410 800,410" />
+              <path ref={el => branchRefs.current[2] = el} d="M0,410 C200,410 250,410 800,705" />
+            </svg>
+            {correntes.map((p, i) => (
+              <div
+                key={p.name}
+                className="corrente-item"
+                ref={el => itemRefs.current[i] = el}
+                style={{ left: '56%', top: `${2 + i * 35}%` }}
+              >
+                <div className="cor-n">{String(i + 1).padStart(2, '0')}</div>
+                <h4>{p.name}</h4>
+                <p>{p.desc}</p>
+                <a className="cor-cta" href={pathFor(SOLUCOES_ROUTE_KEYS[i], lang)}>{t('homePage.planoCta')}</a>
+              </div>
+            ))}
+          </div>
+          <div className="correntes-progress">
+            <div className="correntes-progress-track"><div className="correntes-progress-fill" ref={fillRef} /></div>
+          </div>
+        </div>
+      </div>
+
+      {/* "One" — serviço de visibilidade pontual, não uma 4ª capacidade
+          equivalente às três acima (ver auditoria da Sprint 9). */}
+      <div className="corrente-one fade-in">
+        <span className="cor-n">—</span>
+        <div>
+          <h4>{one.name}</h4>
+          <p>{one.desc}</p>
+        </div>
+        <a className="cor-cta" href="#contacto">{t('homePage.planoCta')}</a>
+      </div>
+    </>
+  );
+}
+
+
+/* ─────────────────────────────────────────────
+   FIO DE ONDA — espiral contínua, decorativa, que atravessa a Home
+   inteira (aprovado na proposta v2 da Sprint 10). Um só traço sinusoidal
+   cuja amplitude/período/centro variam lentamente — dá a sensação de
+   uma espiral a percorrer a página, não um elemento repetido por secção.
+   Desenhado uma vez (no load/resize) em coordenadas de pixel reais, sem
+   recalcular a cada scroll; near a margem direita, nunca sobre o texto.
+   Oculto em mobile (<900px) e com prefers-reduced-motion (ver CSS).
+───────────────────────────────────────────── */
+function waveX(y, w) {
+  const amp = w * 0.1 + Math.sin(y / 2600) * w * 0.07;
+  const period = 460 + Math.sin(y / 3100) * 170;
+  const cx = Math.min(w - 40, w * 0.94);
+  return cx + Math.sin((y / period) * Math.PI * 2) * amp;
+}
+
+function WaveLine() {
+  const pathRef = useRef(null);
+  const svgRef = useRef(null);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    const path = pathRef.current;
+    if (!svg || !path) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const build = () => {
+      svg.style.height = '0px'; // nunca medir a própria altura do fio
+      const w = window.innerWidth;
+      const h = document.body.scrollHeight;
+      const pts = [];
+      for (let y = 0; y <= h; y += 24) pts.push(`${waveX(y, w).toFixed(1)},${y}`);
+      path.setAttribute('d', `M${pts.join(' L')}`);
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.style.height = `${h}px`;
+    };
+    build();
+    window.addEventListener('resize', build);
+    return () => window.removeEventListener('resize', build);
+  }, []);
+
+  return (
+    <svg ref={svgRef} id="wave-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path ref={pathRef} d="" />
+    </svg>
+  );
+}
 
 /* ─────────────────────────────────────────────
    FAQ ITEM
@@ -925,6 +976,8 @@ export default function Home() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
       <StructuredData id="website" data={websiteJsonLd(lang)} />
+
+      <WaveLine />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref="#contacto" ctaLabel={t('nav.ctaContacto')} />
 
@@ -968,7 +1021,7 @@ export default function Home() {
           />
         </div>
 
-        <PlanosBento />
+        <SolucoesCorrentes />
 
         <div className="planos-cta-wrap fade-in">
           <svg className="spiral-svg" width="420" height="420" viewBox="0 0 120 120" fill="none">
