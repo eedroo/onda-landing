@@ -25,8 +25,7 @@ A página tem `noindex` e não entra no sitemap.
 
 ### Som
 Web Audio API, gerado no browser (sem ficheiros). Só arranca com o clique
-em `INITIATE RITUAL`. As frequências são elementos contemplativos, sem
-efeito comprovado sobre decisões administrativas.
+em `INITIATE RITUAL`.
 
 ### Transmutation Engine
 Motor simbólico contínuo: cada obstáculo identificado percorre as oito

@@ -183,7 +183,6 @@ function ActivationPanel({ a, cors, log, week, onInitiate }) {
         <p className="rx-kicker">CAMPO UNIVERSAL DE BÊNÇÃOS · BLESSING FIELD</p>
         <blockquote>{a.blessingField}</blockquote>
       </section>
-      <p className="rx-fine">As frequências e drones são elementos contemplativos, não ferramentas comprovadas de influência sobre decisões administrativas.</p>
     </>
   )
 }

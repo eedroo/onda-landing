@@ -2,7 +2,6 @@
 // Drone contemplativo (fundamental, quinta, oitava, sub-oitava) com
 // respiração lenta + "pings" tecnológicos esparsos. Só arranca a partir de
 // um clique do utilizador (nunca autoplay).
-// As frequências são elementos contemplativos — sem efeito comprovado.
 
 export function createAudio() {
   let ctx = null
