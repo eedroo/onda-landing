@@ -7,18 +7,6 @@ import { useEffect, useState } from 'react'
 const R = 205
 const STEP_MS = 4200
 
-const KIND_LABEL = {
-  fact: 'FACTO DOCUMENTADO',
-  unconfirmed: 'POR CONFIRMAR',
-  intention: 'INTENÇÃO SIMBÓLICA',
-  action: 'AÇÃO PRÁTICA',
-  achieved: 'RESULTADO ALCANÇADO',
-}
-
-function Kind({ k }) {
-  return <span className={`rx-kind is-${k}`}>{KIND_LABEL[k]}</span>
-}
-
 export default function Engine({ engine }) {
   const { correspondences: cors, records } = engine
   const [tick, setTick] = useState(0)
@@ -76,26 +64,6 @@ export default function Engine({ engine }) {
         </div>
       </div>
 
-      <article className="rx-record">
-        <div className="rx-flow">
-          <div>
-            <dt>Situação identificada <Kind k={rec.situationKind || 'unconfirmed'} /></dt>
-            <dd>{rec.situation}</dd>
-            <dd className="rx-origin">{rec.origin}</dd>
-          </div>
-          <div className="rx-flow-arrow" aria-hidden="true">{cor.glyph}{'\uFE0E'}</div>
-          <div>
-            <dt>Solução pretendida <Kind k="intention" /></dt>
-            <dd className="rx-eng-solution-sm">{rec.solution}</dd>
-          </div>
-        </div>
-        {(rec.actions || []).length > 0 && (
-          <div className="rx-actions">
-            <dt>Ações concretas relacionadas <Kind k="action" /></dt>
-            <ul>{rec.actions.map((a, i) => <li key={i}>{a}</li>)}</ul>
-          </div>
-        )}
-      </article>
       <p className="rx-fine">Motor simbólico em transmutação contínua. Não requer atualização — a concretização real é o processo concluído e o cartão em casa.</p>
     </>
   )
