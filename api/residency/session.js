@@ -14,11 +14,7 @@ export default function handler(req, res) {
     res.status(405).json({ error: 'Method not allowed' })
     return
   }
-  if (!isConfigured()) {
-    res.status(503).json({ error: 'TERMINAL NOT CONFIGURED' })
-    return
-  }
-  if (!hasValidSession(req)) {
+  if (!isConfigured() || !hasValidSession(req)) {
     res.status(401).json({ error: 'SESSION REQUIRED' })
     return
   }

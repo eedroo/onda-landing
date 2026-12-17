@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
 import { NUCLEI, LINKS, LINK_LABELS, CENTER } from './data.js'
 
 const R = 300 // raio dos núcleos
@@ -20,8 +20,10 @@ function linkPath(p, q) {
 const FIELD_TEXT =
   'BLESSING FIELD · CAMPO UNIVERSAL DE BÊNÇÃOS · NOTHING IS IGNORED · EVERYTHING IS TRANSMUTED · '
 
-export default function GreatMap({ compact = false }) {
+export default function GreatMap({ compact = false, phase = 'dormant' }) {
   const [hover, setHover] = useState(null)
+  // ids SVG únicos por instância (pode haver dois mapas montados)
+  const uid = useId().replace(/:/g, '')
 
   const pos = useMemo(() => {
     const m = {}
@@ -39,19 +41,19 @@ export default function GreatMap({ compact = false }) {
   const isActive = (l) => hover && (l.a === hover || l.b === hover)
 
   return (
-    <figure className={`rx-map${compact ? ' is-compact' : ''}`} aria-label="Great Map — sete núcleos e Blessing Field">
+    <figure className={`rx-map is-${phase}${compact ? ' is-compact' : ''}`} aria-label="Great Map — sete núcleos e Blessing Field">
       <svg viewBox="-500 -500 1000 1000" role="img">
         <defs>
-          <radialGradient id="rxCore" cx="50%" cy="50%" r="50%">
+          <radialGradient id={`${uid}core`} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#fff1c4" stopOpacity="0.95" />
             <stop offset="35%" stopColor="#e2b45a" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#e2b45a" stopOpacity="0" />
           </radialGradient>
-          <filter id="rxGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <filter id={`${uid}glow`} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="4" result="b" />
             <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
-          <path id="rxFieldPath" d={`M0 ${-FIELD_R} A${FIELD_R} ${FIELD_R} 0 1 1 -0.1 ${-FIELD_R}`} />
+          <path id={`${uid}field`} d={`M0 ${-FIELD_R} A${FIELD_R} ${FIELD_R} 0 1 1 -0.1 ${-FIELD_R}`} />
         </defs>
 
         {/* Blessing Field — camada exterior que envolve todos os núcleos */}
@@ -60,7 +62,7 @@ export default function GreatMap({ compact = false }) {
           <circle r={FIELD_R - 18} className="rx-ring-dots" />
           <g className="rx-spin-slow">
             <text className="rx-field-text">
-              <textPath href="#rxFieldPath" startOffset="0">{FIELD_TEXT.repeat(2)}</textPath>
+              <textPath href={`#${uid}field`} startOffset="0">{FIELD_TEXT.repeat(2)}</textPath>
             </text>
           </g>
         </g>
@@ -80,12 +82,12 @@ export default function GreatMap({ compact = false }) {
         <g className="rx-links">
           {LINKS.map((l, i) => {
             const d = linkPath(pos[l.a], pos[l.b])
-            const id = `rxL${i}`
+            const id = `${uid}L${i}`
             return (
               <g key={id} className={`rx-link is-${l.type}${isActive(l) ? ' is-active' : ''}${hover && !isActive(l) ? ' is-dim' : ''}`}>
                 <path id={id} d={d} className="rx-link-base" />
                 <path d={d} className="rx-link-current" style={{ animationDelay: `${-i * 0.7}s` }} />
-                <circle r="3.2" className="rx-pulse" filter="url(#rxGlow)">
+                <circle r="3.2" className="rx-pulse" filter={`url(#${uid}glow)`}>
                   <animateMotion dur={`${5 + (i % 3) * 1.5}s`} begin={`${-i * 0.9}s`} repeatCount="indefinite">
                     <mpath href={`#${id}`} />
                   </animateMotion>
@@ -97,16 +99,17 @@ export default function GreatMap({ compact = false }) {
 
         {/* centro: o resultado pretendido */}
         <g className="rx-center">
-          <circle r="120" fill="url(#rxCore)" className="rx-breathe" />
+          <circle r="120" fill={`url(#${uid}core)`} className="rx-breathe" />
           <circle r="62" className="rx-center-ring" />
           <circle r="54" className="rx-center-ring is-thin" />
-          <text y="-6" className="rx-center-title">{CENTER.title}</text>
-          <text y="18" className="rx-center-sub">{CENTER.sub}</text>
+          <text y="-20" className="rx-center-kind">{CENTER.kind}</text>
+          <text y="0" className="rx-center-title">{CENTER.title}</text>
+          <text y="22" className="rx-center-sub">{CENTER.sub}</text>
         </g>
 
         {/* sete núcleos */}
         <g className="rx-nodes">
-          {NUCLEI.map((n) => {
+          {NUCLEI.map((n, idx) => {
             const p = pos[n.id]
             // rótulo fora do círculo: lateral à esquerda/direita, ou por cima/baixo
             const side = Math.abs(p.x) < 60 ? 'mid' : p.x > 0 ? 'right' : 'left'
@@ -118,6 +121,7 @@ export default function GreatMap({ compact = false }) {
                 key={n.id}
                 className={`rx-node${hover === n.id ? ' is-hover' : ''}`}
                 transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}
+                style={{ '--i': idx }}
                 onMouseEnter={() => setHover(n.id)}
                 onMouseLeave={() => setHover(null)}
                 onFocus={() => setHover(n.id)}
@@ -126,7 +130,7 @@ export default function GreatMap({ compact = false }) {
               >
                 <circle r="30" className="rx-node-halo" />
                 <circle r="17" className="rx-node-ring" />
-                <circle r="5" className="rx-node-core" filter="url(#rxGlow)" />
+                <circle r="5" className="rx-node-core" filter={`url(#${uid}glow)`} />
                 <text x={lx} y={ly - 18} textAnchor={anchor} className="rx-node-n">{n.n}</text>
                 <text x={lx} y={ly + 2} textAnchor={anchor} className="rx-node-label">{n.name}</text>
               </g>

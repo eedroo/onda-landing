@@ -1,32 +1,37 @@
-import { checkPin, createSessionCookie, isConfigured, noStore } from '../../lib/residencyAuth.js'
+import {
+  checkPin, createSessionCookie, isConfigured, noStore,
+  clientIp, isLocked, registerFailure, clearFailures,
+} from '../../lib/residencyAuth.js'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+// Mensagens deliberadamente genéricas: nenhuma resposta indica se o PIN
+// existe, se o formato está errado ou se o servidor não está configurado.
 export default async function handler(req, res) {
   noStore(res)
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' })
     return
   }
-  if (!isConfigured()) {
-    res.status(503).json({ error: 'TERMINAL NOT CONFIGURED' })
+
+  const ip = clientIp(req)
+  if (isLocked(ip)) {
+    await sleep(800)
+    res.status(429).json({ error: 'ACCESS DENIED' })
     return
   }
 
   const pin = req.body?.pin
-  if (typeof pin !== 'string' || !/^\d{4,12}$/.test(pin.trim())) {
-    await sleep(700)
-    res.status(400).json({ error: 'INVALID PIN FORMAT' })
-    return
-  }
+  const ok = isConfigured() && typeof pin === 'string' && /^\d{4,12}$/.test(pin.trim()) && checkPin(pin)
 
-  if (!checkPin(pin)) {
-    // atraso fixo: torna tentativas em série lentas (sem estado entre pedidos)
+  if (!ok) {
+    registerFailure(ip)
     await sleep(1200)
     res.status(401).json({ error: 'ACCESS DENIED' })
     return
   }
 
+  clearFailures(ip)
   res.setHeader('Set-Cookie', createSessionCookie())
   res.status(200).json({ ok: true })
 }

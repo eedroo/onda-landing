@@ -4,7 +4,7 @@ const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clr', '0', 'ok']
 
 export default function PinGate({ onSuccess, onClose }) {
   const [pin, setPin] = useState('')
-  const [state, setState] = useState('idle') // idle | checking | denied | error | unconfigured
+  const [state, setState] = useState('idle') // idle | checking | denied | error
   const inputRef = useRef(null)
 
   useEffect(() => { inputRef.current?.focus() }, [])
@@ -34,7 +34,7 @@ export default function PinGate({ onSuccess, onClose }) {
       })
       if (r.ok) { onSuccess(); return }
       setPin('')
-      setState(r.status === 503 ? 'unconfigured' : r.status === 401 || r.status === 400 ? 'denied' : 'error')
+      setState(r.status >= 500 ? 'error' : 'denied')
     } catch {
       setState('error')
     }
@@ -51,7 +51,6 @@ export default function PinGate({ onSuccess, onClose }) {
     checking: 'VERIFYING SIGNATURE…',
     denied: 'ACCESS DENIED',
     error: 'SERVER UNREACHABLE',
-    unconfigured: 'TERMINAL NOT CONFIGURED',
   }[state]
 
   return (
@@ -91,9 +90,6 @@ export default function PinGate({ onSuccess, onClose }) {
             </button>
           ))}
         </div>
-        {state === 'unconfigured' && (
-          <p className="rx-pin-note">Defina RESIDENCY_PIN nas variáveis de ambiente do servidor.</p>
-        )}
       </form>
     </div>
   )

@@ -29,8 +29,9 @@ export const LINK_LABELS = {
   circulation: 'Circulação',
 }
 
-export const CENTER = { title: 'RESIDENCY GRANTED', sub: 'O cartão nas mãos' }
+// Intenção simbólica (não é um resultado já alcançado).
+export const CENTER = { title: 'RESIDENCY GRANTED', sub: 'O cartão nas mãos', kind: 'INTENÇÃO' }
 
 // Caminho do ficheiro oficial do Core Sigil. Colocar o ficheiro aprovado
-// em public/residency/core-sigil.svg (ou .png e alterar aqui).
-export const SIGIL_SRC = '/residency/core-sigil.svg'
+// em public/residency/core-sigil.webp.
+export const SIGIL_SRC = '/residency/core-sigil.webp'
