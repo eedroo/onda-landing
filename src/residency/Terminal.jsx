@@ -129,7 +129,7 @@ function ActivationPanel({ a, cors, log, week, onInitiate }) {
         <blockquote>{a.motherIntention}</blockquote>
       </section>
       <section className="rx-intent is-secondary">
-        <p className="rx-kicker">INTENÇÃO COMPLEMENTAR{a.complementaryIsDraft && <span className="rx-tag">PROPOSTA · A VALIDAR</span>}</p>
+        <p className="rx-kicker">INTENÇÃO COMPLEMENTAR <span className="rx-kind is-intention">INTENÇÃO SIMBÓLICA</span></p>
         <blockquote>{a.complementaryIntention}</blockquote>
       </section>
 
