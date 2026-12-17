@@ -288,26 +288,11 @@ const css = `
   .correntes-progress { max-width: 800px; margin-top: 1.5rem; }
   .correntes-progress-track { height: 2px; background: var(--border); position: relative; border-radius: 2px; overflow: hidden; }
   .correntes-progress-fill { position: absolute; inset: 0; width: 0%; background: var(--accent-text); }
-  .corrente-one {
-    display: flex; align-items: baseline; gap: 1.5rem; max-width: 800px;
-    padding: 1.5rem 0; border-top: var(--hairline); margin-top: 2rem;
-  }
-  .corrente-one .cor-one-tag {
-    flex: none; color: var(--accent-text); font-family: var(--font-sans);
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    border: 1px solid var(--accent-text); border-radius: 999px; padding: 0.3rem 0.7rem;
-    white-space: nowrap;
-  }
-  .corrente-one h4 { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
-  .corrente-one p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; flex: 1; }
-  .corrente-one .cor-cta { font-size: 0.8rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
-  .corrente-one .cor-cta:hover { color: var(--offwhite); }
 
   @media (max-width: 900px) {
     .correntes-track { height: 220vh; }
     .correntes-stage { height: 900px; }
     .corrente-item { width: auto; max-width: none; left: 8% !important; right: 8%; }
-    .corrente-one { flex-direction: column; gap: 0.5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .correntes-track { height: auto; }
@@ -394,10 +379,13 @@ const css = `
   .projetos-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
   .case-card {
     border: var(--hairline); border-radius: var(--radius-md); overflow: hidden;
-    aspect-ratio: 4/5; position: relative; background: var(--card);
+    /* 8/5 ≈ proporção real do screenshot desktop (2160×1350) — sem corte.
+       Em mobile usa-se o screenshot mobile, mais estreito (ver media query). */
+    aspect-ratio: 8/5; position: relative; background: var(--card);
     clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.22,1,.36,1);
   }
   .case-card.revealed { clip-path: inset(0 0 0 0); }
+  .case-card picture { display: block; width: 100%; height: 100%; }
   .case-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
   .case-glow {
     position: absolute; inset: 0; pointer-events: none; z-index: 1;
@@ -410,7 +398,13 @@ const css = `
   .case-meta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .case-meta h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin: 0.4rem 0 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .projetos-side p { color: var(--muted); max-width: 42ch; line-height: 1.7; margin-bottom: 1.5rem; }
-  @media (max-width: 900px) { .projetos-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .projetos-grid { grid-template-columns: 1fr; }
+    /* mostra o cabeçalho completo (incl. botão "Explore More") e uma réstia
+       do cartão azul seguinte — a etiqueta sobreposta cai sobre essa réstia
+       escura, não sobre texto (ver crops testados em /tmp ao corrigir isto) */
+    .case-card { aspect-ratio: 585/850; }
+  }
   @media (prefers-reduced-motion: reduce) { .case-card { clip-path: inset(0 0 0 0) !important; } }
 
   /* ── FAQ (secção embutida na Home — classes .faq-* partilhadas, ver src/styles/shared.js) ── */
@@ -980,7 +974,6 @@ function SolucoesCorrentes() {
   }, []);
 
   const planos = t('homePage.planos');
-  const one = planos[0];
   const correntes = planos.slice(1);
 
   return (
@@ -1012,17 +1005,9 @@ function SolucoesCorrentes() {
           </div>
         </div>
       </div>
-
-      {/* "One" — serviço de visibilidade pontual, não uma 4ª capacidade
-          equivalente às três acima (ver auditoria da Sprint 9). */}
-      <div className="corrente-one fade-in">
-        <span className="cor-one-tag">{t('homePage.planoOneTag')}</span>
-        <div>
-          <h4>{one.name}</h4>
-          <p>{one.desc}</p>
-        </div>
-        <a className="cor-cta" href="#contacto">{t('homePage.planoCta')}</a>
-      </div>
+      {/* "One" (serviço de visibilidade pontual, à parte das 3 correntes)
+          deixou de aparecer na Home — ver feedback do utilizador, Sprint 10.
+          Continua disponível normalmente em /solucoes. */}
     </>
   );
 }
@@ -1296,7 +1281,10 @@ export default function Home() {
               e.currentTarget.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
             }}
           >
-            <img src="/projetos/diego/diego-home-mobile.jpg" alt={t('homePage.projetosCaseAlt')} />
+            <picture>
+              <source media="(max-width: 900px)" srcSet="/projetos/diego/diego-home-mobile.jpg" />
+              <img src="/projetos/diego/diego-home-desktop.jpg" alt={t('homePage.projetosCaseAlt')} />
+            </picture>
             <div className="case-glow" aria-hidden="true" />
             <div className="case-meta">
               <span className="case-meta-label">{t('homePage.projetosCaseLabel')}</span>
