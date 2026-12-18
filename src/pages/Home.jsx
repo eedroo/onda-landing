@@ -87,11 +87,11 @@ const css = `
      protótipo aprovado: https://claude.ai/artifact/UGoE6D5VKg6kovpmjUmZVx).
      Um único canvas/renderer partilhado por todas as zonas. */
   #scene-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-  .scene-zone { position: relative; height: 110vh; }
-  @media (max-width: 900px) {
-    #scene-fx { display: none; }
-    .scene-zone { height: 0; }
-  }
+  /* 260vh dá espaço de scroll suficiente para o objeto ser visto a uma
+     velocidade normal (110vh era pouco — um scroll normal atravessava a
+     zona toda antes de dar para ver o objeto). */
+  .scene-zone { position: relative; height: 260vh; }
+  @media (max-width: 900px) { .scene-zone { height: 220vh; } }
   @media (prefers-reduced-motion: reduce) {
     #scene-fx { display: none; }
     .scene-zone { height: 0; }
@@ -1146,10 +1146,10 @@ function SceneTransitions() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(max-width: 900px)').matches) return;
+    const isMobile = window.matchMedia('(max-width: 900px)').matches;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
     camera.position.z = 6;
