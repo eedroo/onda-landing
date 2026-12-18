@@ -95,12 +95,13 @@ export const sharedCss = tokensCss + `
     display: flex; gap: 2.5rem; list-style: none;
   }
   .nav-links a {
-    color: rgba(240,238,232,0.55); text-decoration: none;
-    font-size: 1.3rem; font-weight: 400;
-    letter-spacing: 0.01em;
-    transition: color var(--transition-fast);
+    color: var(--offwhite); text-decoration: none;
+    font-size: 0.95rem; font-weight: 400;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
   }
-  .nav-links a:hover { color: var(--offwhite); }
+  .nav-links a:hover { opacity: 1; }
   /* Sprint 9 — recibo "brand" do Design System (ver .btn-primary abaixo):
      pill sólida na cor da marca, com a seta de ação própria do DS. */
   .nav-cta {
