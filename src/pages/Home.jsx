@@ -80,6 +80,23 @@ const css = `
     #wave-line path.wave-comet { display: none; }
   }
 
+  /* ── TRANSIÇÕES 3D ENTRE SECÇÕES — Sprint 10 (a pedido do utilizador):
+     os sólidos de arame do Hero (ver HeroCanvas) reaparecem aqui, cada um
+     com a sua própria trajetória — entra de um lado do ecrã, aproxima-se
+     e cresce até sair de cena pelo lado oposto, sem nunca recuar (ver
+     protótipo aprovado: https://claude.ai/artifact/UGoE6D5VKg6kovpmjUmZVx).
+     Um único canvas/renderer partilhado por todas as zonas. */
+  #scene-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+  .scene-zone { position: relative; height: 110vh; }
+  @media (max-width: 900px) {
+    #scene-fx { display: none; }
+    .scene-zone { height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #scene-fx { display: none; }
+    .scene-zone { height: 0; }
+  }
+
   /* ── HERO ── */
   #hero {
     position: relative; min-height: 100vh;
@@ -1092,6 +1109,129 @@ function WaveLine() {
 }
 
 /* ─────────────────────────────────────────────
+   TRANSIÇÕES 3D ENTRE SECÇÕES — reaproveita os 5 sólidos de arame do Hero
+   (ver HeroCanvas) como pontuação cinematográfica entre blocos da Home.
+   Cada zona (.scene-zone, ver CSS) só reserva altura de scroll; o objeto
+   em si é desenhado num único canvas fixo partilhado por todas as zonas.
+   Protótipo aprovado: https://claude.ai/artifact/UGoE6D5VKg6kovpmjUmZVx
+───────────────────────────────────────────── */
+const SCENE_SIDE = {
+  left: [-1.6, 0], right: [1.6, 0], top: [0, 1.3], bottom: [0, -1.3],
+  'top-right': [1.3, 1.1], 'bottom-left': [-1.3, -1.1],
+};
+
+function sceneSmoothstep(a, b, t) {
+  const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+}
+
+// Zonas, na ordem em que aparecem na Home — cada uma liga-se a uma das 5
+// geometrias/materiais já usados no Hero (mesmos parâmetros, para serem
+// reconhecíveis como o mesmo objeto, não uma forma nova).
+const SCENE_ZONES = [
+  { id: 'scene-zone-1', from: 'left', to: 'top',
+    geo: () => new THREE.SphereGeometry(0.9, 24, 24), color: 0xffffff },
+  { id: 'scene-zone-2', from: 'bottom', to: 'right',
+    geo: () => new THREE.TorusKnotGeometry(0.55, 0.18, 100, 16), color: 0xffffff },
+  { id: 'scene-zone-3', from: 'top-right', to: 'bottom-left',
+    geo: () => new THREE.IcosahedronGeometry(0.7, 1), color: 0xadd4ff },
+  { id: 'scene-zone-4', from: 'right', to: 'left',
+    geo: () => new THREE.TorusGeometry(1.1, 0.35, 24, 80), color: 0xadd4ff },
+];
+
+function SceneTransitions() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 900px)').matches) return;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.z = 6;
+
+    const zones = SCENE_ZONES.map(z => {
+      const mat = new THREE.MeshBasicMaterial({ color: z.color, wireframe: true, transparent: true, opacity: 0 });
+      const mesh = new THREE.Mesh(z.geo(), mat);
+      mesh.visible = false;
+      scene.add(mesh);
+      return { ...z, mesh, el: document.getElementById(z.id) };
+    }).filter(z => z.el);
+
+    const resize = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    // Nunca recua: aproxima-se e cresce o percurso todo (sem bater e
+    // voltar). Passa perto do centro a meio (t≈0.5) mas continua a crescer
+    // depois disso, saindo de cena por deslizar para fora do ecrã.
+    const poseMesh = (mesh, from, to, t) => {
+      const tt = Math.max(0, Math.min(1, t));
+      const closeness = Math.pow(tt, 1.6);
+      const z = -30 + closeness * 33.5;
+      const lateralScale = 7;
+      const ex = SCENE_SIDE[from], xx = SCENE_SIDE[to];
+      const inW = 1 - sceneSmoothstep(0, 0.45, tt);
+      const outW = sceneSmoothstep(0.55, 1, tt);
+      const x = (ex[0] * inW + xx[0] * outW) * lateralScale;
+      const y = (ex[1] * inW + xx[1] * outW) * lateralScale;
+      mesh.position.set(x, y, z);
+      mesh.rotation.x += 0.0045;
+      mesh.rotation.y += 0.0065;
+      const op = tt < 0.06 ? tt / 0.06 : (tt > 0.94 ? Math.max(0, (1 - tt) / 0.06) : 1);
+      mesh.material.opacity = 0.55 * op;
+      mesh.scale.setScalar(1 + closeness * 4.2);
+      mesh.visible = op > 0.01;
+    };
+
+    const zoneProgress = (el) => {
+      const rect = el.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      if (total <= 0) return -1;
+      const p = -rect.top / total;
+      if (p < -0.02 || p > 1.02) return -1;
+      return Math.max(0, Math.min(1, p));
+    };
+
+    const onScroll = () => {
+      zones.forEach(z => {
+        const p = zoneProgress(z.el);
+        if (p < 0) { z.mesh.visible = false; return; }
+        poseMesh(z.mesh, z.from, z.to, p);
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    let frame;
+    const animate = () => {
+      frame = requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+      zones.forEach(z => { z.mesh.geometry.dispose(); z.mesh.material.dispose(); });
+      renderer.dispose();
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} id="scene-fx" aria-hidden="true" />;
+}
+
+/* ─────────────────────────────────────────────
    FAQ ITEM
 ───────────────────────────────────────────── */
 // Quebra de linha visual que não concatena palavras no texto extraído
@@ -1187,6 +1327,7 @@ export default function Home() {
       <StructuredData id="website" data={websiteJsonLd(lang)} />
 
       <WaveLine />
+      <SceneTransitions />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref="#contacto" ctaLabel={t('nav.ctaContacto')} />
 
@@ -1215,6 +1356,8 @@ export default function Home() {
 
       {/* ── MANIFESTO ── */}
       <ManifestoSection />
+
+      <div className="scene-zone" id="scene-zone-1" aria-hidden="true" />
 
       {/* ── PROBLEMA  ── */}
       <ProblemaSection />
@@ -1247,6 +1390,8 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="scene-zone" id="scene-zone-2" aria-hidden="true" />
+
       <section id="metodo">
         <div className="fade-in">
           <SectionHeading label={t('homePage.metodoLabel')} title={t('homePage.metodoTitle')} />
@@ -1263,6 +1408,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <div className="scene-zone" id="scene-zone-3" aria-hidden="true" />
 
       {/* ── PROJETOS (nova secção) — caso real Diego, único material
           confirmado (ver auditoria da Sprint 9/Etapa D); nenhum outro
@@ -1335,6 +1482,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="scene-zone" id="scene-zone-4" aria-hidden="true" />
 
       <FaqSection id="faq" label={t('homePage.faqLabel')} title={t('homePage.faqTitle')} items={t('homePage.faq')} />
 
