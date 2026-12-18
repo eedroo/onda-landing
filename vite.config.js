@@ -25,6 +25,9 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         agendar: resolve(__dirname, 'agendar.html'),
+        // RESIDENCY.exe — aplicação independente em /residency (identidade
+        // própria, sem o design system da Onda). Servida por cleanUrls.
+        residency: resolve(__dirname, 'residency.html'),
       },
     },
   },
