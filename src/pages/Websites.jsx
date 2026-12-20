@@ -6,6 +6,7 @@ import SectionHeading from "../components/ui/SectionHeading.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
 import FaqSection from "../components/sections/FaqSection.jsx";
 import ProcessSteps from "../components/sections/ProcessSteps.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -133,6 +134,11 @@ const css = `
   }
 `;
 
+const WS_SCENE_ZONES = [
+  { id: 'ws-zone-1', from: 'bottom', to: 'right', geo: 'icosahedron', color: 0xadd4ff },
+  { id: 'ws-zone-2', from: 'right', to: 'left', geo: 'sphere', color: 0xffffff },
+];
+
 export default function Websites() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -161,6 +167,8 @@ export default function Websites() {
         alternatePath={otherLangPath('websites', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={WS_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -210,6 +218,8 @@ export default function Websites() {
         <p className="ws-solutions-note">{t('websitesPage.solutionsNote')}</p>
       </section>
 
+      <div className="scene-zone" id="ws-zone-1" aria-hidden="true" />
+
       <section id="ws-camadas">
         <SectionHeading label={t('websitesPage.layersLabel')} title={t('websitesPage.layersTitle')} />
         <div className="ws-layers-list fade-in">
@@ -245,6 +255,8 @@ export default function Websites() {
 
         <p className="ws-integrations-caveat">{t('websitesPage.integrationsCaveat')}</p>
       </section>
+
+      <div className="scene-zone" id="ws-zone-2" aria-hidden="true" />
 
       <section id="ws-processo">
         <SectionHeading label={t('websitesPage.processLabel')} title={t('websitesPage.processTitle')} />

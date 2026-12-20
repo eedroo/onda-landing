@@ -3,6 +3,7 @@ import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Button from "../components/ui/Button.jsx";
 import SectionHeading from "../components/ui/SectionHeading.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
 import ProcessSteps from "../components/sections/ProcessSteps.jsx";
 import Seo from "../components/seo/Seo.jsx";
@@ -85,6 +86,10 @@ const css = `
   }
 `;
 
+const SO_SCENE_ZONES = [
+  { id: 'so-zone-1', from: 'bottom-left', to: 'top-right', geo: 'sphere', color: 0xadd4ff },
+];
+
 export default function Solucoes() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -110,6 +115,8 @@ export default function Solucoes() {
         alternatePath={otherLangPath('solutions', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={SO_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -166,6 +173,8 @@ export default function Solucoes() {
           ))}
         </div>
       </section>
+
+      <div className="scene-zone" id="so-zone-1" aria-hidden="true" />
 
       <section id="so-escolha">
         <SectionHeading label={t('solucoesPage.chooseLabel')} title={t('solucoesPage.chooseTitle')} />

@@ -3,6 +3,7 @@ import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Button from "../components/ui/Button.jsx";
 import SectionHeading from "../components/ui/SectionHeading.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
 import ComparisonSection from "../components/sections/ComparisonSection.jsx";
 import FaqSection from "../components/sections/FaqSection.jsx";
@@ -85,6 +86,10 @@ const css = `
   }
 `;
 
+const SW_SCENE_ZONES = [
+  { id: 'sw-zone-1', from: 'top', to: 'bottom', geo: 'torusKnot', color: 0xadd4ff },
+];
+
 export default function Software() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -112,6 +117,8 @@ export default function Software() {
         alternatePath={otherLangPath('software', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={SW_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -145,6 +152,8 @@ export default function Software() {
         />
         <p className="sw-finance-note">{t('softwarePage.systemsFinanceNote')}</p>
       </section>
+
+      <div className="scene-zone" id="sw-zone-1" aria-hidden="true" />
 
       <section id="sw-modulos">
         <SectionHeading label={t('softwarePage.modulesLabel')} title={t('softwarePage.modulesTitle')} />

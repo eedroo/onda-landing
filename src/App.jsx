@@ -17,6 +17,7 @@ import Insights from './pages/Insights.jsx'
 import InsightArticle from './pages/InsightArticle.jsx'
 import SoftwareGestao from './pages/SoftwareGestao.jsx'
 import NotFound from './pages/NotFound.jsx'
+import PageTransition from './components/PageTransition.jsx'
 
 function PageviewTracker() {
   const { pathname } = useLocation()
@@ -35,6 +36,7 @@ export default function App() {
     <BrowserRouter>
       <LanguageProvider>
         <PageviewTracker />
+        <PageTransition />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/en" element={<Home />} />

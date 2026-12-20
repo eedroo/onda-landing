@@ -6,6 +6,7 @@ import SectionHeading from "../components/ui/SectionHeading.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
 import FaqSection from "../components/sections/FaqSection.jsx";
 import ProcessSteps from "../components/sections/ProcessSteps.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -147,6 +148,11 @@ const css = `
   }
 `;
 
+const AU_SCENE_ZONES = [
+  { id: 'au-zone-1', from: 'left', to: 'top', geo: 'torus', color: 0xadd4ff },
+  { id: 'au-zone-2', from: 'top-right', to: 'bottom-left', geo: 'octahedron', color: 0xffffff },
+];
+
 export default function Automacao() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -177,6 +183,8 @@ export default function Automacao() {
         alternatePath={otherLangPath('automacao-ia', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={AU_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -226,6 +234,8 @@ export default function Automacao() {
         <p className="au-solutions-note">{t('automacaoPage.solutionsNote')}</p>
       </section>
 
+      <div className="scene-zone" id="au-zone-1" aria-hidden="true" />
+
       <section id="au-areas">
         <SectionHeading label={t('automacaoPage.areasLabel')} title={t('automacaoPage.areasTitle')} />
         <div className="au-areas-list fade-in">
@@ -266,6 +276,8 @@ export default function Automacao() {
         </div>
         <p className="au-ai-highlight fade-in">{t('automacaoPage.aiHighlight')}</p>
       </section>
+
+      <div className="scene-zone" id="au-zone-2" aria-hidden="true" />
 
       <section id="au-tecnologia">
         <SectionHeading label={t('automacaoPage.techLabel')} title={t('automacaoPage.techTitle')} sub={t('automacaoPage.techSub')} />

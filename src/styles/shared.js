@@ -377,4 +377,25 @@ export const sharedCss = tokensCss + `
     .nav-cta::before { content: '✉️'; font-size: 1.05rem; }
     .mobile-nav-toggle { width: 2.25rem; height: 2.25rem; }
   }
+
+  /* ── TRANSIÇÕES 3D ENTRE SECÇÕES (SceneTransitions.jsx) — partilhado por
+     todas as páginas que usem o componente. Ver SceneTransitions.jsx para
+     a lógica; aqui só o essencial de layout. ── */
+  .scene-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+  .scene-zone { position: relative; height: 260vh; }
+  @media (max-width: 900px) { .scene-zone { height: 220vh; } }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-fx { display: none; }
+    .scene-zone { height: 0; }
+  }
+
+  /* ── TRANSIÇÃO ENTRE PÁGINAS (PageTransition.jsx) — overlay escuro que
+     isola o objeto 3D antes de uma navegação real (full reload) entre
+     páginas internas. ── */
+  #page-transition-fx {
+    position: fixed; inset: 0; z-index: 200;
+    background: #050607; opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  }
+  #page-transition-fx.active { opacity: 1; pointer-events: all; }
+  #page-transition-fx canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 `;

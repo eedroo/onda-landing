@@ -3,6 +3,7 @@ import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Button from "../components/ui/Button.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -67,6 +68,10 @@ const css = `
   }
 `;
 
+const CR_SCENE_ZONES = [
+  { id: 'cr-zone-1', from: 'top', to: 'bottom-left', geo: 'torusKnot', color: 0xadd4ff },
+];
+
 export default function Creative() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -89,6 +94,8 @@ export default function Creative() {
         alternatePath={otherLangPath('creative', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={CR_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -127,6 +134,8 @@ export default function Creative() {
           ))}
         </div>
       </section>
+
+      <div className="scene-zone" id="cr-zone-1" aria-hidden="true" />
 
       <section id="cr-relacao">
         <div className="cr-relacao-inner fade-in">

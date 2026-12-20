@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -47,6 +48,10 @@ const css = `
   }
 `;
 
+const IN_SCENE_ZONES = [
+  { id: 'in-zone-1', from: 'right', to: 'top', geo: 'icosahedron', color: 0xffffff },
+];
+
 export default function Insights() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -71,6 +76,8 @@ export default function Insights() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
+      <SceneTransitions zones={IN_SCENE_ZONES} />
+
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
       <section className="in-hero">
@@ -87,6 +94,8 @@ export default function Insights() {
           {categories.map((c, i) => <span key={i} className="tag">{c}</span>)}
         </div>
       </section>
+
+      <div className="scene-zone" id="in-zone-1" aria-hidden="true" />
 
       <section id="in-artigos">
         <p className="section-label fade-in">{t('insightsPage.articlesLabel')}</p>

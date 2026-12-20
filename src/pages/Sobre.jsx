@@ -3,6 +3,7 @@ import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Button from "../components/ui/Button.jsx";
 import SectionHeading from "../components/ui/SectionHeading.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
 import ProcessSteps from "../components/sections/ProcessSteps.jsx";
 import Seo from "../components/seo/Seo.jsx";
@@ -73,6 +74,11 @@ const css = `
   }
 `;
 
+const SB_SCENE_ZONES = [
+  { id: 'sb-zone-1', from: 'bottom', to: 'top-right', geo: 'sphere', color: 0xffffff },
+  { id: 'sb-zone-2', from: 'left', to: 'right', geo: 'torus', color: 0xadd4ff },
+];
+
 export default function Sobre() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -97,6 +103,8 @@ export default function Sobre() {
         alternatePath={otherLangPath('sobre', lang)}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={SB_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -126,6 +134,8 @@ export default function Sobre() {
         </div>
       </section>
 
+      <div className="scene-zone" id="sb-zone-1" aria-hidden="true" />
+
       <section id="sb-pensamos">
         <SectionHeading label={t('sobrePage.thinkLabel')} title={t('sobrePage.thinkTitle')} />
         <ProcessSteps
@@ -144,6 +154,8 @@ export default function Sobre() {
           {philosophyItems.map((item, i) => <p key={i} className="sb-manifesto-item">{item}</p>)}
         </div>
       </section>
+
+      <div className="scene-zone" id="sb-zone-2" aria-hidden="true" />
 
       <section id="sb-areas">
         <SectionHeading label={t('sobrePage.areasLabel')} title={t('sobrePage.areasTitle')} />

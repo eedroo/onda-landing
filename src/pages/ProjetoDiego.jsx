@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import CTASection from "../components/sections/CTASection.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -60,6 +61,11 @@ const css = `
   .cs-back-link { display: inline-block; margin-top: 2rem; font-size: 0.9rem; color: var(--muted); }
 `;
 
+const CS_SCENE_ZONES = [
+  { id: 'cs-zone-1', from: 'top-right', to: 'bottom-left', geo: 'torusKnot', color: 0xffffff },
+  { id: 'cs-zone-2', from: 'left', to: 'top', geo: 'octahedron', color: 0xadd4ff },
+];
+
 export default function ProjetoDiego() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -87,6 +93,8 @@ export default function ProjetoDiego() {
         image={t('projetoDiegoPage.heroImage')}
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
+
+      <SceneTransitions zones={CS_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
@@ -126,6 +134,8 @@ export default function ProjetoDiego() {
         </div>
       </section>
 
+      <div className="scene-zone" id="cs-zone-1" aria-hidden="true" />
+
       <section id="cs-galeria">
         <p className="section-label fade-in">{t('projetoDiegoPage.galleryLabel')}</p>
         <h2 className="section-title fade-in">{t('projetoDiegoPage.galleryTitle')}</h2>
@@ -155,6 +165,8 @@ export default function ProjetoDiego() {
           ))}
         </div>
       </section>
+
+      <div className="scene-zone" id="cs-zone-2" aria-hidden="true" />
 
       <section id="cs-resultado">
         <p className="section-label fade-in">{t('projetoDiegoPage.resultLabel')}</p>

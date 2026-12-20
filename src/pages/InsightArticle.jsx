@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n/LanguageProvider.jsx";
 import Header from "../components/layout/Header.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import Button from "../components/ui/Button.jsx";
+import SceneTransitions from "../components/SceneTransitions.jsx";
 import Seo from "../components/seo/Seo.jsx";
 import StructuredData, { organizationJsonLd, articleJsonLd } from "../components/seo/StructuredData.jsx";
 import { trackEvent } from "../analytics.js";
@@ -73,6 +74,10 @@ const css = `
   .ar-back-link { display: inline-block; margin: 2.5rem 0 4rem; font-size: 0.9rem; color: var(--muted); }
 `;
 
+const AR_SCENE_ZONES = [
+  { id: 'ar-zone-1', from: 'left', to: 'right', geo: 'octahedron', color: 0xffffff },
+];
+
 export default function InsightArticle({ articleKey, routeKey }) {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
@@ -116,6 +121,8 @@ export default function InsightArticle({ articleKey, routeKey }) {
         })}
       />
 
+      <SceneTransitions zones={AR_SCENE_ZONES} />
+
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
       <section className="ar-hero">
@@ -151,6 +158,8 @@ export default function InsightArticle({ articleKey, routeKey }) {
           ))}
         </div>
       </section>
+
+      <div className="scene-zone" id="ar-zone-1" aria-hidden="true" />
 
       <section id="ar-cta-contextual">
         <div className="ar-inline-cta fade-in">
