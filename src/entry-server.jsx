@@ -15,6 +15,7 @@ import ProjetoDiego from './pages/ProjetoDiego.jsx'
 import Insights from './pages/Insights.jsx'
 import InsightArticle from './pages/InsightArticle.jsx'
 import SoftwareGestao from './pages/SoftwareGestao.jsx'
+import Privacidade from './pages/Privacidade.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Mesma árvore de rotas do App.jsx (sem BrowserRouter — aqui usamos
@@ -57,6 +58,8 @@ export function renderApp(pathname) {
           <Route path="/en/insights/custom-vs-off-the-shelf-software" element={<InsightArticle articleKey="comparacaoSoftware" routeKey="insight-comparacao" />} />
           <Route path="/solucoes/software-gestao" element={<SoftwareGestao />} />
           <Route path="/en/solutions/management-software" element={<SoftwareGestao />} />
+          <Route path="/privacidade" element={<Privacidade />} />
+          <Route path="/en/privacy" element={<Privacidade />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>

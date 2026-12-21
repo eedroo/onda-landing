@@ -19,6 +19,7 @@
     "metodo": "Method",
     "creative": "Creative.Onda",
     "contacto": "Contact",
+    "privacidade": "Privacy",
     "copy": "©2026 Onda · Lisbon, Portugal"
   },
   "languageSwitcher": {
@@ -34,6 +35,10 @@
     "contacto": {
       "title": "Contact — Onda",
       "description": "Talk to Onda about your project. We review your request and reply by email to let you know how we can help."
+    },
+    "privacidade": {
+      "title": "Privacy Policy — Onda",
+      "description": "How Onda handles personal data collected on onda.work, including meeting scheduling through Google Calendar."
     },
     "software": {
       "title": "Custom Software — Onda",
@@ -114,6 +119,73 @@
     "privacy": "Your data is handled confidentially. See our privacy policy.",
     "sentTitle": "Message sent!",
     "sentDesc": "We'll get back to you within 24 business hours."
+  },
+  "privacidadePage": {
+    "eyebrow": "Legal",
+    "h1": "Privacy Policy",
+    "updated": "Last updated: 21 December 2026",
+    "intro": "This policy explains what personal data Onda collects through onda.work, what we use it for and what rights you have over it. We only process the data needed to answer requests and schedule meetings.",
+    "sections": [
+      {
+        "h": "1. Data controller",
+        "p": [
+          "Onda, Lisbon, Portugal. For any question about your data, email us at {email}."
+        ]
+      },
+      {
+        "h": "2. What data we collect",
+        "p": [
+          "Meeting scheduling (/agendar): your name, email, any notes you choose to write, and the time slot you pick.",
+          "Contact form: the details you fill in (name, email, phone, company, website, sector, goal and message).",
+          "Browsing data: if audience measurement is enabled, Google Analytics collects technical and usage data (pages visited, device type, approximate location). Our host (Vercel) logs technical data such as IP addresses to keep the site secure and running."
+        ]
+      },
+      {
+        "h": "3. How we use it",
+        "p": [
+          "To create the meeting event in our Google Calendar, send you the invitation with the video call link (Google Meet) and answer your contact request.",
+          "To understand, in aggregate, how the site is used and improve it.",
+          "We do not sell your data or use it for third-party advertising."
+        ]
+      },
+      {
+        "h": "4. Use of Google data",
+        "p": [
+          "The site uses the Google Calendar API, authorised by Onda's own Google account, only to read our availability and create events for booked meetings. We do not access the Google account of anyone who books a meeting.",
+          "Onda's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements."
+        ]
+      },
+      {
+        "h": "5. Legal basis",
+        "p": [
+          "We process your data to answer your request and schedule the meeting you asked for (steps prior to a contract) and, for usage statistics, on the basis of our legitimate interest in improving the site or your consent, where required."
+        ]
+      },
+      {
+        "h": "6. Who we share it with",
+        "p": [
+          "We use providers that process data on our behalf: Google (Calendar, Meet and Analytics) and Vercel (hosting). Some of these services may process data outside the European Union, under the safeguards provided for in the GDPR."
+        ]
+      },
+      {
+        "h": "7. How long we keep it",
+        "p": [
+          "We keep meeting and contact data for as long as needed to follow up on your request and any resulting business relationship, and delete it once it is no longer needed or when you ask us to."
+        ]
+      },
+      {
+        "h": "8. Your rights",
+        "p": [
+          "You can request access, rectification, erasure, restriction or portability of your data, and object to its processing, by writing to {email}. You also have the right to lodge a complaint with the Portuguese data protection authority (CNPD)."
+        ]
+      },
+      {
+        "h": "9. Changes",
+        "p": [
+          "We may update this policy. The date of the last update is always shown at the top of this page."
+        ]
+      }
+    ]
   },
   "contactoPage": {
     "eyebrow": "Contact",

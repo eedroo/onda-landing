@@ -18,6 +18,7 @@ export default function Footer({ onHome = true }) {
     { path: anchorPath('metodo', onHome, lang), label: t('footer.metodo') },
     { path: pathFor('creative', lang), label: t('footer.creative') },
     { path: pathFor('contacto', lang), label: t('footer.contacto') },
+    { path: pathFor('privacidade', lang), label: t('footer.privacidade') },
   ]
 
   return (

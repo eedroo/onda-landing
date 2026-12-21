@@ -19,6 +19,7 @@
     "metodo": "Método",
     "creative": "Creative.Onda",
     "contacto": "Contacto",
+    "privacidade": "Privacidade",
     "copy": "©2026 Onda · Lisboa, Portugal"
   },
   "languageSwitcher": {
@@ -34,6 +35,10 @@
     "contacto": {
       "title": "Contacto — Onda",
       "description": "Fale com a Onda sobre o seu projeto. Analisamos o seu pedido e respondemos por email para perceber como podemos ajudar."
+    },
+    "privacidade": {
+      "title": "Política de Privacidade — Onda",
+      "description": "Como a Onda trata os dados pessoais recolhidos no site onda.work, incluindo o agendamento de reuniões através do Google Calendar."
     },
     "software": {
       "title": "Software Personalizado — Onda",
@@ -114,6 +119,73 @@
     "privacy": "Os seus dados são tratados com confidencialidade. Consulte a nossa política de privacidade.",
     "sentTitle": "Mensagem enviada!",
     "sentDesc": "Entramos em contacto em 24 horas úteis."
+  },
+  "privacidadePage": {
+    "eyebrow": "Legal",
+    "h1": "Política de Privacidade",
+    "updated": "Última atualização: 21 de dezembro de 2026",
+    "intro": "Esta política explica que dados pessoais a Onda recolhe através do site onda.work, para que os usa e que direitos tem sobre eles. Tratamos apenas os dados necessários para responder a pedidos e marcar reuniões.",
+    "sections": [
+      {
+        "h": "1. Responsável pelo tratamento",
+        "p": [
+          "Onda, Lisboa, Portugal. Para qualquer questão sobre os seus dados, contacte-nos por email: {email}."
+        ]
+      },
+      {
+        "h": "2. Que dados recolhemos",
+        "p": [
+          "Agendamento de reuniões (/agendar): nome, email e as notas que decidir escrever, bem como o horário escolhido.",
+          "Formulário de contacto: os dados que preencher (nome, email, telefone, empresa, website, setor, objetivo e mensagem).",
+          "Dados de navegação: se a medição de audiência estiver ativa, o Google Analytics recolhe dados técnicos e de utilização (páginas visitadas, tipo de dispositivo, localização aproximada). O alojamento (Vercel) regista dados técnicos como o endereço IP para garantir a segurança e o funcionamento do site."
+        ]
+      },
+      {
+        "h": "3. Para que usamos os dados",
+        "p": [
+          "Para criar o evento da reunião no nosso Google Calendar, enviar-lhe o convite com o link da videochamada (Google Meet) e responder ao seu pedido de contacto.",
+          "Para perceber, de forma agregada, como o site é utilizado e melhorá-lo.",
+          "Não vendemos os seus dados nem os usamos para publicidade de terceiros."
+        ]
+      },
+      {
+        "h": "4. Utilização de dados do Google",
+        "p": [
+          "O site usa a Google Calendar API, com autorização da conta Google da própria Onda, apenas para consultar a nossa disponibilidade e criar os eventos das reuniões marcadas. Não acedemos à conta Google de quem marca uma reunião.",
+          "A utilização e transferência para qualquer outra aplicação de informação recebida das APIs Google cumpre a Google API Services User Data Policy, incluindo os requisitos de Limited Use."
+        ]
+      },
+      {
+        "h": "5. Base legal",
+        "p": [
+          "Tratamos os seus dados para responder ao seu pedido e marcar a reunião que solicitou (diligências pré-contratuais) e, no caso das estatísticas de utilização, com base no nosso interesse legítimo em melhorar o site ou no seu consentimento, quando exigido."
+        ]
+      },
+      {
+        "h": "6. Com quem partilhamos",
+        "p": [
+          "Usamos fornecedores que tratam dados em nosso nome: Google (Calendar, Meet e Analytics) e Vercel (alojamento). Alguns destes serviços podem tratar dados fora da União Europeia, ao abrigo das garantias previstas no RGPD."
+        ]
+      },
+      {
+        "h": "7. Durante quanto tempo",
+        "p": [
+          "Guardamos os dados de reuniões e contactos enquanto forem necessários para acompanhar o seu pedido e a eventual relação comercial, e apagamo-los quando deixarem de ser necessários ou quando o pedir."
+        ]
+      },
+      {
+        "h": "8. Os seus direitos",
+        "p": [
+          "Pode pedir acesso, retificação, apagamento, limitação ou portabilidade dos seus dados, e opor-se ao seu tratamento, escrevendo para {email}. Tem também o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (CNPD)."
+        ]
+      },
+      {
+        "h": "9. Alterações",
+        "p": [
+          "Podemos atualizar esta política. A data da última atualização está sempre indicada no topo desta página."
+        ]
+      }
+    ]
   },
   "contactoPage": {
     "eyebrow": "Contacto",
