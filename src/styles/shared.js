@@ -324,6 +324,9 @@ export const sharedCss = tokensCss + `
   .footer-links { display: flex; gap: 2rem; list-style: none; }
   .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color var(--transition-fast); }
   .footer-links a:hover { color: var(--offwhite); }
+  .footer-contact { font-size: 0.82rem; color: var(--muted); }
+  .footer-contact a { color: var(--muted); text-decoration: none; transition: color var(--transition-fast); }
+  .footer-contact a:hover { color: var(--offwhite); }
   .footer-copy { font-size: 0.78rem; color: var(--muted); }
 
   /* ── FADE IN ── */

@@ -196,7 +196,9 @@
     "step2": "We review your request",
     "step2Desc": "We assess the need and potential of the project internally.",
     "step3": "We reply by email",
-    "step3Desc": "If it makes sense to move forward, we'll personally send you the meeting link."
+    "step3Desc": "If it makes sense to move forward, we'll personally send you the meeting link.",
+    "directTitle": "Prefer to talk directly?",
+    "whatsappLabel": "WhatsApp"
   },
   "softwarePage": {
     "eyebrow": "Custom software",

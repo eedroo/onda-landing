@@ -196,7 +196,9 @@
     "step2": "Analisamos o seu pedido",
     "step2Desc": "Avaliamos a necessidade e o potencial do projeto internamente.",
     "step3": "Respondemos por email",
-    "step3Desc": "Se fizer sentido avançar, enviamos pessoalmente o link para marcar uma reunião."
+    "step3Desc": "Se fizer sentido avançar, enviamos pessoalmente o link para marcar uma reunião.",
+    "directTitle": "Prefere falar diretamente?",
+    "whatsappLabel": "WhatsApp"
   },
   "softwarePage": {
     "eyebrow": "Software personalizado",

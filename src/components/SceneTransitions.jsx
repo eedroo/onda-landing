@@ -48,6 +48,10 @@ export function loadSceneConfig() {
       .then(r => r.ok ? r.json() : null)
       .then(cfg => {
         if (cfg && typeof cfg === 'object') sceneConfig = { ...SCENE_CONFIG_DEFAULT, ...cfg };
+        // Zonas com <=100vh nunca ficam ativas (ver zoneProgress() abaixo) —
+        // nunca aceitar um valor abaixo disto, venha de onde vier.
+        sceneConfig.alturaZonaDesktopVh = Math.max(110, sceneConfig.alturaZonaDesktopVh);
+        sceneConfig.alturaZonaMobileVh = Math.max(110, sceneConfig.alturaZonaMobileVh);
         applySceneConfigToCss();
         return sceneConfig;
       })

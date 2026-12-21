@@ -1,6 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Farol } from '@onda/design-system'
 import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 import { anchorPath, pathFor } from '../../routes.js'
+import { getDadosOnda, loadDadosOnda } from '../../lib/dadosOnda.js'
 
 // `onHome` ajusta a âncora de "Método" (#x na Home, <home>#x fora dela —
 // ver anchorPath em routes.js) — é a única secção deste footer que ainda
@@ -9,6 +11,15 @@ import { anchorPath, pathFor } from '../../routes.js'
 // da página onde o footer está montado.
 export default function Footer({ onHome = true }) {
   const { lang, t } = useLanguage()
+  const [dados, setDados] = useState(getDadosOnda())
+
+  useEffect(() => {
+    let active = true
+    loadDadosOnda().then((d) => { if (active) setDados(d) })
+    return () => { active = false }
+  }, [])
+
+  const contactos = [dados.email, dados.telefone].filter(Boolean)
 
   const links = [
     { path: pathFor('sobre', lang), label: t('footer.sobre') },
@@ -29,6 +40,13 @@ export default function Footer({ onHome = true }) {
           <li key={l.path}><a href={l.path}>{l.label}</a></li>
         ))}
       </ul>
+      {contactos.length > 0 && (
+        <p className="footer-contact">
+          {dados.email && <a href={`mailto:${dados.email}`}>{dados.email}</a>}
+          {dados.email && dados.telefone && ' · '}
+          {dados.telefone && <a href={`tel:${dados.telefone.replace(/\s+/g, '')}`}>{dados.telefone}</a>}
+        </p>
+      )}
       <p className="footer-copy">{t('footer.copy')}</p>
     </footer>
   )
