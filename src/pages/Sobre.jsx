@@ -176,6 +176,7 @@ export default function Sobre() {
 
       <CTASection
         id="sb-cta"
+        luz
         title={t('sobrePage.ctaTitle')}
         sub={t('sobrePage.ctaSub')}
         buttonLabel={t('sobrePage.ctaButton')}

@@ -12,7 +12,7 @@ import StructuredData, { organizationJsonLd } from "../components/seo/Structured
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, useStepsReveal } from "../hooks/scrollEffects.js";
 
 const css = `
   .au-hero { padding-top: 8rem; }
@@ -157,6 +157,7 @@ export default function Automacao() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
   useFadeIn();
+  useStepsReveal();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
@@ -310,6 +311,7 @@ export default function Automacao() {
         <SectionHeading label={t('automacaoPage.processLabel')} title={t('automacaoPage.processTitle')} />
         <ProcessSteps
           items={process}
+          reveal
           listClassName="au-process-list"
           stepClassName="au-process-step"
           numClassName="au-process-num"
@@ -322,6 +324,7 @@ export default function Automacao() {
 
       <CTASection
         id="au-cta"
+        luz
         label={t('automacaoPage.ctaLabel')}
         title={t('automacaoPage.ctaTitle')}
         sub={t('automacaoPage.ctaSub')}

@@ -13,7 +13,7 @@ import StructuredData, { organizationJsonLd } from "../components/seo/Structured
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, useStepsReveal } from "../hooks/scrollEffects.js";
 
 const css = `
   .sw-hero { padding-top: 8rem; }
@@ -94,6 +94,7 @@ export default function Software() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
   useFadeIn();
+  useStepsReveal();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
@@ -170,6 +171,7 @@ export default function Software() {
         <SectionHeading label={t('softwarePage.processLabel')} title={t('softwarePage.processTitle')} />
         <ProcessSteps
           items={process}
+          reveal
           listClassName="sw-process-list"
           stepClassName="sw-process-step"
           numClassName="sw-process-num"
@@ -193,6 +195,7 @@ export default function Software() {
 
       <CTASection
         id="sw-cta"
+        luz
         title={t('softwarePage.ctaTitle')}
         sub={t('softwarePage.ctaSub')}
         buttonLabel={t('softwarePage.ctaButton')}

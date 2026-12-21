@@ -49,6 +49,28 @@ export const sharedCss = tokensCss + `
     --border:      rgba(255,255,255,0.14);
   }
 
+  /* Sprint 10 — paleta "Maré Funda" em TODO o site (antes só na Home,
+     aprovada na proposta v2; estendida às restantes páginas para a cor de
+     ação não mudar ao navegar). É um override do site, não dos tokens
+     oficiais: o pacote @onda/design-system fica intocado.
+
+     Porquê body[data-theme="dark"] e não :root: o tokens.css do DS define
+     as cores com ":root, [data-theme=\"dark\"]", e o <body> tem
+     data-theme="dark" (index.html) — essa declaração própria do <body>
+     ganha a qualquer valor herdado do :root, por isso o override tem de
+     corresponder ao <body> diretamente.
+
+     --azul é redefinido porque .btn-primary/.nav-cta/.form-submit e a Luz
+     Maré do DS (.o-luz--mare) usam var(--azul) diretamente.
+     Contraste: --accent-text sobre #080808 11.8:1; --offwhite sobre --azul
+     6.5:1 (branco 7.5:1). */
+  body[data-theme="dark"] {
+    --azul: #1F5C6B;
+    --accent: #1F5C6B;
+    --accent-text: #7FD4E0;
+    --accent-soft: rgba(31,92,107,0.35);
+  }
+
   html { scroll-behavior: smooth; }
 
   /* .o-root (Design System): fundo/cor/fonte de base para quem usa só
@@ -299,6 +321,34 @@ export const sharedCss = tokensCss + `
   .cta-wave-big { font-size: 5rem; line-height: 1; margin-bottom: var(--space-md); }
   .cta-sub { margin: 0 auto var(--space-xl); text-align: center; }
   .cta-note { margin-top: var(--space-lg); font-size: 0.82rem; color: var(--muted); }
+  /* <CTASection luz />: bloco com a Luz Maré oficial do DS (.o-luz--mare,
+     gradiente com grão). A Luz traz o próprio fundo (--profundo); aqui só
+     moldura e respiro, como o Creative.Onda da Home. */
+  .cta-luz {
+    max-width: 960px; padding: 5rem 3rem;
+    border: var(--hairline); border-radius: var(--radius-card);
+  }
+  .cta-luz .section-sub, .cta-luz .cta-note { color: var(--offwhite); opacity: 0.8; }
+  @media (max-width: 900px) { .cta-luz { padding: 3.5rem 1.5rem; } }
+
+  /* ── PASSOS QUE ACENDEM (<ProcessSteps reveal />, useStepsReveal) ──
+     Mesma linguagem do Método da Home: linha de progresso que preenche com
+     o scroll e passos que acendem em sequência. O 1.º filho de cada passo
+     é sempre o círculo do número (ver ProcessSteps.jsx). */
+  .steps-progress { height: 1px; background: var(--border); margin-top: 3rem; position: relative; overflow: hidden; }
+  .steps-progress-fill {
+    position: absolute; inset: 0; background: var(--accent-text);
+    transform: scaleX(0); transform-origin: left;
+  }
+  .steps-progress + .steps-reveal { margin-top: 2rem; }
+  .steps-reveal > * { opacity: 0.45; transition: opacity var(--dur-slow) var(--ease-mare); }
+  .steps-reveal > .lit { opacity: 1; }
+  .steps-reveal > * > :first-child { transition: background var(--dur-base) var(--ease-mare), border-color var(--dur-base) var(--ease-mare); }
+  .steps-reveal > .lit > :first-child { background: var(--accent-soft); border-color: var(--accent-text); }
+  @media (prefers-reduced-motion: reduce) {
+    .steps-reveal > * { opacity: 1; }
+    .steps-progress-fill { transform: scaleX(1); }
+  }
 
   /* ── COMPARISON NOTE (ComparisonSection) ── */
   .comparison-note { margin-top: var(--space-xl); font-size: 0.9rem; color: var(--muted); max-width: 680px; line-height: 1.7; }

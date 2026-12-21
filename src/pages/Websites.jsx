@@ -12,7 +12,7 @@ import StructuredData, { organizationJsonLd } from "../components/seo/Structured
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, useStepsReveal } from "../hooks/scrollEffects.js";
 
 // 8 pontos à volta de um círculo (passo de 45º, a começar no topo) — usados
 // para posicionar as integrações à volta do nó central. Pré-calculados
@@ -143,6 +143,7 @@ export default function Websites() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
   useFadeIn();
+  useStepsReveal();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
@@ -262,6 +263,7 @@ export default function Websites() {
         <SectionHeading label={t('websitesPage.processLabel')} title={t('websitesPage.processTitle')} />
         <ProcessSteps
           items={process}
+          reveal
           listClassName="ws-process-list"
           stepClassName="ws-process-step"
           numClassName="ws-process-num"
@@ -281,6 +283,7 @@ export default function Websites() {
 
       <CTASection
         id="ws-cta"
+        luz
         label={t('websitesPage.ctaLabel')}
         title={t('websitesPage.ctaTitle')}
         sub={t('websitesPage.ctaSub')}

@@ -176,6 +176,7 @@ export default function ProjetoDiego() {
 
       <CTASection
         id="cs-cta"
+        luz
         title={t('projetoDiegoPage.ctaTitle')}
         buttonLabel={t('projetoDiegoPage.ctaButton')}
         buttonHref={contactoPath}
