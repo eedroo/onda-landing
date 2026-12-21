@@ -116,6 +116,7 @@ export default function Insights() {
 
       <CTASection
         id="in-cta"
+        luz
         title={t('insightsPage.ctaTitle')}
         sub={t('insightsPage.ctaSub')}
         buttonLabel={t('insightsPage.ctaButton')}

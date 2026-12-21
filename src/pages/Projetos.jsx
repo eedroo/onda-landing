@@ -112,6 +112,7 @@ export default function Projetos() {
 
       <CTASection
         id="pr-cta"
+        luz
         title={t('projetosPage.ctaTitle')}
         sub={t('projetosPage.ctaSub')}
         buttonLabel={t('projetosPage.ctaButton')}

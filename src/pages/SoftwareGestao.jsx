@@ -12,7 +12,7 @@ import StructuredData, { organizationJsonLd } from "../components/seo/Structured
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, useStepsReveal } from "../hooks/scrollEffects.js";
 
 // Página de consideração comercial — distinta de /software (que vende o
 // serviço de desenvolvimento em geral): aqui o objetivo é ajudar o
@@ -86,6 +86,7 @@ export default function SoftwareGestao() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
   useFadeIn();
+  useStepsReveal();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
@@ -168,6 +169,7 @@ export default function SoftwareGestao() {
         <SectionHeading label={t('softwareGestaoPage.processLabel')} title={t('softwareGestaoPage.processTitle')} />
         <ProcessSteps
           items={process}
+          reveal
           listClassName="sg-process-list"
           stepClassName="sg-process-step"
           numClassName="sg-process-num"
@@ -180,6 +182,7 @@ export default function SoftwareGestao() {
 
       <CTASection
         id="sg-cta"
+        luz
         title={t('softwareGestaoPage.ctaTitle')}
         sub={t('softwareGestaoPage.ctaSub')}
         buttonLabel={t('softwareGestaoPage.ctaButton')}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageProvider.jsx'
+import { sharedCss } from '../styles/shared.js'
 
 const COPY = {
   pt: {
@@ -34,27 +35,22 @@ export default function NotFound() {
   }, [c.title])
 
   return (
+    <>
+    {/* sharedCss: paleta Maré Funda e .btn-primary, como nas outras páginas */}
+    <style dangerouslySetInnerHTML={{ __html: sharedCss }} />
     <div
       style={{
         minHeight: '100vh', display: 'flex', flexDirection: 'column',
         alignItems: 'center', justifyContent: 'center', gap: '1.5rem',
-        background: '#080808', color: '#F0EEE8',
+        background: 'var(--black)', color: 'var(--offwhite)',
         fontFamily: "var(--font-sans)", textAlign: 'center', padding: '2rem',
       }}
     >
-      <p style={{ fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#888680' }}>404</p>
+      <p style={{ fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-text)' }}>404</p>
       <h1 style={{ fontFamily: "var(--font-sans)", fontSize: 'clamp(1.8rem,4vw,2.8rem)', fontWeight: 700 }}>{c.heading}</h1>
-      <p style={{ color: '#888680', maxWidth: '420px' }}>{c.body}</p>
-      <Link
-        to={home}
-        style={{
-          background: 'var(--azul)', color: '#F0EEE8', padding: '0.85rem 2rem',
-          borderRadius: 'var(--radius-pill)', fontWeight: 600, textDecoration: 'none',
-          fontFamily: "var(--font-sans)", display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-        }}
-      >
-        {c.cta} <span aria-hidden="true">↘</span>
-      </Link>
+      <p style={{ color: 'var(--muted)', maxWidth: '420px' }}>{c.body}</p>
+      <Link to={home} className="btn-primary">{c.cta}</Link>
     </div>
+    </>
   )
 }

@@ -11,7 +11,7 @@ import StructuredData, { organizationJsonLd } from "../components/seo/Structured
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, useStepsReveal } from "../hooks/scrollEffects.js";
 
 const css = `
   .so-hero { padding-top: 8rem; }
@@ -94,6 +94,7 @@ export default function Solucoes() {
   const { lang, t } = useLanguage();
   const navScrolled = useNavScroll();
   useFadeIn();
+  useStepsReveal();
 
   const navItems = navRoutes().map((r) => ({ path: pathFor(r.key, lang), label: t(r.labelKey) }));
   const contactoPath = pathFor('contacto', lang);
@@ -202,6 +203,7 @@ export default function Solucoes() {
         <SectionHeading label={t('solucoesPage.processLabel')} title={t('solucoesPage.processTitle')} />
         <ProcessSteps
           items={process}
+          reveal
           listClassName="so-process-list"
           stepClassName="so-process-step"
           numClassName="so-process-num"
@@ -212,6 +214,7 @@ export default function Solucoes() {
 
       <CTASection
         id="so-cta"
+        luz
         title={t('solucoesPage.ctaTitle')}
         sub={t('solucoesPage.ctaSub')}
         buttonLabel={t('solucoesPage.ctaButton')}
