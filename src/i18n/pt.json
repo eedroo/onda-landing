@@ -109,6 +109,8 @@
     "mensagem": "Conte-nos brevemente o que pretende resolver",
     "mensagemPlaceholder": "Descreva o que gostaria de melhorar, organizar ou resolver no seu negócio",
     "submit": "Enviar mensagem →",
+    "sending": "A enviar…",
+    "error": "Algo correu mal. Por favor, tente novamente.",
     "privacy": "Os seus dados são tratados com confidencialidade. Consulte a nossa política de privacidade.",
     "sentTitle": "Mensagem enviada!",
     "sentDesc": "Entramos em contacto em 24 horas úteis."

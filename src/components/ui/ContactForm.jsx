@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { useLanguage } from '../../i18n/LanguageProvider.jsx'
 
+// URL do Onda OS (sistema interno) — recebe estas submissões diretamente no
+// pipeline comercial (ver eedroo/onda-os, src/app/api/leads-site/route.ts).
+const ONDA_OS_URL = import.meta.env.VITE_ONDA_OS_URL || 'https://os.onda.work'
+
 // Componente reutilizável — o formulário de contacto completo, com o seu
 // próprio estado. `onSubmitted` é opcional (usado pelo Sprint 1 para o
 // evento de analytics da submissão, sem acoplar este componente ao GA4).
@@ -10,7 +14,12 @@ export default function ContactForm({ onSubmitted }) {
     nome: '', email: '', telefone: '', empresa: '', website: '',
     setor: '', objetivo: '', origem: '', mensagem: '',
   })
+  // "website2" é um honeypot — campo invisível para humanos; só um bot o
+  // preenche. Ver verificação correspondente em onda-os/api/leads-site.
+  const [website2, setWebsite2] = useState('')
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState(false)
 
   const TEXT_FIELDS = [
     { label: t('contactForm.nome'), key: 'nome', type: 'text', placeholder: t('contactForm.nomePlaceholder') },
@@ -26,10 +35,24 @@ export default function ContactForm({ onSubmitted }) {
 
   const ORIGEM_OPTS = t('contactForm.origemOpts')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
-    onSubmitted?.(form)
+    setSending(true)
+    setError(false)
+    try {
+      const resp = await fetch(`${ONDA_OS_URL}/api/leads-site`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website2, pagina: window.location.pathname }),
+      })
+      if (!resp.ok) throw new Error('Falha na submissão')
+      setSent(true)
+      onSubmitted?.(form)
+    } catch {
+      setError(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   if (sent) {
@@ -91,7 +114,16 @@ export default function ContactForm({ onSubmitted }) {
         />
       </div>
 
-      <button type="submit" className="form-submit">{t('contactForm.submit')}</button>
+      {/* Honeypot — fora do ecrã, não usar display:none (alguns bots ignoram-no) */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
+        <label htmlFor="website2-field">Não preencher</label>
+        <input id="website2-field" type="text" tabIndex={-1} autoComplete="off" value={website2} onChange={(e) => setWebsite2(e.target.value)} />
+      </div>
+
+      <button type="submit" className="form-submit" disabled={sending}>
+        {sending ? t('contactForm.sending') : t('contactForm.submit')}
+      </button>
+      {error && <p className="form-error">{t('contactForm.error')}</p>}
       <p className="form-privacy">{t('contactForm.privacy')}</p>
     </form>
   )

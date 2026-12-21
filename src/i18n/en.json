@@ -109,6 +109,8 @@
     "mensagem": "Briefly tell us what you'd like to solve",
     "mensagemPlaceholder": "Describe what you'd like to improve, organise or solve in your business",
     "submit": "Send message →",
+    "sending": "Sending…",
+    "error": "Something went wrong. Please try again.",
     "privacy": "Your data is handled confidentially. See our privacy policy.",
     "sentTitle": "Message sent!",
     "sentDesc": "We'll get back to you within 24 business hours."

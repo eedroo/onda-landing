@@ -13,7 +13,54 @@ import * as THREE from "three";
    Uso: <SceneTransitions zones={[{ id, from, to, geo, color }, ...]} />
    e, nos sítios certos do JSX da página, <div className="scene-zone"
    id="o-mesmo-id" aria-hidden="true" />.
+
+   Parâmetros (altura das zonas, escala máxima, dispersão lateral, margem
+   de fade, ligar/desligar tudo) são editáveis sem deploy no Onda OS
+   (Configurações → Animações do site) e lidos daqui em runtime — ver
+   loadSceneConfig(). Falha a leitura (offline, CORS, etc.) → mantém os
+   valores por omissão abaixo, o site nunca fica bloqueado à espera disto.
 ───────────────────────────────────────────── */
+
+const ONDA_OS_URL = import.meta.env.VITE_ONDA_OS_URL || 'https://os.onda.work';
+
+const SCENE_CONFIG_DEFAULT = {
+  ativo: true,
+  alturaZonaDesktopVh: 260,
+  alturaZonaMobileVh: 220,
+  escalaMaxima: 4.2,
+  dispersaoLateral: 7,
+  margemFade: 0.025,
+};
+
+// Config "ao vivo" partilhada por todas as instâncias de SceneTransitions
+// E por PageTransition.jsx (que importa posePathMesh daqui) — uma só busca
+// à rede por carregamento de página, não uma por secção.
+let sceneConfig = { ...SCENE_CONFIG_DEFAULT };
+let sceneConfigPromise = null;
+
+export function getSceneConfig() {
+  return sceneConfig;
+}
+
+export function loadSceneConfig() {
+  if (!sceneConfigPromise) {
+    sceneConfigPromise = fetch(`${ONDA_OS_URL}/api/scene-config`)
+      .then(r => r.ok ? r.json() : null)
+      .then(cfg => {
+        if (cfg && typeof cfg === 'object') sceneConfig = { ...SCENE_CONFIG_DEFAULT, ...cfg };
+        applySceneConfigToCss();
+        return sceneConfig;
+      })
+      .catch(() => sceneConfig); // falha silenciosa — fica nos valores por omissão
+  }
+  return sceneConfigPromise;
+}
+
+function applySceneConfigToCss() {
+  const root = document.documentElement.style;
+  root.setProperty('--scene-zone-height-desktop', `${sceneConfig.alturaZonaDesktopVh}vh`);
+  root.setProperty('--scene-zone-height-mobile', `${sceneConfig.alturaZonaMobileVh}vh`);
+}
 
 export const SCENE_GEOMETRIES = {
   sphere: () => new THREE.SphereGeometry(0.9, 24, 24),
@@ -44,20 +91,20 @@ export function posePathMesh(mesh, from, to, t) {
   // depois dele — ver feedback do utilizador, Sprint 10).
   const closeness = tt;
   const z = -30 + closeness * 33.5;
-  const lateralScale = 7;
   const ex = SCENE_SIDE[from], xx = SCENE_SIDE[to];
   const inW = 1 - sceneSmoothstep(0, 0.45, tt);
   const outW = sceneSmoothstep(0.55, 1, tt);
-  const x = (ex[0] * inW + xx[0] * outW) * lateralScale;
-  const y = (ex[1] * inW + xx[1] * outW) * lateralScale;
+  const x = (ex[0] * inW + xx[0] * outW) * sceneConfig.dispersaoLateral;
+  const y = (ex[1] * inW + xx[1] * outW) * sceneConfig.dispersaoLateral;
   mesh.position.set(x, y, z);
   mesh.rotation.x += 0.0045;
   mesh.rotation.y += 0.0065;
   // Fade de entrada/saída só mesmo nas pontas da zona — a maior parte do
   // percurso deve mostrar o objeto, não ficar à espera dele aparecer.
-  const op = tt < 0.025 ? tt / 0.025 : (tt > 0.975 ? Math.max(0, (1 - tt) / 0.025) : 1);
+  const margem = sceneConfig.margemFade;
+  const op = tt < margem ? tt / margem : (tt > 1 - margem ? Math.max(0, (1 - tt) / margem) : 1);
   mesh.material.opacity = 0.55 * op;
-  mesh.scale.setScalar(1 + closeness * 4.2);
+  mesh.scale.setScalar(1 + closeness * sceneConfig.escalaMaxima);
   mesh.visible = op > 0.01;
 }
 
@@ -70,66 +117,78 @@ export default function SceneTransitions({ zones }) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const isMobile = window.matchMedia('(max-width: 900px)').matches;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-    camera.position.z = 6;
+    let cancelled = false;
+    let cleanupInner = () => {};
 
-    const activeZones = zones.map(z => {
-      const mat = new THREE.MeshBasicMaterial({ color: z.color, wireframe: true, transparent: true, opacity: 0 });
-      const mesh = new THREE.Mesh(SCENE_GEOMETRIES[z.geo](), mat);
-      mesh.visible = false;
-      scene.add(mesh);
-      return { ...z, mesh, el: document.getElementById(z.id) };
-    }).filter(z => z.el);
+    loadSceneConfig().then(() => {
+      if (cancelled || !sceneConfig.ativo) return;
 
-    if (activeZones.length === 0) {
-      renderer.dispose();
-      return;
-    }
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+      camera.position.z = 6;
 
-    const resize = () => {
-      const w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    };
-    resize();
-    window.addEventListener('resize', resize);
+      const activeZones = zones.map(z => {
+        const mat = new THREE.MeshBasicMaterial({ color: z.color, wireframe: true, transparent: true, opacity: 0 });
+        const mesh = new THREE.Mesh(SCENE_GEOMETRIES[z.geo](), mat);
+        mesh.visible = false;
+        scene.add(mesh);
+        return { ...z, mesh, el: document.getElementById(z.id) };
+      }).filter(z => z.el);
 
-    const zoneProgress = (el) => {
-      const rect = el.getBoundingClientRect();
-      const total = rect.height - window.innerHeight;
-      if (total <= 0) return -1;
-      const p = -rect.top / total;
-      if (p < -0.02 || p > 1.02) return -1;
-      return Math.max(0, Math.min(1, p));
-    };
+      if (activeZones.length === 0) {
+        renderer.dispose();
+        return;
+      }
 
-    const onScroll = () => {
-      activeZones.forEach(z => {
-        const p = zoneProgress(z.el);
-        if (p < 0) { z.mesh.visible = false; return; }
-        posePathMesh(z.mesh, z.from, z.to, p);
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+      const resize = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize);
 
-    let frame;
-    const animate = () => {
-      frame = requestAnimationFrame(animate);
-      renderer.render(scene, camera);
-    };
-    animate();
+      const zoneProgress = (el) => {
+        const rect = el.getBoundingClientRect();
+        const total = rect.height - window.innerHeight;
+        if (total <= 0) return -1;
+        const p = -rect.top / total;
+        if (p < -0.02 || p > 1.02) return -1;
+        return Math.max(0, Math.min(1, p));
+      };
+
+      const onScroll = () => {
+        activeZones.forEach(z => {
+          const p = zoneProgress(z.el);
+          if (p < 0) { z.mesh.visible = false; return; }
+          posePathMesh(z.mesh, z.from, z.to, p);
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      let frame;
+      const animate = () => {
+        frame = requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      };
+      animate();
+
+      cleanupInner = () => {
+        window.removeEventListener('resize', resize);
+        window.removeEventListener('scroll', onScroll);
+        cancelAnimationFrame(frame);
+        activeZones.forEach(z => { z.mesh.geometry.dispose(); z.mesh.material.dispose(); });
+        renderer.dispose();
+      };
+    });
 
     return () => {
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-      activeZones.forEach(z => { z.mesh.geometry.dispose(); z.mesh.material.dispose(); });
-      renderer.dispose();
+      cancelled = true;
+      cleanupInner();
     };
   }, [zones]);
 

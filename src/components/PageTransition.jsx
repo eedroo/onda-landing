@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { SCENE_GEOMETRIES, posePathMesh } from "./SceneTransitions.jsx";
+import { SCENE_GEOMETRIES, posePathMesh, loadSceneConfig, getSceneConfig } from "./SceneTransitions.jsx";
 
 /* ─────────────────────────────────────────────
    TRANSIÇÃO ENTRE PÁGINAS — a pedido do utilizador. O site navega por
@@ -21,6 +21,8 @@ export default function PageTransition() {
     const overlay = overlayRef.current;
     const canvas = canvasRef.current;
     if (!overlay || !canvas) return;
+
+    loadSceneConfig(); // partilhado com SceneTransitions.jsx — uma só busca à rede
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -64,6 +66,7 @@ export default function PageTransition() {
       if (navigating || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = e.target.closest && e.target.closest('a');
       if (!isInternalNavLink(a)) return;
+      if (!getSceneConfig().ativo) return; // desligado no Onda OS — navega normalmente
 
       e.preventDefault();
       navigating = true;

@@ -293,6 +293,8 @@ export const sharedCss = tokensCss + `
   }
   .form-submit:hover { background: transparent; color: var(--offwhite); transform: translateY(-1px); }
   .form-privacy { grid-column: 1 / -1; font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
+  .form-error { grid-column: 1 / -1; font-size: 0.85rem; color: #ff6b6b; text-align: center; margin-top: 0.5rem; }
+  .form-submit:disabled { opacity: 0.6; cursor: not-allowed; }
 
   /* ── CTA SECTION (CTASection) ── */
   .cta-inner { max-width: 680px; margin: 0 auto; }
@@ -382,8 +384,8 @@ export const sharedCss = tokensCss + `
      todas as páginas que usem o componente. Ver SceneTransitions.jsx para
      a lógica; aqui só o essencial de layout. ── */
   .scene-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-  .scene-zone { position: relative; height: 260vh; }
-  @media (max-width: 900px) { .scene-zone { height: 220vh; } }
+  .scene-zone { position: relative; height: var(--scene-zone-height-desktop, 260vh); }
+  @media (max-width: 900px) { .scene-zone { height: var(--scene-zone-height-mobile, 220vh); } }
   @media (prefers-reduced-motion: reduce) {
     .scene-fx { display: none; }
     .scene-zone { height: 0; }
