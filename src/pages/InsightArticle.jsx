@@ -121,7 +121,7 @@ export default function InsightArticle({ articleKey, routeKey }) {
         })}
       />
 
-      <SceneTransitions zones={AR_SCENE_ZONES} />
+      <SceneTransitions page="artigo" zones={AR_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 

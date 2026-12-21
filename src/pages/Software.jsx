@@ -119,7 +119,7 @@ export default function Software() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
-      <SceneTransitions zones={SW_SCENE_ZONES} />
+      <SceneTransitions page="software" zones={SW_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 

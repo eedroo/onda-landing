@@ -95,7 +95,7 @@ export default function Creative() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
-      <SceneTransitions zones={CR_SCENE_ZONES} />
+      <SceneTransitions page="creative" zones={CR_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 

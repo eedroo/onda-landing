@@ -169,7 +169,7 @@ export default function Websites() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
-      <SceneTransitions zones={WS_SCENE_ZONES} />
+      <SceneTransitions page="websites" zones={WS_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 
