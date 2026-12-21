@@ -55,6 +55,10 @@ export const routes = [
   // Creative.Onda — divisão complementar, acedida pelo footer e pela
   // página Sobre, não como item de topo (ver briefing do Sprint 5).
   { key: 'creative', path: '/creative', enPath: '/en/creative', labelKey: 'nav.creative', enabled: true, inNav: false },
+
+  // Política de privacidade — exigida pela Google para publicar a app
+  // OAuth (Google Calendar) do /agendar. Acedida pelo footer.
+  { key: 'privacidade', path: '/privacidade', enPath: '/en/privacy', labelKey: 'footer.privacidade', enabled: true, inNav: false },
 ]
 
 export function enabledRoutes() {
