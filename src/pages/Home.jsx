@@ -199,6 +199,11 @@ const css = `
        .correntes-pin mais abaixo). */
     .prob-sticky { padding: 0 1.5rem; height: auto; min-height: 100vh; overflow: visible; }
     .prob-scroll-track { height: 400vh; }
+    /* O número e a descrição lado a lado (baseline) espremiam a descrição
+       numa coluna estreita a mais quebrar — empilhados verticalmente lê-se
+       melhor e usa a largura toda do ecrã. */
+    .prob-stat-wrap { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+    .prob-stat-desc { max-width: none; }
   }
 
  /* ── PLANOS ── */
