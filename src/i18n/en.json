@@ -1,5 +1,9 @@
 {
   "nav": {
+    "projetoHedroCasaOs": "Hedro Casa OS",
+    "projetoHedroCasa": "Hedro Casa",
+    "projetoMyglow": "MYGLOW",
+    "projetoFitnessclub": "FitnessClub",
     "sobre": "About",
     "solutions": "Solutions",
     "projetos": "Projects",
@@ -71,6 +75,22 @@
     "projetoDiego": {
       "title": "Diego | Onda Digital Project",
       "description": "A multi-page website built by Onda for Diego Łopato, a professional Portuguese tennis player — custom identity, career, media and contact."
+    },
+    "projetoHedroCasaOs": {
+      "title": "Hedro Casa OS | Custom Management Software by Onda",
+      "description": "A custom operating system for a restoration studio in Salvador: services by stage, production, CRM, till, AI reconciliation and PDF reports."
+    },
+    "projetoHedroCasa": {
+      "title": "Hedro Casa | Website and Local SEO by Onda",
+      "description": "Website and local SEO for Hedro Casa, a silverware and fine-metal restoration studio in Salvador: services, process, gallery and blog."
+    },
+    "projetoMyglow": {
+      "title": "MYGLOW | Digital Product by Onda",
+      "description": "MYGLOW, a magical journal, planner and astrological grimoire built by Onda: a PWA in three languages, locally calculated astronomy and AI readings."
+    },
+    "projetoFitnessclub": {
+      "title": "FitnessClub | Digital Product by Onda",
+      "description": "FitnessClub, a strength-training app built by Onda: programmes, offline sessions, automatic progression, AI, leagues and community."
     },
     "insights": {
       "title": "Insights | Onda — Knowledge, Strategy & Technology",
@@ -712,12 +732,44 @@
     "workTitle": "Work built with intent.",
     "projects": [
       {
+        "name": "Hedro Casa OS",
+        "category": "Management Software / Operations",
+        "desc": "The operating system of a restoration studio in Salvador: services by stage, production per piece, CRM, a daily till with AI reconciliation and PDF reports.",
+        "cta": "View project",
+        "routeKey": "projeto-hedro-casa-os",
+        "image": "/projetos/hedro-casa-os/hedro-casa-os-servicos-desktop.jpg"
+      },
+      {
+        "name": "Hedro Casa",
+        "category": "Website Development / Local SEO",
+        "desc": "Website and blog for a studio with more than 30 years restoring silverware and fine metals, built to turn local searches into quote requests.",
+        "cta": "View project",
+        "routeKey": "projeto-hedro-casa",
+        "image": "/projetos/hedro-casa/hedro-casa-home-desktop.jpg"
+      },
+      {
         "name": "Diego",
         "category": "Digital Experience / Website Development",
         "desc": "A multi-page website for a professional Portuguese tennis player, with a career section, editorial archive and a custom visual identity.",
         "cta": "View project",
         "routeKey": "projeto-diego",
         "image": "/projetos/diego/diego-home-desktop.jpg"
+      },
+      {
+        "name": "MYGLOW",
+        "category": "Digital Product / App",
+        "desc": "A magical journal, planner and astrological grimoire in one app, built from scratch by Onda — in beta, in three languages.",
+        "cta": "View project",
+        "routeKey": "projeto-myglow",
+        "image": "/projetos/myglow/myglow-landing-desktop.jpg"
+      },
+      {
+        "name": "FitnessClub",
+        "category": "Digital Product / App",
+        "desc": "A strength-training app with AI, automatic progression, weekly leagues and community, born from MYGLOW.",
+        "cta": "View project",
+        "routeKey": "projeto-fitnessclub",
+        "image": "/projetos/fitnessclub/fitnessclub-landing-desktop.jpg"
       }
     ],
 
@@ -726,7 +778,7 @@
     "ctaButton": "Talk to Onda"
   },
   "projetoDiegoPage": {
-    "eyebrow": "PROJECT 01 / DIGITAL EXPERIENCE",
+    "eyebrow": "PROJECT 03 / DIGITAL EXPERIENCE",
     "title": "Diego Łopato",
     "category": "Website Development",
     "sub": "A dedicated website to follow the journey, the results and the identity of a professional Portuguese tennis player.",
@@ -770,6 +822,374 @@
     "resultText": "The project gave Diego a dedicated digital space to present his journey and his results, with a structure built to evolve as his career progresses.",
 
     "ctaTitle": "Ready to build your next project?",
+    "ctaButton": "Talk to Onda",
+    "backToProjects": "View all projects"
+  },
+  "projetoHedroCasaOsPage": {
+    "eyebrow": "PROJECT 01 / OPERATIONS SOFTWARE",
+    "title": "Hedro Casa OS",
+    "category": "Custom Management Software",
+    "sub": "The operating system of a silverware and fine-metal restoration studio: from quote to delivery, from the daily till to the month-end close.",
+    "heroImage": "/projetos/hedro-casa-os/hedro-casa-os-dashboard-desktop.jpg",
+    "facts": [
+      {
+        "value": "7",
+        "label": "service stages on the board, from quote to delivery"
+      },
+      {
+        "value": "28",
+        "label": "screens across operations, sales and finance"
+      },
+      {
+        "value": "7",
+        "label": "PDF documents generated by the system"
+      },
+      {
+        "value": "2",
+        "label": "access roles: management and operations"
+      }
+    ],
+    "contextLabel": "CONTEXT",
+    "contextTitle": "A studio with 30 years of craft and many pieces in hand.",
+    "contextText1": "Hedro Casa restores silverware and plates pieces in silver, gold, nickel and copper in Salvador, Brazil. Each job brings several pieces — trays, candlesticks, chandeliers, cutlery sets — and each piece goes through repair, polishing, plating and finishing.",
+    "contextText2": "Quotes, pieces in production, instalment payments and the daily till lived in different places. The goal was to bring the whole operation into one system, designed around the way the studio already works.",
+    "challengeLabel": "THE CHALLENGE",
+    "challengeTitle": "Knowing, at any moment, where every piece and every real is.",
+    "challengeText": "A piece could sit at one stage unnoticed, a quote could go cold without follow-up, and closing the till depended on manual sums. The challenge was to give the team a single view of production and management a reliable read of the money — without making the day more bureaucratic.",
+    "solutionLabel": "THE SOLUTION",
+    "solutionTitle": "A custom operating system, from the workbench to the books.",
+    "solutionText": "We designed and built an installable web app (PWA) with stage boards, production per piece and per employee, CRM, a daily till with closing and reconciliation, recurring bills and PDF reports. AI reads the bank statement to reconcile Pix and card payments and writes a morning report summarising the previous day.",
+    "solutionItems": [
+      "Next.js and React",
+      "PostgreSQL and Prisma",
+      "PWA with push notifications",
+      "PDF reports",
+      "AI reconciliation (Gemini)",
+      "Roles and activity log"
+    ],
+    "galleryLabel": "THE SYSTEM",
+    "galleryTitle": "The whole operation in one place.",
+    "galleryImages": [
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-servicos-desktop.jpg",
+        "alt": "Service board by stage in Hedro Casa OS"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-producao-desktop.jpg",
+        "alt": "Piece production by stage and by employee"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-comercial-desktop.jpg",
+        "alt": "Sales area with open quotes and customer pipeline"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-financeiro-desktop.jpg",
+        "alt": "Monthly financial summary with weeks and tills"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-dashboard-mobile.jpg",
+        "alt": "Hedro Casa OS dashboard on a phone",
+        "caption": "Dashboard with the day's indicators"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-servicos-mobile.jpg",
+        "alt": "Services and upcoming deliveries on a phone",
+        "caption": "Deliveries for the next 7 days"
+      }
+    ],
+    "galleryNote": "Screenshots with fictional data.",
+    "deliverablesLabel": "WHAT WE DELIVERED",
+    "deliverablesTitle": "What we built.",
+    "deliverables": [
+      "7-stage service board (quote, intake, repair, polishing, plating, finishing and delivery) with drag and drop",
+      "Quotes with price suggestions by piece type, size, condition and finish, plus a PDF for the customer",
+      "Production per piece, with stage and assigned employee",
+      "CRM with a customer pipeline and the source of every lead",
+      "Daily till with opening, closing, cash count and AI bank-statement reconciliation",
+      "Recurring bills, reserve accounts and monthly result (costs, expenses and margin)",
+      "Operations log and daily, weekly and monthly PDF reports",
+      "Automatic morning report, team time clock, photos per piece and push and email notifications"
+    ],
+    "resultLabel": "RESULT",
+    "resultTitle": "An operation you can read on one screen.",
+    "resultText": "Hedro Casa now has in one system what used to be scattered: the status of every job and every piece, what is still to be received, the day's till and the month's result. It is also the case that shows how Onda approaches custom software — start from how the business already works and evolve the system with the team.",
+    "ctaTitle": "Could your operation fit in a system built for it?",
+    "ctaButton": "Talk to Onda",
+    "backToProjects": "View all projects"
+  },
+  "projetoHedroCasaPage": {
+    "eyebrow": "PROJECT 02 / WEBSITE & LOCAL SEO",
+    "title": "Hedro Casa",
+    "category": "Website Development / Local SEO",
+    "sub": "The website of a studio that has restored silverware and fine metals in Salvador for more than 30 years, built to turn local searches into quote requests.",
+    "heroImage": "/projetos/hedro-casa/hedro-casa-home-desktop.jpg",
+    "liveUrl": "https://www.hedrocasa.com",
+    "liveLabel": "Visit hedrocasa.com",
+    "facts": [
+      {
+        "value": "6",
+        "label": "core pages"
+      },
+      {
+        "value": "14",
+        "label": "blog articles"
+      },
+      {
+        "value": "30+",
+        "label": "years of craft told on the site"
+      },
+      {
+        "value": "1",
+        "label": "tap to WhatsApp, from any page"
+      }
+    ],
+    "contextLabel": "CONTEXT",
+    "contextTitle": "A traditional craft that needed to be found.",
+    "contextText1": "Hedro Casa plates pieces in silver, gold, nickel and copper and restores fine-metal objects in Pelourinho, Salvador, Brazil. It is handcrafted work built on trust: customers want to see results before handing over a family heirloom.",
+    "contextText2": "The project was to create a digital presence worthy of that craft — and to show up for people searching for these services in Bahia.",
+    "challengeLabel": "THE CHALLENGE",
+    "challengeTitle": "Show the care behind the work and reach those who search.",
+    "challengeText": "People looking for silver restoration compare, have questions and decide on trust. The site had to explain the process, show real work, answer common questions and lead to a quote request with as little friction as possible, especially on mobile.",
+    "solutionLabel": "THE SOLUTION",
+    "solutionTitle": "An editorial site, fast and ready for local search.",
+    "solutionText": "We built a static site with its own identity — Playfair Display, gold accents and photography of the pieces — a hero video, service pages, a step-by-step process, a before-and-after gallery and a blog with an editorial calendar. Behind it, a custom generator builds the pages, the sitemap and the structured data for Google.",
+    "solutionItems": [
+      "Design and visual identity",
+      "Custom static generator",
+      "Local SEO and structured data",
+      "Blog with editorial calendar",
+      "WebP images with fallback",
+      "WhatsApp and conversion tracking"
+    ],
+    "galleryLabel": "DIGITAL EXPERIENCE",
+    "galleryTitle": "The website in context.",
+    "galleryImages": [
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-tradicao-desktop.jpg",
+        "alt": "Tradition and trust section on the Hedro Casa home page"
+      },
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-processo-desktop.jpg",
+        "alt": "How it works page with the step-by-step restoration process"
+      },
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-blog-desktop.jpg",
+        "alt": "Hedro Casa blog with articles on silverware care"
+      }
+    ],
+    "galleryMobileImage": {
+      "src": "/projetos/hedro-casa/hedro-casa-home-mobile.jpg",
+      "alt": "Mobile version of the Hedro Casa home page"
+    },
+    "deliverablesLabel": "WHAT WE DELIVERED",
+    "deliverablesTitle": "What we built.",
+    "deliverables": [
+      "Website with Home, About, Services, How it works, Gallery and Contact",
+      "Blog with 14 articles on restoration, plating and caring for pieces",
+      "Local SEO: business and article structured data, automatic sitemap and copy for Salvador",
+      "Floating WhatsApp button and quote requests on every page",
+      "WebP images with JPG fallback and an optimised hero video",
+      "Click and conversion tracking"
+    ],
+    "resultLabel": "RESULT",
+    "resultTitle": "A digital storefront worthy of 30 years of craft.",
+    "resultText": "Hedro Casa now has a site that explains the work, shows real results and leads to contact in one tap, with new content published every month to keep growing in local search.",
+    "ctaTitle": "Does your business deserve to be found?",
+    "ctaButton": "Talk to Onda",
+    "backToProjects": "View all projects"
+  },
+  "projetoMyglowPage": {
+    "eyebrow": "PROJECT 04 / PRODUCT",
+    "title": "MYGLOW",
+    "category": "Digital Product / App",
+    "sub": "A magical journal, a planner and an astrological grimoire in one app — conceived and built from scratch by Onda.",
+    "heroImage": "/projetos/myglow/myglow-landing-desktop.jpg",
+    "facts": [
+      {
+        "value": "3",
+        "label": "native languages: European and Brazilian Portuguese, English"
+      },
+      {
+        "value": "50+",
+        "label": "screens across app, guide and admin"
+      },
+      {
+        "value": "5",
+        "label": "stages in each person's journey"
+      },
+      {
+        "value": "100+",
+        "label": "automated test files"
+      }
+    ],
+    "contextLabel": "CONTEXT",
+    "contextTitle": "Our own product, from concept to launch.",
+    "contextText1": "MYGLOW was born inside Onda for people who live astrology, the Moon and rituals day to day — and today split that across notebooks, note apps and calendars.",
+    "contextText2": "We did everything: concept, identity, experience, content and engineering. It is the lab where Onda tests, with real beta users, the practices it then brings to client projects.",
+    "challengeLabel": "THE CHALLENGE",
+    "challengeTitle": "Bring ritual, planning and learning together without losing the magic.",
+    "challengeText": "We needed an app people would enjoy opening morning and night, that calculated each day's sky accurately, taught at each person's pace and respected sensitive personal data — in three languages and on the phone, like a native app.",
+    "solutionLabel": "THE SOLUTION",
+    "solutionTitle": "An installable app with its own identity, and AI where it makes sense.",
+    "solutionText": "We built a PWA with morning and evening routines, weekly, monthly and yearly planners, the Moon, signs and birth chart calculated locally, a grimoire with courses, spaced review and quizzes, and AI-generated personal readings. The identity — cream, gold and Cormorant Garamond — was designed for the app, with light and dark modes.",
+    "solutionItems": [
+      "Next.js and React",
+      "PostgreSQL and Prisma",
+      "PWA with push notifications",
+      "AI with OpenAI (Structured Outputs)",
+      "Astronomy calculated locally",
+      "Portuguese (PT and BR) and English"
+    ],
+    "galleryLabel": "THE APP",
+    "galleryTitle": "A day with MYGLOW.",
+    "galleryImages": [
+      {
+        "src": "/projetos/myglow/myglow-hoje-desktop.jpg",
+        "alt": "MYGLOW Today screen with the Moon, the day's sky and rituals"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/myglow/myglow-hoje-mobile.jpg",
+        "alt": "Start of the guided morning in MYGLOW",
+        "caption": "Guided morning"
+      },
+      {
+        "src": "/projetos/myglow/myglow-semana-mobile.jpg",
+        "alt": "MYGLOW weekly planner with the week's Moon",
+        "caption": "Weekly planner"
+      },
+      {
+        "src": "/projetos/myglow/myglow-grimorio-mobile.jpg",
+        "alt": "MYGLOW grimoire with the lesson path",
+        "caption": "Grimoire and lessons"
+      },
+      {
+        "src": "/projetos/myglow/myglow-jornada-mobile.jpg",
+        "alt": "MYGLOW five-stage journey",
+        "caption": "The 5-stage journey"
+      },
+      {
+        "src": "/projetos/myglow/myglow-perfil-mobile.jpg",
+        "alt": "Profile with Glow level in MYGLOW",
+        "caption": "Glow levels"
+      }
+    ],
+    "galleryNote": "Screenshots from a demo account (Portuguese interface).",
+    "deliverablesLabel": "WHAT WE DELIVERED",
+    "deliverablesTitle": "What we built.",
+    "deliverables": [
+      "Concept, visual identity and design system with light and dark modes",
+      "Daily morning and evening routine, with a guided step-by-step mode",
+      "Weekly, monthly and yearly planners with the Moon and signs",
+      "Birth chart and daily sky calculated locally, with no external services",
+      "Grimoire with courses, lessons, spaced review and quizzes",
+      "AI personal readings, Glow levels, streaks and recaps",
+      "Friends, push notifications, public landing page and admin panel",
+      "Three natively written languages, with privacy and consent built in"
+    ],
+    "resultLabel": "RESULT",
+    "resultTitle": "A real product, in beta, that doubles as Onda's lab.",
+    "resultText": "MYGLOW is in beta with real users. Beyond being a product, it is where Onda puts architecture, design, AI and testing to the test before bringing them to client projects.",
+    "ctaTitle": "Do you have a digital product idea?",
+    "ctaButton": "Talk to Onda",
+    "backToProjects": "View all projects"
+  },
+  "projetoFitnessclubPage": {
+    "eyebrow": "PROJECT 05 / PRODUCT",
+    "title": "FitnessClub",
+    "category": "Digital Product / App",
+    "sub": "A strength-training app with AI and community: from the first warm-up to the personal record.",
+    "heroImage": "/projetos/fitnessclub/fitnessclub-landing-desktop.jpg",
+    "facts": [
+      {
+        "value": "900+",
+        "label": "exercises in the library"
+      },
+      {
+        "value": "~80",
+        "label": "activity types to log"
+      },
+      {
+        "value": "90+",
+        "label": "screens across app, coach and admin"
+      },
+      {
+        "value": "3",
+        "label": "native languages"
+      }
+    ],
+    "contextLabel": "CONTEXT",
+    "contextTitle": "A product born inside another.",
+    "contextText1": "FitnessClub started as MYGLOW's “body focus” and took on a life of its own: an app for gym-goers from beginner to advanced, and for groups of friends who train together.",
+    "contextText2": "As with MYGLOW, Onda built the product end to end — concept, design, engineering and running the beta.",
+    "challengeLabel": "THE CHALLENGE",
+    "challengeTitle": "Take spreadsheets out of training without losing rigour.",
+    "challengeText": "Serious lifters want plans, sets, rest times and records to the second — and they want motivation. The app had to work at the gym even without signal, keep gamification fair for every body and handle weight and health data with consent.",
+    "solutionLabel": "THE SOLUTION",
+    "solutionTitle": "Training, progression, AI and community in one app.",
+    "solutionText": "We built an iOS-style PWA with offline mode: programmes and sessions with a rest timer, automatic double progression, AI-generated programmes, a weekly recap, XP, badges and weekly leagues, a feed with friends and groups, workouts scheduled on a map and a module for coaches to follow their clients.",
+    "solutionItems": [
+      "Next.js and React",
+      "PostgreSQL and Prisma",
+      "PWA with offline mode",
+      "AI with Google Gemini",
+      "Maps with OpenStreetMap",
+      "Portuguese (PT and BR) and English"
+    ],
+    "galleryLabel": "THE APP",
+    "galleryTitle": "From plan to share.",
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-landing-mobile.jpg",
+        "alt": "FitnessClub entry page",
+        "caption": "Joining the beta"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-sessoes-mobile.jpg",
+        "alt": "Workout session history",
+        "caption": "Sessions"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-corpo-mobile.jpg",
+        "alt": "Profile with weight average and muscle map",
+        "caption": "Body and muscle map"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-conquistas-mobile.jpg",
+        "alt": "Achievements with XP and badges",
+        "caption": "XP and badges"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-ranking-mobile.jpg",
+        "alt": "Weekly ranking by league",
+        "caption": "Weekly leagues"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-peso-mobile.jpg",
+        "alt": "Weight log with 7-day average",
+        "caption": "Weight with 7-day average"
+      }
+    ],
+    "galleryNote": "Screenshots from a demo account with fictional workouts (Portuguese interface).",
+    "deliverablesLabel": "WHAT WE DELIVERED",
+    "deliverablesTitle": "What we built.",
+    "deliverables": [
+      "Programmes, workouts and a library of more than 900 exercises",
+      "Sessions with timer, rest, notifications and offline mode",
+      "Automatic double progression and personal-record detection",
+      "AI-generated training programme and weekly recap",
+      "XP, badges, strength medals and weekly league ranking",
+      "Feed with photos, friends, groups and workouts scheduled on a map",
+      "Weight with 7-day average and muscle map, only with consent",
+      "Coach module with clients, intake, forms and chat, plus an admin panel"
+    ],
+    "resultLabel": "RESULT",
+    "resultTitle": "A second Onda product, in closed beta.",
+    "resultText": "FitnessClub is in a free closed beta. It shows how Onda turns a feature into a standalone product — reusing MYGLOW's technical and design foundation and going much further in its own territory.",
+    "ctaTitle": "Want to turn an idea into an app?",
     "ctaButton": "Talk to Onda",
     "backToProjects": "View all projects"
   },

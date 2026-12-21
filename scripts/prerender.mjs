@@ -22,7 +22,7 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { execSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { pathFor, otherLangPath } from '../src/routes.js'
+import { pathFor, otherLangPath, cases } from '../src/routes.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.join(__dirname, '..')
@@ -259,19 +259,18 @@ async function main() {
     routePath: pathFor('projetos', 'en'), minTextLength: 600, label: en.seo.projetos.title,
   })
 
-  await writeRoute({
-    pristineTemplate,
-    appHtml: renderApp(pathFor('projeto-diego', 'pt')),
-    head: buildHead({ title: pt.seo.projetoDiego.title, description: pt.seo.projetoDiego.description, canonicalPath: pathFor('projeto-diego', 'pt'), altPath: otherLangPath('projeto-diego', 'pt'), lang: 'pt', jsonLdList: jsonLdFor('pt'), image: pt.projetoDiegoPage.heroImage }),
-    routePath: pathFor('projeto-diego', 'pt'), minTextLength: 1500, label: pt.seo.projetoDiego.title,
-  })
-
-  await writeRoute({
-    pristineTemplate,
-    appHtml: renderApp(pathFor('projeto-diego', 'en')),
-    head: buildHead({ title: en.seo.projetoDiego.title, description: en.seo.projetoDiego.description, canonicalPath: pathFor('projeto-diego', 'en'), altPath: otherLangPath('projeto-diego', 'en'), lang: 'en', jsonLdList: jsonLdFor('en'), image: en.projetoDiegoPage.heroImage }),
-    routePath: pathFor('projeto-diego', 'en'), minTextLength: 1500, label: en.seo.projetoDiego.title,
-  })
+  // Estudos de caso — um por entrada em `cases` (src/routes.js), nos dois idiomas.
+  for (const c of cases) {
+    for (const [lang, dict] of [['pt', pt], ['en', en]]) {
+      const seo = dict.seo[c.seoKey]
+      await writeRoute({
+        pristineTemplate,
+        appHtml: renderApp(pathFor(c.routeKey, lang)),
+        head: buildHead({ title: seo.title, description: seo.description, canonicalPath: pathFor(c.routeKey, lang), altPath: otherLangPath(c.routeKey, lang), lang, jsonLdList: jsonLdFor(lang), image: dict[c.pageKey].heroImage }),
+        routePath: pathFor(c.routeKey, lang), minTextLength: 1500, label: seo.title,
+      })
+    }
+  }
 
   await writeRoute({
     pristineTemplate,

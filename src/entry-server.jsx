@@ -11,7 +11,8 @@ import Solucoes from './pages/Solucoes.jsx'
 import Sobre from './pages/Sobre.jsx'
 import Creative from './pages/Creative.jsx'
 import Projetos from './pages/Projetos.jsx'
-import ProjetoDiego from './pages/ProjetoDiego.jsx'
+import CaseStudy from './pages/CaseStudy.jsx'
+import { cases, pathFor } from './routes.js'
 import Insights from './pages/Insights.jsx'
 import InsightArticle from './pages/InsightArticle.jsx'
 import SoftwareGestao from './pages/SoftwareGestao.jsx'
@@ -46,8 +47,9 @@ export function renderApp(pathname) {
           <Route path="/en/creative" element={<Creative />} />
           <Route path="/projetos" element={<Projetos />} />
           <Route path="/en/projects" element={<Projetos />} />
-          <Route path="/projetos/diego" element={<ProjetoDiego />} />
-          <Route path="/en/projects/diego" element={<ProjetoDiego />} />
+          {cases.flatMap((c) => [pathFor(c.routeKey, 'pt'), pathFor(c.routeKey, 'en')].map((path) => (
+            <Route key={path} path={path} element={<CaseStudy {...c} />} />
+          )))}
           <Route path="/insights" element={<Insights />} />
           <Route path="/en/insights" element={<Insights />} />
           <Route path="/insights/crescimento-empresarial" element={<InsightArticle articleKey="crescimentoEmpresarial" routeKey="insight-crescimento" />} />
