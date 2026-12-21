@@ -1034,6 +1034,19 @@ function WaveLine() {
     build();
     window.addEventListener('resize', build);
 
+    // Reconstrói sempre que a altura real da página mudar depois da
+    // montagem (fontes a carregar, imagens, conteúdo assíncrono como o
+    // contacto no footer) — senão o fio fica com uma altura desatualizada
+    // e o documento passa a ter mais scroll do que conteúdo real (scroll
+    // "vazio" no fim da página).
+    let frame;
+    const scheduleBuild = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(build);
+    };
+    const resizeObserver = new ResizeObserver(scheduleBuild);
+    resizeObserver.observe(document.body);
+
     // Comete: percorre o fio inteiro de vez em quando (não contínuo).
     let timer;
     const runComet = () => {
@@ -1046,6 +1059,8 @@ function WaveLine() {
 
     return () => {
       window.removeEventListener('resize', build);
+      resizeObserver.disconnect();
+      cancelAnimationFrame(frame);
       clearTimeout(timer);
     };
   }, []);

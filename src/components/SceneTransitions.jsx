@@ -155,19 +155,18 @@ export default function SceneTransitions({ zones }) {
       resize();
       window.addEventListener('resize', resize);
 
-      // p=0 assim que o topo da zona entra no ecrã vindo de baixo; p=1
-      // assim que o fundo da zona sai do ecrã por cima — ou seja, o objeto
-      // fica ativo durante TODO o tempo em que a zona está (parcialmente)
-      // visível, sem os ~100vh de scroll "morto" (sem nada a aparecer) que
-      // a fórmula anterior desperdiçava em cada ponta (só considerava
-      // ativo entre o topo da zona alinhar com o topo do ecrã e o fundo da
-      // zona alinhar com o fundo do ecrã — ignorando a travessia inicial e
-      // final, cada uma do tamanho de um ecrã inteiro).
+      // p=0 assim que o topo da zona alinha com o topo do ecrã — ou seja,
+      // só depois da secção anterior ter saído de cena por completo (não
+      // enquanto ela ainda está visível) — e p=1 assim que o fundo da zona
+      // sai do ecrã por cima, deixando o objeto sobrepor-se ligeiramente à
+      // secção seguinte (ver feedback do utilizador: a saída já estava
+      // perfeita, só a entrada começava cedo demais, ainda dentro da
+      // secção anterior).
       const zoneProgress = (el) => {
         const rect = el.getBoundingClientRect();
-        const total = rect.height + window.innerHeight;
+        const total = rect.height;
         if (total <= 0) return -1;
-        const p = (window.innerHeight - rect.top) / total;
+        const p = -rect.top / total;
         if (p < -0.02 || p > 1.02) return -1;
         return Math.max(0, Math.min(1, p));
       };
