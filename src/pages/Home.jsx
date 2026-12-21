@@ -268,9 +268,19 @@ const css = `
   .correntes-progress-fill { position: absolute; inset: 0; width: 0%; background: var(--accent-text); }
 
   @media (max-width: 900px) {
-    .correntes-track { height: 220vh; }
-    .correntes-stage { height: 900px; }
+    /* Em mobile o texto de cada item quebra em mais linhas (menos largura
+       disponível), ficando mais alto do que o espaçamento fixo calculado
+       para desktop — o item seguinte acabava visualmente sobreposto ao
+       anterior. Em vez de percentagens da altura do estágio (que não
+       sabem quantas linhas o texto vai ocupar), cada item passa a ter uma
+       posição em pixels com folga medida para o pior caso real (item mais
+       longo, ecrã mais estreito testado: ~353px a 320px de largura). */
+    .correntes-track { height: 290vh; }
+    .correntes-stage { height: 1180px; }
     .corrente-item { width: auto; max-width: none; left: 8% !important; right: 8%; }
+    .corrente-item:nth-of-type(1) { top: 20px !important; }
+    .corrente-item:nth-of-type(2) { top: 403px !important; }
+    .corrente-item:nth-of-type(3) { top: 786px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     .correntes-track { height: auto; }

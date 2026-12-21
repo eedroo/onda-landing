@@ -426,10 +426,18 @@ export const sharedCss = tokensCss + `
     .nav-right { gap: 0.5rem; }
     .nav-cta {
       padding: 0; width: 2.25rem; height: 2.25rem;
-      display: flex; align-items: center; justify-content: center;
       font-size: 0; border-radius: 50%;
+      /* Ícone de envelope como SVG embutido (não emoji ✉️): a fonte de
+         emoji varia de sistema para sistema e quase sempre renderiza com
+         um deslocamento vertical/horizontal dentro do próprio glifo, o
+         que descentra visualmente o ícone dentro do círculo mesmo com o
+         fundo bem centrado. Um SVG próprio centra de forma consistente
+         em qualquer plataforma. */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 1.05rem 1.05rem;
     }
-    .nav-cta::before { content: '✉️'; font-size: 1.05rem; }
     .mobile-nav-toggle { width: 2.25rem; height: 2.25rem; }
   }
 
