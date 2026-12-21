@@ -147,6 +147,7 @@ export default function Creative() {
 
       <CTASection
         id="cr-cta"
+        luz
         title={t('creativePage.ctaTitle')}
         buttonLabel={t('creativePage.ctaButton')}
         buttonHref={contactoPath}

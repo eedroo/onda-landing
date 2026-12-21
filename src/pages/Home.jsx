@@ -17,40 +17,13 @@ import StructuredData, { organizationJsonLd, websiteJsonLd } from "../components
 import { trackEvent } from "../analytics.js";
 import { navRoutes, pathFor, otherLangPath } from "../routes.js";
 import { sharedCss } from "../styles/shared.js";
-import { useFadeIn, useNavScroll } from "../hooks/scrollEffects.js";
+import { useFadeIn, useNavScroll, sectionProgress } from "../hooks/scrollEffects.js";
 
 /* ─────────────────────────────────────────────
    GLOBAL STYLES
 ───────────────────────────────────────────── */
 const css = `
-  /* Sprint 10 — paleta "Maré Funda", só na Home (aprovada na proposta v2).
-     Redefine --azul/--accent/--accent-text SÓ enquanto o <style> desta
-     página está montado (cada página tem o seu próprio <style>,
-     substituído ao navegar) — não é uma alteração aos tokens oficiais do
-     Design System (src/design-system/tokens.js e o tokens.css do pacote
-     ficam intocados), é uma simulação aplicada só aqui, como pedido.
-     Usa :root (não body): o :root do pacote DS tem a mesma especificidade
-     (pseudo-classe = 0,1,0) e só por vir depois no CSS concatenado é que
-     esta redefinição ganha — um seletor "body" (0,0,1) nunca ganharia.
-     --azul é redefinido porque .btn-primary/.nav-cta/.form-submit (ver
-     shared.js) usam var(--azul) diretamente, não var(--accent). Header/
-     Footer, que também vivem dentro desta página, herdam os valores por
-     cascata de custom property — por isso o CTA do nav também muda de
-     cor só na Home.
-
-     Porque body[data-theme="dark"] e não :root: o <body> desta app tem
-     data-theme="dark" (ver index.html, Sprint 9) — e o tokens.css do DS
-     define as cores com o seletor ":root, [data-theme=\"dark\"]". Esse
-     "[data-theme=\"dark\"]" tem a MESMA especificidade de :root (0,1,0) e
-     passa a ser a declaração própria do <body> (não herdada), por isso
-     um simples ":root {...}" nunca ganha aqui — tem de corresponder ao
-     <body> diretamente, com especificidade igual ou maior. */
-  body[data-theme="dark"] {
-    --azul: #1F5C6B;
-    --accent: #1F5C6B;
-    --accent-text: #7FD4E0;
-    --accent-soft: rgba(31,92,107,0.35);
-  }
+  /* Paleta "Maré Funda": passou a ser global — ver src/styles/shared.js. */
 
   /* ── FIO DE ONDA PERSISTENTE ── espiral contínua que atravessa a Home
      inteira (ver #wave-line mais abaixo) — thread narrativo "entra na
@@ -118,12 +91,12 @@ const css = `
   .hero-eyebrow {
     font-size: 0.78rem; font-weight: 500;
     letter-spacing: 0.12em; text-transform: uppercase;
-    color: rgba(173,212,255,0.6); margin-bottom: 1.5rem;
+    color: var(--accent-text); margin-bottom: 1.5rem;
     display: flex; align-items: center; gap: 0.5rem;
   }
   .hero-eyebrow::before {
     content: ''; display: inline-block;
-    width: 24px; height: 1px; background: rgba(173,212,255,0.4);
+    width: 24px; height: 1px; background: var(--accent);
   }
   .hero-h1 {
     font-size: var(--text-display);
@@ -334,8 +307,8 @@ const css = `
     color: var(--accent-text); margin-bottom: 1.5rem; position: relative; z-index: 2;
     transition: background 0.3s, border-color 0.3s;
   }
-  .metodo-step:hover .step-num { background: rgba(35,64,255,0.1); border-color: var(--accent); }
-  .metodo-step.lit .step-num { background: var(--accent-soft, rgba(31,92,107,0.35)); border-color: var(--accent-text); }
+  .metodo-step:hover .step-num { background: var(--accent-soft); border-color: var(--accent); }
+  .metodo-step.lit .step-num { background: var(--accent-soft); border-color: var(--accent-text); }
   .step-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; color: var(--offwhite); margin-bottom: 0.5rem; }
   .step-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
   @media (prefers-reduced-motion: reduce) {
@@ -1034,17 +1007,6 @@ function waveX(y, w) {
   return cx + Math.sin((y / period) * Math.PI * 2) * amp;
 }
 
-// Progresso genérico de uma secção a atravessar o ecrã (0 quando o topo
-// ainda está no fundo da janela, 1 quando já passou bem o centro) — usado
-// pelo Método, Projetos, Creative.Onda e CTA final: secções mais curtas,
-// sem pin/sticky, que só reagem enquanto atravessam o ecrã (ver uso em Home()).
-function sectionProgress(el) {
-  const r = el.getBoundingClientRect();
-  const vh = window.innerHeight;
-  const start = vh, end = vh * 0.35;
-  return Math.max(0, Math.min(1, (start - r.top) / (start - end)));
-}
-
 function WaveLine() {
   const pathRef = useRef(null);
   const cometRef = useRef(null);
@@ -1137,7 +1099,7 @@ export default function Home() {
   // Projetos (wipe da imagem ao entrar), Creative.Onda (brilho intensifica)
   // e CTA final (brilho cresce + fio de onda desvanece-se perto do fim):
   // todas secções curtas, sem pin/sticky, só reagem enquanto atravessam o
-  // ecrã — ver sectionProgress() acima.
+  // ecrã — ver sectionProgress() em src/hooks/scrollEffects.js.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -1353,7 +1315,7 @@ export default function Home() {
             <Button variant="primary" href="#contacto" style={{ marginTop:'2rem', display:'inline-block' }}>{t('homePage.creativeButton')}</Button>
           </div>
           <div style={{ textAlign:'center' }}>
-            <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid rgba(35,64,255,0.2)', display:'flex', alignItems:'center', justifyContent:'center' }}><Farol size={64} aria-hidden="true" /></div>
+            <div style={{ width:'240px', height:'240px', margin:'0 auto', borderRadius:'50%', border:'0.5px solid var(--accent)', display:'flex', alignItems:'center', justifyContent:'center' }}><Farol size={64} aria-hidden="true" /></div>
             <p style={{ marginTop:'1.5rem', fontSize:'0.85rem', color:'var(--muted)', fontStyle:'italic' }}>{t('homePage.creativeCaptionLine1')}<LineBreak />{t('homePage.creativeCaptionLine2')}</p>
           </div>
         </div>
