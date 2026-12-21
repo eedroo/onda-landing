@@ -103,7 +103,7 @@ export function posePathMesh(mesh, from, to, t) {
   // VERTICAL do lado de ENTRADA (nunca a lateral, nunca o lado de saída),
   // para o objeto surgir mais perto do centro do ecrã verticalmente. A
   // saída mantém-se exatamente igual (xx[1] sem amortecimento).
-  const ENTRY_VERTICAL_DAMPEN = 0.55;
+  const ENTRY_VERTICAL_DAMPEN = 0.3;
   const x = (ex[0] * inW + xx[0] * outW) * sceneConfig.dispersaoLateral;
   const y = (ex[1] * ENTRY_VERTICAL_DAMPEN * inW + xx[1] * outW) * sceneConfig.dispersaoLateral;
   mesh.position.set(x, y, z);

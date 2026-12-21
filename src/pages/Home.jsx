@@ -187,7 +187,17 @@ const css = `
   .prob-stat-num span { color: var(--accent-text); }
   .prob-stat-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; max-width: 280px; }
   @media (max-width: 900px) {
-    .prob-sticky { padding: 0 1.5rem; }
+    /* Em mobile, com o texto a quebrar em mais linhas, o cabeçalho + 3
+       linhas + stat final (tudo acumulado, nada desaparece) passava a
+       ocupar mais do que 100vh — mas a caixa ficava presa (sticky) a
+       exatamente 100vh com overflow:hidden, por isso o stat final
+       (o último a aparecer) ficava sempre cortado, por mais que se
+       scrollasse. Sem altura fixa nem overflow escondido, o sticky
+       continua a prender no topo, mas a caixa cresce com o conteúdo —
+       o próprio scroll pelo resto do track revela naturalmente a parte
+       que não cabe num ecrã só (o mesmo padrão aplicado a
+       .correntes-pin mais abaixo). */
+    .prob-sticky { padding: 0 1.5rem; height: auto; min-height: 100vh; overflow: visible; }
     .prob-scroll-track { height: 400vh; }
   }
 
@@ -276,6 +286,14 @@ const css = `
        posição em pixels com folga medida para o pior caso real (item mais
        longo, ecrã mais estreito testado: ~353px a 320px de largura). */
     .correntes-track { height: 290vh; }
+    /* .correntes-pin tinha height:100vh fixo herdado da base, mas o seu
+       filho (.correntes-stage) passou a precisar de 1180px — em mobile
+       isso costuma exceder 100vh reais (ecrã + barra do Safari), e como
+       nada cortava esse overflow, o item mais baixo (Automation) ficava
+       a renderizar por cima da secção seguinte (CTA), sobreposto —
+       exatamente o "fantasma" reportado. Com altura automática, o pin
+       cresce para caber o estágio todo, sem overflow nem sobreposição. */
+    .correntes-pin { height: auto; }
     .correntes-stage { height: 1180px; }
     .corrente-item { width: auto; max-width: none; left: 8% !important; right: 8%; }
     .corrente-item:nth-of-type(1) { top: 20px !important; }
