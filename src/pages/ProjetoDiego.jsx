@@ -94,7 +94,7 @@ export default function ProjetoDiego() {
       />
       <StructuredData id="organization" data={organizationJsonLd(lang)} />
 
-      <SceneTransitions page="projeto-diego" zones={CS_SCENE_ZONES} />
+      <SceneTransitions zones={CS_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref={contactoPath} ctaLabel={t('nav.ctaContacto')} logoHref={pathFor('home', lang)} />
 

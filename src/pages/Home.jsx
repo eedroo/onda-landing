@@ -1165,7 +1165,7 @@ export default function Home() {
       <StructuredData id="website" data={websiteJsonLd(lang)} />
 
       <WaveLine />
-      <SceneTransitions page="home" zones={HOME_SCENE_ZONES} />
+      <SceneTransitions zones={HOME_SCENE_ZONES} />
 
       <Header scrolled={navScrolled} navItems={navItems} ctaHref="#contacto" ctaLabel={t('nav.ctaContacto')} />
 

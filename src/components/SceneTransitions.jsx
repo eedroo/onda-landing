@@ -10,19 +10,15 @@ import * as THREE from "three";
    página. Protótipo aprovado pelo utilizador:
    https://claude.ai/artifact/UGoE6D5VKg6kovpmjUmZVx
 
-   Uso: <SceneTransitions page="nome-da-pagina" zones={[{ id, from, to,
-   geo, color }, ...]} /> e, nos sítios certos do JSX da página,
-   <div className="scene-zone" id="o-mesmo-id" aria-hidden="true" />.
-   `page` tem de bater certo com o manifesto em Onda OS (ver
-   AnimacoesTab → "Por zona") para os overrides por zona funcionarem.
+   Uso: <SceneTransitions zones={[{ id, from, to, geo, color }, ...]} />
+   e, nos sítios certos do JSX da página, <div className="scene-zone"
+   id="o-mesmo-id" aria-hidden="true" />.
 
-   Parâmetros globais (altura das zonas, escala máxima, dispersão lateral,
-   margem de fade, ligar/desligar tudo) são editáveis sem deploy no Onda OS
+   Parâmetros (altura das zonas, escala máxima, dispersão lateral, margem
+   de fade, ligar/desligar tudo) são editáveis sem deploy no Onda OS
    (Configurações → Animações do site) e lidos daqui em runtime — ver
-   loadSceneConfig(). Cada zona pode ainda ter overrides próprios (mesmos
-   campos + altura individual) — ver loadZoneOverrides(). Falha a leitura
-   (offline, CORS, etc.) → mantém os valores por omissão abaixo, o site
-   nunca fica bloqueado à espera disto.
+   loadSceneConfig(). Falha a leitura (offline, CORS, etc.) → mantém os
+   valores por omissão abaixo, o site nunca fica bloqueado à espera disto.
 ───────────────────────────────────────────── */
 
 const ONDA_OS_URL = import.meta.env.VITE_ONDA_OS_URL || 'https://os.onda.work';
@@ -64,36 +60,6 @@ export function loadSceneConfig() {
   return sceneConfigPromise;
 }
 
-// Afinação fina por zona (uma secção específica de uma página específica),
-// editável em Onda OS → Configurações → Animações do site → "Por zona".
-// Chave: "<page>__<id da zona>" (ver prop `page` de <SceneTransitions> e o
-// `id` de cada zona). Campos ausentes herdam o valor global (sceneConfig).
-// `ativo: false` desliga só aquela zona, sem afetar as restantes.
-let zoneOverrides = {};
-let zoneOverridesPromise = null;
-
-export function getZoneOverrides() {
-  return zoneOverrides;
-}
-
-export function loadZoneOverrides() {
-  if (!zoneOverridesPromise) {
-    zoneOverridesPromise = fetch(`${ONDA_OS_URL}/api/scene-zone-overrides`)
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data && typeof data === 'object') zoneOverrides = data;
-        return zoneOverrides;
-      })
-      .catch(() => zoneOverrides);
-  }
-  return zoneOverridesPromise;
-}
-
-function effectiveZoneConfig(page, zoneId) {
-  const override = zoneOverrides[`${page}__${zoneId}`];
-  return override ? { ...sceneConfig, ...override } : sceneConfig;
-}
-
 function applySceneConfigToCss() {
   const root = document.documentElement.style;
   root.setProperty('--scene-zone-height-desktop', `${sceneConfig.alturaZonaDesktopVh}vh`);
@@ -121,7 +87,7 @@ function sceneSmoothstep(a, b, t) {
 // Nunca recua: aproxima-se e cresce o percurso todo (sem bater e voltar).
 // Passa perto do centro a meio (t≈0.5) mas continua a crescer depois
 // disso, saindo de cena por deslizar para fora do ecrã.
-export function posePathMesh(mesh, from, to, t, config = sceneConfig) {
+export function posePathMesh(mesh, from, to, t) {
   const tt = Math.max(0, Math.min(1, t));
   // Crescimento linear (não t^1.6): o objeto já está visível e com alguma
   // dimensão logo no início da zona, em vez de passar a primeira parte do
@@ -132,21 +98,21 @@ export function posePathMesh(mesh, from, to, t, config = sceneConfig) {
   const ex = SCENE_SIDE[from], xx = SCENE_SIDE[to];
   const inW = 1 - sceneSmoothstep(0, 0.45, tt);
   const outW = sceneSmoothstep(0.55, 1, tt);
-  const x = (ex[0] * inW + xx[0] * outW) * config.dispersaoLateral;
-  const y = (ex[1] * inW + xx[1] * outW) * config.dispersaoLateral;
+  const x = (ex[0] * inW + xx[0] * outW) * sceneConfig.dispersaoLateral;
+  const y = (ex[1] * inW + xx[1] * outW) * sceneConfig.dispersaoLateral;
   mesh.position.set(x, y, z);
   mesh.rotation.x += 0.0045;
   mesh.rotation.y += 0.0065;
   // Fade de entrada/saída só mesmo nas pontas da zona — a maior parte do
   // percurso deve mostrar o objeto, não ficar à espera dele aparecer.
-  const margem = config.margemFade;
+  const margem = sceneConfig.margemFade;
   const op = tt < margem ? tt / margem : (tt > 1 - margem ? Math.max(0, (1 - tt) / margem) : 1);
   mesh.material.opacity = 0.55 * op;
-  mesh.scale.setScalar(1 + closeness * config.escalaMaxima);
+  mesh.scale.setScalar(1 + closeness * sceneConfig.escalaMaxima);
   mesh.visible = op > 0.01;
 }
 
-export default function SceneTransitions({ zones, page }) {
+export default function SceneTransitions({ zones }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -158,7 +124,7 @@ export default function SceneTransitions({ zones, page }) {
     let cancelled = false;
     let cleanupInner = () => {};
 
-    Promise.all([loadSceneConfig(), loadZoneOverrides()]).then(() => {
+    loadSceneConfig().then(() => {
       if (cancelled || !sceneConfig.ativo) return;
 
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
@@ -168,20 +134,12 @@ export default function SceneTransitions({ zones, page }) {
       camera.position.z = 6;
 
       const activeZones = zones.map(z => {
-        const config = effectiveZoneConfig(page, z.id);
-        if (config.ativo === false) return null; // zona desligada individualmente
         const mat = new THREE.MeshBasicMaterial({ color: z.color, wireframe: true, transparent: true, opacity: 0 });
         const mesh = new THREE.Mesh(SCENE_GEOMETRIES[z.geo](), mat);
         mesh.visible = false;
         scene.add(mesh);
-        const el = document.getElementById(z.id);
-        // Override de altura por zona (vh) — sobrepõe-se à regra CSS global
-        // via estilo inline, com o mesmo piso de segurança de 110vh.
-        if (el && typeof config.alturaVh === 'number') {
-          el.style.height = `${Math.max(110, config.alturaVh)}vh`;
-        }
-        return { ...z, mesh, el, config };
-      }).filter(z => z && z.el);
+        return { ...z, mesh, el: document.getElementById(z.id) };
+      }).filter(z => z.el);
 
       if (activeZones.length === 0) {
         renderer.dispose();
@@ -210,7 +168,7 @@ export default function SceneTransitions({ zones, page }) {
         activeZones.forEach(z => {
           const p = zoneProgress(z.el);
           if (p < 0) { z.mesh.visible = false; return; }
-          posePathMesh(z.mesh, z.from, z.to, p, z.config);
+          posePathMesh(z.mesh, z.from, z.to, p);
         });
       };
       window.addEventListener('scroll', onScroll, { passive: true });
@@ -236,7 +194,7 @@ export default function SceneTransitions({ zones, page }) {
       cancelled = true;
       cleanupInner();
     };
-  }, [zones, page]);
+  }, [zones]);
 
   return <canvas ref={canvasRef} className="scene-fx" aria-hidden="true" />;
 }
