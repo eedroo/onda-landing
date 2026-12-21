@@ -383,8 +383,8 @@ const css = `
   .creative-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
   /* .tag — partilhada, ver src/styles/shared.js */
 
-  /* ── PROJETOS (nova secção — Sprint 10) ── Caso real Diego (único material
-     confirmado, ver auditoria da Sprint 9/Etapa D) — wipe de revelação
+  /* ── PROJETOS (nova secção — Sprint 10) ── Caso em destaque: Hedro Casa OS
+     (antes era o Diego; os restantes cases vivem em /projetos) — wipe de revelação
      (clip-path) ao entrar no ecrã + parallax leve na imagem. */
   #projetos { border-top: var(--hairline); }
   .projetos-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
@@ -405,7 +405,13 @@ const css = `
   }
   .case-card:hover .case-glow { opacity: 1; }
   @media (hover: none) { .case-glow { display: none; } }
-  .case-meta { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; }
+  /* Degradê na base: a legenda branca tem de ler-se também sobre capturas
+     claras (ex.: ecrãs de software), não só sobre fotografia escura. */
+  .case-card::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.45) 55%, transparent);
+  }
+  .case-meta { position: absolute; left: 1.5rem; bottom: 1.5rem; right: 1.5rem; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
   .case-meta-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .case-meta h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin: 0.4rem 0 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
   .projetos-side p { color: var(--muted); max-width: 42ch; line-height: 1.7; margin-bottom: 1.5rem; }
@@ -415,6 +421,7 @@ const css = `
        do cartão azul seguinte — a etiqueta sobreposta cai sobre essa réstia
        escura, não sobre texto (ver crops testados em /tmp ao corrigir isto) */
     .case-card { aspect-ratio: 585/850; }
+    .case-meta { flex-direction: column; align-items: flex-start; gap: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .case-card { clip-path: inset(0 0 0 0) !important; } }
 
@@ -1297,9 +1304,8 @@ export default function Home() {
 
       <div className="scene-zone" id="scene-zone-3" aria-hidden="true" />
 
-      {/* ── PROJETOS (nova secção) — caso real Diego, único material
-          confirmado (ver auditoria da Sprint 9/Etapa D); nenhum outro
-          projeto/cliente/resultado é inventado. ── */}
+      {/* ── PROJETOS (nova secção) — caso em destaque: Hedro Casa OS.
+          Os restantes cases estão em /projetos. ── */}
       <section id="projetos">
         <div className="fade-in">
           <SectionHeading label={t('nav.projetos')} title={t('homePage.projetosTitle')} sub={t('homePage.projetosSub')} />
@@ -1315,18 +1321,18 @@ export default function Home() {
             }}
           >
             <picture>
-              <source media="(max-width: 900px)" srcSet="/projetos/diego/diego-home-mobile.jpg" />
-              <img src="/projetos/diego/diego-home-desktop.jpg" alt={t('homePage.projetosCaseAlt')} />
+              <source media="(max-width: 900px)" srcSet="/projetos/hedro-casa-os/hedro-casa-os-dashboard-mobile.jpg" />
+              <img src="/projetos/hedro-casa-os/hedro-casa-os-servicos-desktop.jpg" alt={t('homePage.projetosCaseAlt')} />
             </picture>
             <div className="case-glow" aria-hidden="true" />
             <div className="case-meta">
               <span className="case-meta-label">{t('homePage.projetosCaseLabel')}</span>
-              <h3>Diego</h3>
+              <h3>{t('homePage.projetosCaseName')}</h3>
             </div>
           </div>
           <div className="projetos-side fade-in">
             <p>{t('homePage.projetosSide')}</p>
-            <Button variant="ghost" href={pathFor('projeto-diego', lang)}>{t('homePage.projetosCta')}</Button>
+            <Button variant="ghost" href={pathFor('projeto-hedro-casa-os', lang)}>{t('homePage.projetosCta')}</Button>
           </div>
         </div>
       </section>

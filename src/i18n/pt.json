@@ -1,5 +1,6 @@
 {
   "nav": {
+    "projetoOndaOs": "Onda OS",
     "projetoHedroCasaOs": "Hedro Casa OS",
     "projetoHedroCasa": "Hedro Casa",
     "projetoMyglow": "MYGLOW",
@@ -91,6 +92,10 @@
     "projetoFitnessclub": {
       "title": "FitnessClub | Produto Digital da Onda",
       "description": "FitnessClub, app de treino de musculação criada pela Onda: programas, sessões offline, progressão automática, IA, ligas e comunidade."
+    },
+    "projetoOndaOs": {
+      "title": "Onda OS | Sistema Operacional da Onda",
+      "description": "Onda OS, o sistema interno da Onda: funil comercial, clientes, projetos, tarefas, calendário editorial, financeiro, KPIs e relatórios com IA."
     },
     "insights": {
       "title": "Insights | Onda — Conhecimento, Estratégia e Tecnologia",
@@ -346,9 +351,10 @@
 
     "projetosTitle": "Trabalho desenvolvido com intenção.",
     "projetosSub": "Exploramos problemas, estruturamos soluções e desenvolvemos experiências digitais que respondem às necessidades de cada negócio.",
-    "projetosCaseLabel": "Digital Experience / Website Development",
-    "projetosCaseAlt": "Diego — projeto digital da Onda",
-    "projetosSide": "Website multi-página para um tenista profissional português, com secção de carreira, arquivo editorial e identidade visual própria.",
+    "projetosCaseLabel": "Software de Gestão / Operações",
+    "projetosCaseName": "Hedro Casa OS",
+    "projetosCaseAlt": "Hedro Casa OS — sistema de gestão desenvolvido pela Onda",
+    "projetosSide": "O sistema operacional de um atelier de restauro em Salvador: serviços por etapa, produção por peça, CRM, caixa diário com conciliação por IA e relatórios em PDF.",
     "projetosCta": "Ver projeto",
 
     "diferencialLabel": "Porquê a Onda",
@@ -770,6 +776,14 @@
         "cta": "Ver projeto",
         "routeKey": "projeto-fitnessclub",
         "image": "/projetos/fitnessclub/fitnessclub-landing-desktop.jpg"
+      },
+      {
+        "name": "Onda OS",
+        "category": "Software de Gestão / Produto Interno",
+        "desc": "O sistema operacional da própria Onda: funil comercial, clientes, projetos, tarefas, calendário editorial, financeiro e relatórios com IA, ligado ao site.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-onda-os",
+        "image": "/projetos/onda-os/onda-os-home-desktop.jpg"
       }
     ],
 
@@ -1190,6 +1204,105 @@
     "resultTitle": "Um segundo produto da Onda, em beta fechado.",
     "resultText": "O FitnessClub está em beta fechado e gratuito. Mostra como a Onda transforma uma funcionalidade num produto autónomo — reaproveitando a base técnica e de design do MYGLOW e indo muito mais longe no seu próprio território.",
     "ctaTitle": "Quer transformar uma ideia numa app?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoOndaOsPage": {
+    "eyebrow": "PROJECT 06 / INTERNAL SOFTWARE",
+    "title": "Onda OS",
+    "category": "Software de Gestão / Produto Interno",
+    "sub": "O sistema operacional da própria Onda: do primeiro contacto no site ao relatório do cliente, tudo passa por aqui.",
+    "heroImage": "/projetos/onda-os/onda-os-home-desktop.jpg",
+    "facts": [
+      {
+        "value": "3",
+        "label": "áreas: comercial, operações e gestão"
+      },
+      {
+        "value": "30+",
+        "label": "ecrãs, de leads a relatórios"
+      },
+      {
+        "value": "6",
+        "label": "vistas do calendário editorial"
+      },
+      {
+        "value": "3",
+        "label": "relatórios automáticos com IA: diário, semanal e mensal"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Aplicar a nós próprios o que fazemos para os clientes.",
+    "contextText1": "Uma agência vive de muitos fios ao mesmo tempo: leads a chegar, auditorias, propostas, projetos mensais de cada cliente, calendários de conteúdo e faturação.",
+    "contextText2": "Em vez de juntar várias ferramentas avulsas, construímos o nosso próprio sistema — e usamo-lo todos os dias para gerir a Onda.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Um só sítio para vender, entregar e medir.",
+    "challengeText": "O funil comercial, a produção para cada cliente e os números da agência tinham de falar uns com os outros: um lead que fecha passa a cliente, o cliente gera projetos e tarefas todos os meses e tudo isso alimenta o financeiro e os relatórios.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Um sistema à medida da forma como a Onda trabalha.",
+    "solutionText": "Desenvolvemos uma aplicação web instalável com funil de leads, auditorias, reuniões, propostas e contratos; clientes com projetos mensais gerados a partir do plano contratado; tarefas por semana, calendário, estado e categoria; um calendário editorial com seis vistas; financeiro, KPIs e relatórios escritos por IA. O formulário do site cria leads diretamente no sistema e os dados de contacto e as animações do site também são geridos a partir daqui.",
+    "solutionItems": [
+      "Next.js e React",
+      "Firebase (Firestore e Auth)",
+      "PWA com notificações push",
+      "Relatórios com IA (Gemini)",
+      "Integração com o site da Onda",
+      "Exportação para PDF e CSV"
+    ],
+    "galleryLabel": "O SISTEMA",
+    "galleryTitle": "A agência inteira num só ecrã.",
+    "galleryImages": [
+      {
+        "src": "/projetos/onda-os/onda-os-leads-desktop.jpg",
+        "alt": "Funil de leads por fase no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-projetos-desktop.jpg",
+        "alt": "Projetos dos clientes por estado no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-conteudo-desktop.jpg",
+        "alt": "Calendário editorial do mês no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-financeiro-desktop.jpg",
+        "alt": "Dashboard financeiro com receitas, despesas e metas no Onda OS"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/onda-os/onda-os-home-mobile.jpg",
+        "alt": "Página inicial do Onda OS no telemóvel",
+        "caption": "O dia da equipa"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-tarefas-mobile.jpg",
+        "alt": "Tarefas da semana no telemóvel",
+        "caption": "Tarefas da semana"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-conteudo-mobile.jpg",
+        "alt": "Calendário de conteúdo no telemóvel",
+        "caption": "Conteúdo dos clientes"
+      }
+    ],
+    "galleryNote": "Capturas com clientes e dados fictícios.",
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Funil comercial: leads com histórico, auditorias, reuniões, propostas e contratos",
+      "Clientes com plano, avença mensal, serviços e atalhos para Drive, Canva e site",
+      "Projetos mensais gerados a partir do plano de cada cliente, e projetos personalizados com timeline",
+      "Tarefas com vistas por semana, calendário, estado e categoria, com subtarefas e anexos",
+      "Calendário editorial com vistas de mês, semana, lista, canal, estado e feed, importação e exportação CSV",
+      "Financeiro com receitas, despesas, metas e alertas, e dashboard de KPIs por cliente",
+      "Relatórios diários, semanais e mensais gerados por IA, briefings por link e base de conhecimento",
+      "Ligação ao site da Onda: o formulário cria leads e os dados de contacto e as animações vêm do sistema"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "A Onda gere-se com o próprio produto.",
+    "resultText": "Do pedido de contacto no site até ao relatório mensal do cliente, o trabalho da Onda passa pelo Onda OS. É também a base de conhecimento que aplicamos nos sistemas que desenvolvemos para clientes, como o Hedro Casa OS.",
+    "ctaTitle": "Quer um sistema assim para o seu negócio?",
     "ctaButton": "Falar com a Onda",
     "backToProjects": "Ver todos os projetos"
   },

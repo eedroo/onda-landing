@@ -47,6 +47,7 @@ export const routes = [
   { key: 'projeto-diego', path: '/projetos/diego', enPath: '/en/projects/diego', labelKey: 'nav.projetoDiego', enabled: true, inNav: false },
   { key: 'projeto-myglow', path: '/projetos/myglow', enPath: '/en/projects/myglow', labelKey: 'nav.projetoMyglow', enabled: true, inNav: false },
   { key: 'projeto-fitnessclub', path: '/projetos/fitnessclub', enPath: '/en/projects/fitnessclub', labelKey: 'nav.projetoFitnessclub', enabled: true, inNav: false },
+  { key: 'projeto-onda-os', path: '/projetos/onda-os', enPath: '/en/projects/onda-os', labelKey: 'nav.projetoOndaOs', enabled: true, inNav: false },
   // Sprint 7 — centro editorial. /insights entra na nav principal; os
   // artigos individuais não (chega-se a eles a partir do hub e do funil
   // de ligações internas entre artigos).
@@ -72,6 +73,7 @@ export const cases = [
   { routeKey: 'projeto-diego', pageKey: 'projetoDiegoPage', seoKey: 'projetoDiego', trackingPage: 'projeto_diego' },
   { routeKey: 'projeto-myglow', pageKey: 'projetoMyglowPage', seoKey: 'projetoMyglow', trackingPage: 'projeto_myglow' },
   { routeKey: 'projeto-fitnessclub', pageKey: 'projetoFitnessclubPage', seoKey: 'projetoFitnessclub', trackingPage: 'projeto_fitnessclub' },
+  { routeKey: 'projeto-onda-os', pageKey: 'projetoOndaOsPage', seoKey: 'projetoOndaOs', trackingPage: 'projeto_onda_os' },
 ]
 
 export function enabledRoutes() {
