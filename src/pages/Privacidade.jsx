@@ -8,7 +8,7 @@ import { useNavScroll } from "../hooks/scrollEffects.js";
 
 // Email de contacto para questões de privacidade (RGPD). Usado no texto
 // da política através do marcador {email} nos dicionários de i18n.
-const PRIVACY_EMAIL = "TODO@onda.work";
+const PRIVACY_EMAIL = "geral@onda.work";
 
 const css = `
   .privacidade-page { max-width: 760px; margin: 0 auto; padding: 7rem 2rem 6rem; }
