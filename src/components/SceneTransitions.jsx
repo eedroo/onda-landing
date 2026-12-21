@@ -38,7 +38,11 @@ function sceneSmoothstep(a, b, t) {
 // disso, saindo de cena por deslizar para fora do ecrã.
 export function posePathMesh(mesh, from, to, t) {
   const tt = Math.max(0, Math.min(1, t));
-  const closeness = Math.pow(tt, 1.6);
+  // Crescimento linear (não t^1.6): o objeto já está visível e com alguma
+  // dimensão logo no início da zona, em vez de passar a primeira parte do
+  // scroll minúsculo/longe (era isso que criava o "espaço morto" antes e
+  // depois dele — ver feedback do utilizador, Sprint 10).
+  const closeness = tt;
   const z = -30 + closeness * 33.5;
   const lateralScale = 7;
   const ex = SCENE_SIDE[from], xx = SCENE_SIDE[to];
@@ -49,7 +53,9 @@ export function posePathMesh(mesh, from, to, t) {
   mesh.position.set(x, y, z);
   mesh.rotation.x += 0.0045;
   mesh.rotation.y += 0.0065;
-  const op = tt < 0.06 ? tt / 0.06 : (tt > 0.94 ? Math.max(0, (1 - tt) / 0.06) : 1);
+  // Fade de entrada/saída só mesmo nas pontas da zona — a maior parte do
+  // percurso deve mostrar o objeto, não ficar à espera dele aparecer.
+  const op = tt < 0.025 ? tt / 0.025 : (tt > 0.975 ? Math.max(0, (1 - tt) / 0.025) : 1);
   mesh.material.opacity = 0.55 * op;
   mesh.scale.setScalar(1 + closeness * 4.2);
   mesh.visible = op > 0.01;
