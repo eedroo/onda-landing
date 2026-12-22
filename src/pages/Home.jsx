@@ -488,6 +488,15 @@ const css = `
   /* ── FORM (secção embutida na Home — classes .form-* partilhadas, ver src/styles/shared.js) ── */
   #contacto { border-top: var(--hairline); }
 
+  /* ── TICKER — barra mono a deslizar, aprovada via protótipo. ── */
+  .ticker { overflow: hidden; border-top: var(--hairline); border-bottom: var(--hairline); padding: 14px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .ticker-track { display: flex; width: max-content; gap: 2.5rem; animation: tickerScroll 28s linear infinite; }
+  .ticker-track span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); white-space: nowrap; text-transform: uppercase; }
+  @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
   /* ── MANIFESTO ── Sprint 10: "O Convite" — a secção fica position:sticky
      dentro de um track mais alto (.manifesto-track), para o scroll demorar
      mais a atravessá-la e a revelação por scroll (useScrollTypewriter, já
@@ -1538,6 +1547,13 @@ export default function Home() {
         </div>
         <ContactForm onSubmitted={() => trackEvent('form_submit', { form: 'contacto', page_language: lang })} />
       </section>
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          <span>ONDA.WORK</span><span>·</span><span>GERAL@ONDA.WORK</span><span>·</span><span>LISBOA, PORTUGAL</span><span>·</span><span>#TUDO_É_ONDA</span><span>·</span>
+          <span>ONDA.WORK</span><span>·</span><span>GERAL@ONDA.WORK</span><span>·</span><span>LISBOA, PORTUGAL</span><span>·</span><span>#TUDO_É_ONDA</span><span>·</span>
+        </div>
+      </div>
 
       <Footer />
     </>
