@@ -494,6 +494,7 @@ const css = `
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
   .ticker-track { display: flex; width: max-content; gap: 2.5rem; animation: tickerScroll 28s linear infinite; }
   .ticker-track span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--muted); white-space: nowrap; text-transform: uppercase; }
+  .ticker-track span b { color: var(--accent-text); font-weight: 500; }
   @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
@@ -1450,6 +1451,13 @@ export default function Home() {
       </section>
 
       <div className="scene-zone" id="scene-zone-3" aria-hidden="true" />
+
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          <span>LISBOA, PORTUGAL</span><span>·</span><span>WEBSITES</span><span>·</span><span>SISTEMAS PERSONALIZADOS</span><span>·</span><span>AUTOMAÇÃO & IA</span><span>·</span><span>TRANSFORMAÇÃO DIGITAL</span><span>·</span>
+          <span>LISBOA, PORTUGAL</span><span>·</span><span>WEBSITES</span><span>·</span><span>SISTEMAS PERSONALIZADOS</span><span>·</span><span>AUTOMAÇÃO & IA</span><span>·</span><span>TRANSFORMAÇÃO DIGITAL</span><span>·</span>
+        </div>
+      </div>
 
       {/* ── PROJETOS (nova secção) — caso em destaque: Hedro Casa OS.
           Os restantes cases estão em /projetos. ── */}
