@@ -38,12 +38,16 @@ export const routes = [
 
   // Sprint 6 — portefólio. /projetos entra na nav principal; os estudos de
   // caso individuais não (chega-se a eles a partir da página geral).
-  // hedro-casa continua `enabled:false`: zero materiais reais confirmados
-  // no repositório (ver auditoria do Sprint 6) — não publicar até existir
-  // conteúdo real, em vez de inventar um caso de estudo.
+  // Cada estudo de caso usa a página genérica CaseStudy (ver `cases` abaixo).
+  // Os cases da Hedro Casa, MYGLOW e FitnessClub partem dos repositórios
+  // reais; as capturas do sistema e das apps usam dados fictícios.
   { key: 'projetos', path: '/projetos', enPath: '/en/projects', labelKey: 'nav.projetos', enabled: true },
-  { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: '/en/projects/hedro-casa', labelKey: 'nav.projetoHedroCasa', enabled: false, inNav: false },
+  { key: 'projeto-hedro-casa-os', path: '/projetos/hedro-casa-os', enPath: '/en/projects/hedro-casa-os', labelKey: 'nav.projetoHedroCasaOs', enabled: true, inNav: false },
+  { key: 'projeto-hedro-casa', path: '/projetos/hedro-casa', enPath: '/en/projects/hedro-casa', labelKey: 'nav.projetoHedroCasa', enabled: true, inNav: false },
   { key: 'projeto-diego', path: '/projetos/diego', enPath: '/en/projects/diego', labelKey: 'nav.projetoDiego', enabled: true, inNav: false },
+  { key: 'projeto-myglow', path: '/projetos/myglow', enPath: '/en/projects/myglow', labelKey: 'nav.projetoMyglow', enabled: true, inNav: false },
+  { key: 'projeto-fitnessclub', path: '/projetos/fitnessclub', enPath: '/en/projects/fitnessclub', labelKey: 'nav.projetoFitnessclub', enabled: true, inNav: false },
+  { key: 'projeto-onda-os', path: '/projetos/onda-os', enPath: '/en/projects/onda-os', labelKey: 'nav.projetoOndaOs', enabled: true, inNav: false },
   // Sprint 7 — centro editorial. /insights entra na nav principal; os
   // artigos individuais não (chega-se a eles a partir do hub e do funil
   // de ligações internas entre artigos).
@@ -59,6 +63,17 @@ export const routes = [
   // Política de privacidade — exigida pela Google para publicar a app
   // OAuth (Google Calendar) do /agendar. Acedida pelo footer.
   { key: 'privacidade', path: '/privacidade', enPath: '/en/privacy', labelKey: 'footer.privacidade', enabled: true, inNav: false },
+]
+
+// Estudos de caso: rota → chaves de i18n (`<pageKey>` e `seo.<seoKey>`).
+// Fonte única para o router (App/entry-server) e para a pré-renderização.
+export const cases = [
+  { routeKey: 'projeto-hedro-casa-os', pageKey: 'projetoHedroCasaOsPage', seoKey: 'projetoHedroCasaOs', trackingPage: 'projeto_hedro_casa_os' },
+  { routeKey: 'projeto-hedro-casa', pageKey: 'projetoHedroCasaPage', seoKey: 'projetoHedroCasa', trackingPage: 'projeto_hedro_casa' },
+  { routeKey: 'projeto-diego', pageKey: 'projetoDiegoPage', seoKey: 'projetoDiego', trackingPage: 'projeto_diego' },
+  { routeKey: 'projeto-myglow', pageKey: 'projetoMyglowPage', seoKey: 'projetoMyglow', trackingPage: 'projeto_myglow' },
+  { routeKey: 'projeto-fitnessclub', pageKey: 'projetoFitnessclubPage', seoKey: 'projetoFitnessclub', trackingPage: 'projeto_fitnessclub' },
+  { routeKey: 'projeto-onda-os', pageKey: 'projetoOndaOsPage', seoKey: 'projetoOndaOs', trackingPage: 'projeto_onda_os' },
 ]
 
 export function enabledRoutes() {

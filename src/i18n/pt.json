@@ -1,5 +1,10 @@
 {
   "nav": {
+    "projetoOndaOs": "Onda OS",
+    "projetoHedroCasaOs": "Hedro Casa OS",
+    "projetoHedroCasa": "Hedro Casa",
+    "projetoMyglow": "MYGLOW",
+    "projetoFitnessclub": "FitnessClub",
     "sobre": "Sobre",
     "solutions": "Soluções",
     "projetos": "Projetos",
@@ -71,6 +76,26 @@
     "projetoDiego": {
       "title": "Diego | Projeto Digital da Onda",
       "description": "Website multi-página desenvolvido pela Onda para Diego Łopato, tenista profissional português — identidade visual própria, carreira, media e contacto."
+    },
+    "projetoHedroCasaOs": {
+      "title": "Hedro Casa OS | Software de Gestão à Medida da Onda",
+      "description": "Sistema operacional à medida para um atelier de restauro em Salvador: serviços por etapa, produção, CRM, caixa, conciliação com IA e relatórios em PDF."
+    },
+    "projetoHedroCasa": {
+      "title": "Hedro Casa | Website e SEO Local da Onda",
+      "description": "Website e SEO local para a Hedro Casa, atelier de restauro de pratarias e metais nobres em Salvador: serviços, processo, galeria e blog."
+    },
+    "projetoMyglow": {
+      "title": "MYGLOW | Produto Digital da Onda",
+      "description": "MYGLOW, diário mágico, planner e grimório astrológico criado pela Onda: PWA em três línguas, astronomia calculada localmente e leituras com IA."
+    },
+    "projetoFitnessclub": {
+      "title": "FitnessClub | Produto Digital da Onda",
+      "description": "FitnessClub, app de treino de musculação criada pela Onda: programas, sessões offline, progressão automática, IA, ligas e comunidade."
+    },
+    "projetoOndaOs": {
+      "title": "Onda OS | Sistema Operacional da Onda",
+      "description": "Onda OS, o sistema interno da Onda: funil comercial, clientes, projetos, tarefas, calendário editorial, financeiro, KPIs e relatórios com IA."
     },
     "insights": {
       "title": "Insights | Onda — Conhecimento, Estratégia e Tecnologia",
@@ -326,9 +351,10 @@
 
     "projetosTitle": "Trabalho desenvolvido com intenção.",
     "projetosSub": "Exploramos problemas, estruturamos soluções e desenvolvemos experiências digitais que respondem às necessidades de cada negócio.",
-    "projetosCaseLabel": "Digital Experience / Website Development",
-    "projetosCaseAlt": "Diego — projeto digital da Onda",
-    "projetosSide": "Website multi-página para um tenista profissional português, com secção de carreira, arquivo editorial e identidade visual própria.",
+    "projetosCaseLabel": "Software de Gestão / Operações",
+    "projetosCaseName": "Hedro Casa OS",
+    "projetosCaseAlt": "Hedro Casa OS — sistema de gestão desenvolvido pela Onda",
+    "projetosSide": "O sistema operacional de um atelier de restauro em Salvador: serviços por etapa, produção por peça, CRM, caixa diário com conciliação por IA e relatórios em PDF.",
     "projetosCta": "Ver projeto",
 
     "diferencialLabel": "Porquê a Onda",
@@ -712,12 +738,52 @@
     "workTitle": "Trabalho desenvolvido com intenção.",
     "projects": [
       {
+        "name": "Hedro Casa OS",
+        "category": "Software de Gestão / Operações",
+        "desc": "O sistema operacional de um atelier de restauro em Salvador: serviços por etapa, produção por peça, CRM, caixa diário com conciliação por IA e relatórios em PDF.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-hedro-casa-os",
+        "image": "/projetos/hedro-casa-os/hedro-casa-os-servicos-desktop.jpg"
+      },
+      {
+        "name": "Hedro Casa",
+        "category": "Website Development / SEO Local",
+        "desc": "Website e blog para um atelier com mais de 30 anos a restaurar pratarias e metais nobres, pensado para transformar pesquisas locais em pedidos de orçamento.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-hedro-casa",
+        "image": "/projetos/hedro-casa/hedro-casa-home-desktop.jpg"
+      },
+      {
         "name": "Diego",
         "category": "Digital Experience / Website Development",
         "desc": "Website multi-página para um tenista profissional português, com secção de carreira, arquivo editorial e identidade visual própria.",
         "cta": "Ver projeto",
         "routeKey": "projeto-diego",
         "image": "/projetos/diego/diego-home-desktop.jpg"
+      },
+      {
+        "name": "MYGLOW",
+        "category": "Produto Digital / App",
+        "desc": "Diário mágico, planner e grimório astrológico numa só app, criado de raiz pela Onda — em beta, em três línguas.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-myglow",
+        "image": "/projetos/myglow/myglow-landing-desktop.jpg"
+      },
+      {
+        "name": "FitnessClub",
+        "category": "Produto Digital / App",
+        "desc": "App de treino de musculação com IA, progressão automática, ligas semanais e comunidade, nascida do MYGLOW.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-fitnessclub",
+        "image": "/projetos/fitnessclub/fitnessclub-landing-desktop.jpg"
+      },
+      {
+        "name": "Onda OS",
+        "category": "Software de Gestão / Produto Interno",
+        "desc": "O sistema operacional da própria Onda: funil comercial, clientes, projetos, tarefas, calendário editorial, financeiro e relatórios com IA, ligado ao site.",
+        "cta": "Ver projeto",
+        "routeKey": "projeto-onda-os",
+        "image": "/projetos/onda-os/onda-os-home-desktop.jpg"
       }
     ],
 
@@ -726,7 +792,7 @@
     "ctaButton": "Falar com a Onda"
   },
   "projetoDiegoPage": {
-    "eyebrow": "PROJECT 01 / DIGITAL EXPERIENCE",
+    "eyebrow": "PROJECT 03 / DIGITAL EXPERIENCE",
     "title": "Diego Łopato",
     "category": "Website Development",
     "sub": "Um website próprio para acompanhar o percurso, os resultados e a identidade de um tenista profissional português.",
@@ -770,6 +836,473 @@
     "resultText": "O projeto deu a Diego um espaço digital dedicado para apresentar o seu percurso e os seus resultados, com uma estrutura preparada para evoluir à medida que a carreira avança.",
 
     "ctaTitle": "Vamos desenvolver o seu próximo projeto?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoHedroCasaOsPage": {
+    "eyebrow": "PROJECT 01 / OPERATIONS SOFTWARE",
+    "title": "Hedro Casa OS",
+    "category": "Software de Gestão à Medida",
+    "sub": "O sistema operacional de um atelier de restauro de pratas e metais nobres: do orçamento à entrega, do caixa do dia ao fecho do mês.",
+    "heroImage": "/projetos/hedro-casa-os/hedro-casa-os-dashboard-desktop.jpg",
+    "facts": [
+      {
+        "value": "7",
+        "label": "etapas de serviço no quadro, do orçamento à entrega"
+      },
+      {
+        "value": "28",
+        "label": "ecrãs entre operação, comercial e financeiro"
+      },
+      {
+        "value": "7",
+        "label": "documentos PDF gerados pelo sistema"
+      },
+      {
+        "value": "2",
+        "label": "perfis de acesso: administração e operação"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Um atelier com 30 anos de ofício e muitas peças em mãos.",
+    "contextText1": "A Hedro Casa restaura pratarias e faz banhos de prata, ouro, níquel e cobre em Salvador, na Bahia. Cada serviço junta várias peças — bandejas, castiçais, lustres, faqueiros — e cada peça passa por reparo, polimento, banho e acabamento.",
+    "contextText2": "Orçamentos, peças em produção, pagamentos parcelados e o caixa diário viviam em sítios diferentes. O objetivo foi pôr a operação inteira num só sistema, desenhado à volta da forma como o atelier já trabalha.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Saber, a qualquer momento, onde está cada peça e cada real.",
+    "challengeText": "Uma peça pode ficar parada numa etapa sem ninguém reparar, um orçamento pode arrefecer sem seguimento e o fecho de caixa dependia de contas à mão. O desafio era dar à equipa uma visão única da produção e à gestão uma leitura fiável do dinheiro — sem tornar o dia a dia mais burocrático.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Um sistema operacional feito à medida, da bancada ao financeiro.",
+    "solutionText": "Desenhámos e desenvolvemos uma aplicação web instalável (PWA) com quadros por etapa, produção por peça e funcionário, CRM, caixa diário com fecho e conciliação, contas recorrentes e relatórios em PDF. A inteligência artificial lê o extrato bancário para conciliar Pix e cartão e escreve um relatório matinal com o resumo do dia anterior.",
+    "solutionItems": [
+      "Next.js e React",
+      "PostgreSQL e Prisma",
+      "PWA com notificações push",
+      "Relatórios em PDF",
+      "Conciliação com IA (Gemini)",
+      "Perfis e registo de atividade"
+    ],
+    "galleryLabel": "O SISTEMA",
+    "galleryTitle": "A operação num só lugar.",
+    "galleryImages": [
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-servicos-desktop.jpg",
+        "alt": "Quadro de serviços por etapa no Hedro Casa OS"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-producao-desktop.jpg",
+        "alt": "Produção de peças por etapa e por funcionário"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-comercial-desktop.jpg",
+        "alt": "Área comercial com orçamentos em aberto e funil de clientes"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-financeiro-desktop.jpg",
+        "alt": "Resumo financeiro do mês com semanas e caixas"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-dashboard-mobile.jpg",
+        "alt": "Dashboard do Hedro Casa OS no telemóvel",
+        "caption": "Dashboard com os indicadores do dia"
+      },
+      {
+        "src": "/projetos/hedro-casa-os/hedro-casa-os-servicos-mobile.jpg",
+        "alt": "Serviços e entregas próximas no telemóvel",
+        "caption": "Entregas dos próximos 7 dias"
+      }
+    ],
+    "galleryNote": "Capturas com dados fictícios.",
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Quadro de serviços em 7 etapas (orçamento, receção, reparo, polimento, banho, acabamento e entrega), com arrastar e largar",
+      "Orçamentos com sugestão de preço por tipo, tamanho, estado e acabamento da peça, e PDF para o cliente",
+      "Produção por peça, com etapa e funcionário responsável",
+      "CRM com funil de clientes e origem de cada contacto",
+      "Caixa diário com abertura, fecho, contagem e conciliação do extrato bancário com IA",
+      "Contas recorrentes, contas de reserva e resultado mensal (custos, despesas e margem)",
+      "Diário da operação e relatórios diários, semanais e mensais em PDF",
+      "Relatório matinal automático, ponto da equipa, fotos por peça e notificações por push e email"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "Uma operação que se lê num ecrã.",
+    "resultText": "A Hedro Casa passou a ter num só sistema o que antes estava espalhado: o estado de cada serviço e de cada peça, o que há para receber, o caixa do dia e o resultado do mês. É também o case que mostra como a Onda trabalha software à medida — começar pela forma como o negócio já funciona e evoluir o sistema com a equipa.",
+    "ctaTitle": "A sua operação também cabe num sistema feito à medida?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoHedroCasaPage": {
+    "eyebrow": "PROJECT 02 / WEBSITE & LOCAL SEO",
+    "title": "Hedro Casa",
+    "category": "Website Development / SEO Local",
+    "sub": "O website de um atelier com mais de 30 anos a restaurar pratarias e metais nobres em Salvador, pensado para transformar pesquisas locais em pedidos de orçamento.",
+    "heroImage": "/projetos/hedro-casa/hedro-casa-home-desktop.jpg",
+    "liveUrl": "https://www.hedrocasa.com",
+    "liveLabel": "Ver hedrocasa.com",
+    "facts": [
+      {
+        "value": "6",
+        "label": "páginas institucionais"
+      },
+      {
+        "value": "14",
+        "label": "artigos no blog"
+      },
+      {
+        "value": "30+",
+        "label": "anos de ofício contados no site"
+      },
+      {
+        "value": "1",
+        "label": "toque até ao WhatsApp, em qualquer página"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Um ofício tradicional que precisava de ser encontrado.",
+    "contextText1": "A Hedro Casa faz banho de prata, ouro, níquel e cobre e restaura peças em metais nobres no Pelourinho, em Salvador. É um trabalho artesanal, de confiança, em que o cliente quer ver resultados antes de entregar uma peça de família.",
+    "contextText2": "O projeto foi criar uma presença digital à altura desse ofício — e que aparecesse a quem procura estes serviços na Bahia.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Mostrar o cuidado do trabalho e chegar a quem pesquisa.",
+    "challengeText": "Quem procura restauro de pratas compara, tem dúvidas e decide pela confiança. O site tinha de explicar o processo, mostrar trabalhos reais, responder às perguntas frequentes e levar ao pedido de orçamento com o mínimo de atrito, sobretudo no telemóvel.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Um site editorial, rápido e preparado para a pesquisa local.",
+    "solutionText": "Desenvolvemos um site estático com identidade própria — Playfair Display, dourado e fotografia das peças —, vídeo no topo, páginas de serviços, processo passo a passo, galeria de antes e depois e um blog com calendário editorial. Por trás, um gerador próprio monta as páginas, o sitemap e os dados estruturados para o Google.",
+    "solutionItems": [
+      "Design e identidade visual",
+      "Gerador estático próprio",
+      "SEO local e dados estruturados",
+      "Blog com calendário editorial",
+      "Imagens WebP com fallback",
+      "WhatsApp e medição de conversões"
+    ],
+    "galleryLabel": "EXPERIÊNCIA DIGITAL",
+    "galleryTitle": "O website em contexto.",
+    "galleryImages": [
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-tradicao-desktop.jpg",
+        "alt": "Secção Tradição e confiança na página inicial da Hedro Casa"
+      },
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-processo-desktop.jpg",
+        "alt": "Página Como funciona com o processo de restauro passo a passo"
+      },
+      {
+        "src": "/projetos/hedro-casa/hedro-casa-blog-desktop.jpg",
+        "alt": "Blog da Hedro Casa com artigos sobre conservação de pratarias"
+      }
+    ],
+    "galleryMobileImage": {
+      "src": "/projetos/hedro-casa/hedro-casa-home-mobile.jpg",
+      "alt": "Versão mobile da página inicial da Hedro Casa"
+    },
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Website com Início, Sobre, Serviços, Como funciona, Galeria e Contactos",
+      "Blog com 14 artigos sobre restauro, banhos e conservação de peças",
+      "SEO local: dados estruturados de negócio e de artigos, sitemap automático e textos para Salvador",
+      "Botão flutuante de WhatsApp e pedidos de orçamento em todas as páginas",
+      "Imagens em WebP com fallback JPG e vídeo otimizado no topo",
+      "Medição de cliques e conversões"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "Uma montra digital à altura de 30 anos de ofício.",
+    "resultText": "A Hedro Casa ganhou um site que explica o trabalho, mostra resultados reais e leva ao contacto com um toque, com conteúdo novo a ser publicado todos os meses para continuar a crescer na pesquisa local.",
+    "ctaTitle": "O seu negócio merece ser encontrado?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoMyglowPage": {
+    "eyebrow": "PROJECT 04 / PRODUCT",
+    "title": "MYGLOW",
+    "category": "Produto Digital / App",
+    "sub": "Um diário mágico, um planner e um grimório astrológico numa só app — criado e desenvolvido de raiz pela Onda.",
+    "heroImage": "/projetos/myglow/myglow-landing-desktop.jpg",
+    "facts": [
+      {
+        "value": "3",
+        "label": "línguas nativas: pt-PT, pt-BR e inglês"
+      },
+      {
+        "value": "50+",
+        "label": "ecrãs entre app, guia e administração"
+      },
+      {
+        "value": "5",
+        "label": "etapas na jornada de cada pessoa"
+      },
+      {
+        "value": "100+",
+        "label": "ficheiros de testes automáticos"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Um produto próprio, do conceito ao lançamento.",
+    "contextText1": "O MYGLOW nasceu dentro da Onda para quem vive a astrologia, a Lua e os rituais no dia a dia e hoje divide isso por cadernos, apps de notas e calendários.",
+    "contextText2": "Fizemos tudo: conceito, identidade, experiência, conteúdo e engenharia. É o laboratório onde a Onda testa, com utilizadores reais em beta, as práticas que depois leva aos projetos dos clientes.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Juntar ritual, planeamento e aprendizagem sem perder a magia.",
+    "challengeText": "Era preciso uma app que se abrisse de manhã e à noite com gosto, calculasse o céu de cada dia com rigor, ensinasse ao ritmo de cada pessoa e respeitasse dados pessoais sensíveis — em três línguas e no telemóvel, como uma app nativa.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Uma app instalável, com identidade própria e IA onde faz sentido.",
+    "solutionText": "Construímos uma PWA com rotina de manhã e noite, planners de semana, mês e ano, Lua, signos e mapa natal calculados localmente, um grimório com cursos, revisão espaçada e quiz, e leituras pessoais geradas por IA. A identidade — creme, dourado e Cormorant Garamond — foi desenhada para a app, com modo claro e escuro.",
+    "solutionItems": [
+      "Next.js e React",
+      "PostgreSQL e Prisma",
+      "PWA com notificações push",
+      "IA com OpenAI (Structured Outputs)",
+      "Astronomia calculada localmente",
+      "pt-PT, pt-BR e inglês"
+    ],
+    "galleryLabel": "A APP",
+    "galleryTitle": "Um dia com o MYGLOW.",
+    "galleryImages": [
+      {
+        "src": "/projetos/myglow/myglow-hoje-desktop.jpg",
+        "alt": "Ecrã Hoje do MYGLOW com a Lua, o céu do dia e os rituais"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/myglow/myglow-hoje-mobile.jpg",
+        "alt": "Início do modo passo a passo da manhã no MYGLOW",
+        "caption": "Manhã, passo a passo"
+      },
+      {
+        "src": "/projetos/myglow/myglow-semana-mobile.jpg",
+        "alt": "Planner semanal do MYGLOW com a Lua da semana",
+        "caption": "Planner da semana"
+      },
+      {
+        "src": "/projetos/myglow/myglow-grimorio-mobile.jpg",
+        "alt": "Grimório do MYGLOW com o caminho das lições",
+        "caption": "Grimório e lições"
+      },
+      {
+        "src": "/projetos/myglow/myglow-jornada-mobile.jpg",
+        "alt": "Jornada em cinco etapas do MYGLOW",
+        "caption": "A jornada em 5 etapas"
+      },
+      {
+        "src": "/projetos/myglow/myglow-perfil-mobile.jpg",
+        "alt": "Perfil com nível Glow no MYGLOW",
+        "caption": "Níveis Glow"
+      }
+    ],
+    "galleryNote": "Capturas com uma conta de demonstração.",
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Conceito, identidade visual e sistema de design com modo claro e escuro",
+      "Rotina diária de manhã e noite, com modo passo a passo",
+      "Planners de semana, mês e ano com a Lua e os signos",
+      "Mapa natal e céu do dia calculados localmente, sem serviços externos",
+      "Grimório com cursos, lições, revisão espaçada e quiz",
+      "Leituras pessoais com IA, níveis Glow, sequências e retrospetivas",
+      "Amigos, notificações push, landing pública e painel de administração",
+      "Três línguas escritas de forma nativa, privacidade e consentimentos de raiz"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "Um produto real, em beta, que serve de laboratório à Onda.",
+    "resultText": "O MYGLOW está em beta com utilizadores reais. Além de produto, é onde a Onda põe à prova arquitetura, design, IA e testes antes de os levar aos projetos dos clientes.",
+    "ctaTitle": "Tem uma ideia de produto digital?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoFitnessclubPage": {
+    "eyebrow": "PROJECT 05 / PRODUCT",
+    "title": "FitnessClub",
+    "category": "Produto Digital / App",
+    "sub": "Uma app de treino de musculação com IA e comunidade: do primeiro aquecimento ao recorde.",
+    "heroImage": "/projetos/fitnessclub/fitnessclub-landing-desktop.jpg",
+    "facts": [
+      {
+        "value": "900+",
+        "label": "exercícios na biblioteca"
+      },
+      {
+        "value": "~80",
+        "label": "tipos de atividade para registar"
+      },
+      {
+        "value": "90+",
+        "label": "ecrãs entre app, coach e administração"
+      },
+      {
+        "value": "3",
+        "label": "línguas nativas"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Um produto que nasceu dentro de outro.",
+    "contextText1": "O FitnessClub começou como o “Foco no corpo” do MYGLOW e ganhou vida própria: uma app para quem treina no ginásio, do iniciante ao avançado, e para grupos de amigos que treinam juntos.",
+    "contextText2": "Como no MYGLOW, a Onda fez o produto de ponta a ponta — conceito, design, engenharia e operação do beta.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Tirar as folhas de cálculo do treino sem perder o rigor.",
+    "challengeText": "Quem treina a sério quer planos, séries, descansos e recordes ao segundo — e quer motivação. A app tinha de funcionar no ginásio, mesmo sem rede, ser justa para todos os corpos na gamificação e tratar peso e saúde com consentimento.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Treino, progressão, IA e comunidade numa só app.",
+    "solutionText": "Construímos uma PWA com estilo iOS e modo offline: programas e sessões com cronómetro de descanso, progressão dupla automática, programa gerado por IA, retrospetiva semanal, XP, emblemas e ligas semanais, feed com amigos e grupos, treinos marcados no mapa e um módulo para coaches acompanharem alunos.",
+    "solutionItems": [
+      "Next.js e React",
+      "PostgreSQL e Prisma",
+      "PWA com modo offline",
+      "IA com Google Gemini",
+      "Mapas com OpenStreetMap",
+      "pt-PT, pt-BR e inglês"
+    ],
+    "galleryLabel": "A APP",
+    "galleryTitle": "Do plano à partilha.",
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-landing-mobile.jpg",
+        "alt": "Página de entrada do FitnessClub",
+        "caption": "Entrada no beta"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-sessoes-mobile.jpg",
+        "alt": "Histórico de sessões de treino",
+        "caption": "Sessões"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-corpo-mobile.jpg",
+        "alt": "Perfil com média de peso e mapa muscular",
+        "caption": "Corpo e mapa muscular"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-conquistas-mobile.jpg",
+        "alt": "Conquistas com XP e emblemas",
+        "caption": "XP e emblemas"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-ranking-mobile.jpg",
+        "alt": "Ranking semanal por ligas",
+        "caption": "Ligas semanais"
+      },
+      {
+        "src": "/projetos/fitnessclub/fitnessclub-peso-mobile.jpg",
+        "alt": "Registo de peso com média de 7 dias",
+        "caption": "Peso com média de 7 dias"
+      }
+    ],
+    "galleryNote": "Capturas com uma conta de demonstração e treinos fictícios.",
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Programas, treinos e biblioteca com mais de 900 exercícios",
+      "Sessões com cronómetro, descanso, notificações e modo offline",
+      "Progressão dupla automática e deteção de recordes",
+      "Programa de treino e retrospetiva semanal gerados por IA",
+      "XP, emblemas, medalhas de força e ranking semanal por ligas",
+      "Feed com fotos, amigos, grupos e treinos marcados no mapa",
+      "Peso com média de 7 dias e mapa muscular, só com consentimento",
+      "Módulo Coach com alunos, anamnese, formulários e chat, e painel de administração"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "Um segundo produto da Onda, em beta fechado.",
+    "resultText": "O FitnessClub está em beta fechado e gratuito. Mostra como a Onda transforma uma funcionalidade num produto autónomo — reaproveitando a base técnica e de design do MYGLOW e indo muito mais longe no seu próprio território.",
+    "ctaTitle": "Quer transformar uma ideia numa app?",
+    "ctaButton": "Falar com a Onda",
+    "backToProjects": "Ver todos os projetos"
+  },
+  "projetoOndaOsPage": {
+    "eyebrow": "PROJECT 06 / INTERNAL SOFTWARE",
+    "title": "Onda OS",
+    "category": "Software de Gestão / Produto Interno",
+    "sub": "O sistema operacional da própria Onda: do primeiro contacto no site ao relatório do cliente, tudo passa por aqui.",
+    "heroImage": "/projetos/onda-os/onda-os-home-desktop.jpg",
+    "facts": [
+      {
+        "value": "3",
+        "label": "áreas: comercial, operações e gestão"
+      },
+      {
+        "value": "30+",
+        "label": "ecrãs, de leads a relatórios"
+      },
+      {
+        "value": "6",
+        "label": "vistas do calendário editorial"
+      },
+      {
+        "value": "3",
+        "label": "relatórios automáticos com IA: diário, semanal e mensal"
+      }
+    ],
+    "contextLabel": "CONTEXTO",
+    "contextTitle": "Aplicar a nós próprios o que fazemos para os clientes.",
+    "contextText1": "Uma agência vive de muitos fios ao mesmo tempo: leads a chegar, auditorias, propostas, projetos mensais de cada cliente, calendários de conteúdo e faturação.",
+    "contextText2": "Em vez de juntar várias ferramentas avulsas, construímos o nosso próprio sistema — e usamo-lo todos os dias para gerir a Onda.",
+    "challengeLabel": "O DESAFIO",
+    "challengeTitle": "Um só sítio para vender, entregar e medir.",
+    "challengeText": "O funil comercial, a produção para cada cliente e os números da agência tinham de falar uns com os outros: um lead que fecha passa a cliente, o cliente gera projetos e tarefas todos os meses e tudo isso alimenta o financeiro e os relatórios.",
+    "solutionLabel": "A SOLUÇÃO",
+    "solutionTitle": "Um sistema à medida da forma como a Onda trabalha.",
+    "solutionText": "Desenvolvemos uma aplicação web instalável com funil de leads, auditorias, reuniões, propostas e contratos; clientes com projetos mensais gerados a partir do plano contratado; tarefas por semana, calendário, estado e categoria; um calendário editorial com seis vistas; financeiro, KPIs e relatórios escritos por IA. O formulário do site cria leads diretamente no sistema e os dados de contacto e as animações do site também são geridos a partir daqui.",
+    "solutionItems": [
+      "Next.js e React",
+      "Firebase (Firestore e Auth)",
+      "PWA com notificações push",
+      "Relatórios com IA (Gemini)",
+      "Integração com o site da Onda",
+      "Exportação para PDF e CSV"
+    ],
+    "galleryLabel": "O SISTEMA",
+    "galleryTitle": "A agência inteira num só ecrã.",
+    "galleryImages": [
+      {
+        "src": "/projetos/onda-os/onda-os-leads-desktop.jpg",
+        "alt": "Funil de leads por fase no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-projetos-desktop.jpg",
+        "alt": "Projetos dos clientes por estado no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-conteudo-desktop.jpg",
+        "alt": "Calendário editorial do mês no Onda OS"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-financeiro-desktop.jpg",
+        "alt": "Dashboard financeiro com receitas, despesas e metas no Onda OS"
+      }
+    ],
+    "galleryMobileImages": [
+      {
+        "src": "/projetos/onda-os/onda-os-home-mobile.jpg",
+        "alt": "Página inicial do Onda OS no telemóvel",
+        "caption": "O dia da equipa"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-tarefas-mobile.jpg",
+        "alt": "Tarefas da semana no telemóvel",
+        "caption": "Tarefas da semana"
+      },
+      {
+        "src": "/projetos/onda-os/onda-os-conteudo-mobile.jpg",
+        "alt": "Calendário de conteúdo no telemóvel",
+        "caption": "Conteúdo dos clientes"
+      }
+    ],
+    "galleryNote": "Capturas com clientes e dados fictícios.",
+    "deliverablesLabel": "TRABALHO REALIZADO",
+    "deliverablesTitle": "O que foi desenvolvido.",
+    "deliverables": [
+      "Funil comercial: leads com histórico, auditorias, reuniões, propostas e contratos",
+      "Clientes com plano, avença mensal, serviços e atalhos para Drive, Canva e site",
+      "Projetos mensais gerados a partir do plano de cada cliente, e projetos personalizados com timeline",
+      "Tarefas com vistas por semana, calendário, estado e categoria, com subtarefas e anexos",
+      "Calendário editorial com vistas de mês, semana, lista, canal, estado e feed, importação e exportação CSV",
+      "Financeiro com receitas, despesas, metas e alertas, e dashboard de KPIs por cliente",
+      "Relatórios diários, semanais e mensais gerados por IA, briefings por link e base de conhecimento",
+      "Ligação ao site da Onda: o formulário cria leads e os dados de contacto e as animações vêm do sistema"
+    ],
+    "resultLabel": "RESULTADO",
+    "resultTitle": "A Onda gere-se com o próprio produto.",
+    "resultText": "Do pedido de contacto no site até ao relatório mensal do cliente, o trabalho da Onda passa pelo Onda OS. É também a base de conhecimento que aplicamos nos sistemas que desenvolvemos para clientes, como o Hedro Casa OS.",
+    "ctaTitle": "Quer um sistema assim para o seu negócio?",
     "ctaButton": "Falar com a Onda",
     "backToProjects": "Ver todos os projetos"
   },
