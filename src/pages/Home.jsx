@@ -144,6 +144,14 @@ const css = `
     0%,100% { opacity: 0.4; width: 40px; }
     50% { opacity: 1; width: 60px; }
   }
+  @media (max-width: 900px) {
+    /* Em mobile, align-items:center deixava o conteúdo a meio de um
+       ecrã cheio (100vh), com um vazio grande por baixo da nav antes
+       do olho-mágico e outro vazio por baixo dos botões — sensação de
+       "espaçado demais" logo ao abrir. Em vez de centrar, começa mais
+       perto do topo, só com a folga da nav fixa. */
+    #hero { align-items: flex-start; padding-top: 6.5rem; }
+  }
 
   /* ── PROBLEM ── */
 /* ── PROBLEM ── */
@@ -712,6 +720,17 @@ function HeroCanvas() {
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
     camera.position.z = 6;
 
+    /* Em ecrãs estreitos (retrato), aspect=w/h é bem menor do que no
+       desktop — o FOV horizontal efetivo fica mais fechado, por isso os
+       objetos (posicionados em baseX pensados para desktop) projetavam
+       fora do NDC visível e desapareciam quase por completo (fade por
+       estarem "out" do ecrã). Em mobile aproximamo-los do centro
+       (xScale) e reforçamos a opacidade (opBoost) para ficarem
+       claramente visíveis sem precisar de reposicionar tudo à mão. */
+    const isMobile = window.matchMedia('(max-width: 900px)').matches;
+    const xScale = isMobile ? 0.5 : 1;
+    const opBoost = isMobile ? 1.8 : 1;
+
     const wMat = () => new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, opacity: 0.32, transparent: true });
     const aMat = () => new THREE.MeshBasicMaterial({ color: 0xadd4ff, wireframe: true, opacity: 0.26, transparent: true });
     const gMat = () => new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, opacity: 0.20, transparent: true });
@@ -766,6 +785,7 @@ function HeroCanvas() {
     ];
 
     objects.forEach(o => {
+      o.baseX *= xScale;
       o.mesh.position.set(o.baseX, o.baseY, 0);
       o.mesh.scale.setScalar(o.baseScale);
       scene.add(o.mesh);
@@ -802,10 +822,10 @@ function HeroCanvas() {
       objects.forEach((o) => {
         /* Flutuação orgânica */
         const floatY = Math.sin(t * o.speed + o.phase) * 0.5;
-        const floatX = Math.cos(t * o.speed * 0.7 + o.phase) * 0.15;
+        const floatX = Math.cos(t * o.speed * 0.7 + o.phase) * 0.15 * xScale;
 
         /* Movimento de scroll */
-        const moveX = o.dirX * scrollNorm * 4.5;   /* cruza a tela horizontalmente */
+        const moveX = o.dirX * scrollNorm * 4.5 * xScale;   /* cruza a tela horizontalmente */
         const moveY = o.dirY * scrollNorm * 3.5;   /* sobe ou desce */
 
         /* Zona de exclusão de texto: objetos que varrem para a esquerda
@@ -814,7 +834,7 @@ function HeroCanvas() {
            por cima do texto. Flutuação e rotação continuam a animar
            normalmente, por isso não há um "congelar" abrupto. */
         let targetX = o.baseX + floatX + moveX;
-        if (o.dirX < 0) targetX = Math.max(HERO_TEXT_SAFE_X, targetX);
+        if (o.dirX < 0) targetX = Math.max(HERO_TEXT_SAFE_X * xScale, targetX);
 
         o.mesh.position.x = targetX;
         o.mesh.position.y = o.baseY + floatY + moveY;
@@ -835,14 +855,14 @@ function HeroCanvas() {
         const proj = worldPos.clone().project(camera);
 
         /* proj.x e proj.y em NDC: -1 a 1 = dentro do ecrã */
-        const marginX = 0.15;
-        const marginY = 0.15;
+        const marginX = isMobile ? 0.3 : 0.15;
+        const marginY = isMobile ? 0.3 : 0.15;
         const outX = Math.max(0, Math.abs(proj.x) - (1 + marginX));
         const outY = Math.max(0, Math.abs(proj.y) - (1 + marginY));
         const out  = Math.max(outX, outY);
         const fade = Math.max(0, 1 - out * 4);
 
-        o.mesh.material.opacity = o.maxOp * fade;
+        o.mesh.material.opacity = Math.min(1, o.maxOp * fade * opBoost);
       });
 
       renderer.render(scene, camera);
