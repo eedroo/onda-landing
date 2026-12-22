@@ -8,13 +8,13 @@ import Button from '../ui/Button.jsx'
 // gradiente com grão) — usado no CTA final das páginas interiores. A Home
 // não o usa: o seu #cta-final tem fundo próprio (ver Home.jsx). Regra do
 // DS: uma Luz por peça, por isso só numa instância por página.
-export default function CTASection({ id, wave, label, title, titleStyle, sub, subStyle, buttonLabel, buttonHref, buttonStyle, buttonOnClick, note, luz = false }) {
+export default function CTASection({ id, wave, label, title, titleStyle, titleClassName, sub, subStyle, buttonLabel, buttonHref, buttonStyle, buttonOnClick, note, luz = false, className }) {
   return (
     <section id={id}>
-      <div className={luz ? 'cta-inner cta-luz o-luz o-luz--mare fade-in' : 'cta-inner fade-in'}>
+      <div className={[luz ? 'cta-inner cta-luz o-luz o-luz--mare fade-in' : 'cta-inner fade-in', className].filter(Boolean).join(' ')}>
         {wave && <div className="cta-wave-big">{wave}</div>}
         {label && <p className="section-label">{label}</p>}
-        <h2 className="section-title" style={titleStyle}>{title}</h2>
+        <h2 className={['section-title', titleClassName].filter(Boolean).join(' ')} style={titleStyle}>{title}</h2>
         {sub && <p className="section-sub cta-sub" style={subStyle}>{sub}</p>}
         <Button variant="primary" href={buttonHref} style={buttonStyle} onClick={buttonOnClick}>{buttonLabel}</Button>
         {note && <p className="cta-note">{note}</p>}

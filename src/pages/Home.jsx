@@ -100,19 +100,32 @@ const css = `
   }
   .hero-h1 {
     font-size: var(--text-display);
-    font-weight: 700;
+    font-weight: 300;
     color: var(--offwhite);
     margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
   }
   .hero-h1 em {
     font-style: normal;
     color: var(--offwhite);
-    opacity: 0.75;
+    font-weight: 600;
   }
-  .hero-sub {
-    font-size: 1.1rem; color: var(--muted);
-    max-width: 520px; margin-bottom: 2.5rem;
-    line-height: 1.7;
+  /* .hero-sub passa a existir só para SEO/leitores de ecrã — ver
+     feedback do utilizador no protótipo de redesign do hero: o ecrã
+     fica só com o título, sem o parágrafo de apoio por baixo. */
+
+  /* ── GLOW do hero: esferas em gradiente, grandes o suficiente para se
+     fundirem numa única mancha de luz viva, que se afastam devagar do
+     rato/dedo do utilizador — aprovado no protótipo de redesign do
+     hero. Paleta da Onda (azul, violeta, ciano, accent-text). Grão por
+     cima para dar textura. Ambos desvanecem ao sair do hero por scroll
+     (ver useEffect em HeroGlow) — nunca ficam visíveis atrás do resto
+     da página. */
+  #glow-wrap { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .glow-orb { position: absolute; border-radius: 50%; filter: blur(130px); will-change: transform; }
+  #hero-grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .hero-actions {
     display: flex; gap: 1rem; flex-wrap: wrap;
@@ -451,6 +464,14 @@ const css = `
   #cta-final.glow-on::before { opacity: 1; }
   #cta-final.glow-on::after { opacity: 1; }
   #cta-final .cta-inner { position: relative; z-index: 1; }
+  /* Título em Anton (var(--font-impact), já carregada globalmente —
+     ver Sprint 9) em vez do peso do corpo de texto: tratamento aprovado
+     pelo utilizador no protótipo de redesign do CTA final. */
+  .cta-title-impact {
+    font-family: var(--font-impact); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.4rem, 7.5vw, 5.2rem); line-height: 0.88; letter-spacing: 0;
+    margin: 0 auto 1.5rem;
+  }
   @media (prefers-reduced-motion: reduce) {
     #cta-final::before { opacity: 1 !important; animation: none !important; }
     #cta-final::after { display: none; }
@@ -542,6 +563,122 @@ const css = `
 // de mundo abaixo disto — é onde começa a zona de texto do Hero. Ver nota
 // completa junto ao array `objects`.
 const HERO_TEXT_SAFE_X = 1.3;
+
+/* ─────────────────────────────────────────────
+   HERO GLOW — esferas em gradiente grandes o suficiente para se
+   fundirem numa única mancha de luz viva atrás do hero, que reagem ao
+   rato/dedo do utilizador afastando-se dele (nunca o perseguem) e
+   regressam devagar à posição de origem. Aprovado via protótipo.
+───────────────────────────────────────────── */
+const GLOW_ORB_SPECS = [
+  { x: 0.14, y: 0.26, size: 1100, color: 'rgba(35,64,255,0.42)' },   // azul
+  { x: 0.46, y: 0.02, size: 820, color: 'rgba(62,230,212,0.24)' },   // ciano
+  { x: 0.74, y: 0.34, size: 1200, color: 'rgba(122,43,255,0.34)' },  // violeta
+  { x: 0.92, y: 0.70, size: 950, color: 'rgba(143,160,255,0.26)' },  // accent-text
+  { x: 0.50, y: 0.82, size: 760, color: 'rgba(224,60,255,0.14)' },   // magenta, discreto
+  { x: 0.04, y: 0.74, size: 700, color: 'rgba(35,64,255,0.20)' },    // azul, mais fraco
+];
+
+function HeroGlow() {
+  const wrapRef = useRef(null);
+  const grainRef = useRef(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const heroEl = wrap?.closest('#hero');
+    if (!wrap || !heroEl) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const orbs = GLOW_ORB_SPECS.map((s) => {
+      const el = document.createElement('div');
+      el.className = 'glow-orb';
+      el.style.width = `${s.size}px`;
+      el.style.height = `${s.size}px`;
+      el.style.background = `radial-gradient(circle, ${s.color} 0%, transparent 70%)`;
+      wrap.appendChild(el);
+      return { el, home: { x: s.x, y: s.y }, pos: { x: s.x, y: s.y }, vel: { x: 0, y: 0 } };
+    });
+
+    function place(o) {
+      o.el.style.left = `${o.pos.x * 100}%`;
+      o.el.style.top = `${o.pos.y * 100}%`;
+      o.el.style.transform = 'translate(-50%,-50%)';
+    }
+
+    if (reduced) {
+      orbs.forEach(place);
+      return () => orbs.forEach((o) => o.el.remove());
+    }
+
+    const mouse = { x: -1, y: -1, active: false };
+    const setMouse = (clientX, clientY) => {
+      const r = heroEl.getBoundingClientRect();
+      mouse.x = (clientX - r.left) / r.width;
+      mouse.y = (clientY - r.top) / r.height;
+      mouse.active = true;
+    };
+    const onMouseMove = (e) => setMouse(e.clientX, e.clientY);
+    const onMouseLeave = () => { mouse.active = false; };
+    const onTouchMove = (e) => { if (e.touches[0]) setMouse(e.touches[0].clientX, e.touches[0].clientY); };
+    const onTouchEnd = () => { mouse.active = false; };
+    heroEl.addEventListener('mousemove', onMouseMove);
+    heroEl.addEventListener('mouseleave', onMouseLeave);
+    heroEl.addEventListener('touchmove', onTouchMove, { passive: true });
+    heroEl.addEventListener('touchend', onTouchEnd);
+
+    const REPEL_RADIUS = 0.42, REPEL_STRENGTH = 0.022, SPRING = 0.018, DAMP = 0.94;
+    let frame;
+    const tick = () => {
+      orbs.forEach((o) => {
+        o.vel.x += (o.home.x - o.pos.x) * SPRING;
+        o.vel.y += (o.home.y - o.pos.y) * SPRING;
+        if (mouse.active) {
+          const dx = o.pos.x - mouse.x;
+          const dy = (o.pos.y - mouse.y) * 0.6;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < REPEL_RADIUS && dist > 0.0001) {
+            const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH;
+            o.vel.x += (dx / dist) * force;
+            o.vel.y += (dy / dist) * force;
+          }
+        }
+        o.vel.x *= DAMP; o.vel.y *= DAMP;
+        o.pos.x += o.vel.x; o.pos.y += o.vel.y;
+        place(o);
+      });
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+
+    // O glow e o grão são só do hero — desvanecem ao sair dele por
+    // scroll, em vez de ficarem visíveis atrás do resto da página.
+    const onScroll = () => {
+      const h = heroEl.offsetHeight || window.innerHeight;
+      const opacity = Math.max(0, 1 - window.scrollY / (h * 0.9));
+      wrap.style.opacity = opacity;
+      if (grainRef.current) grainRef.current.style.opacity = 0.12 * opacity;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      heroEl.removeEventListener('mousemove', onMouseMove);
+      heroEl.removeEventListener('mouseleave', onMouseLeave);
+      heroEl.removeEventListener('touchmove', onTouchMove);
+      heroEl.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('scroll', onScroll);
+      orbs.forEach((o) => o.el.remove());
+    };
+  }, []);
+
+  return (
+    <>
+      <div ref={wrapRef} id="glow-wrap" />
+      <div ref={grainRef} id="hero-grain" />
+    </>
+  );
+}
 
 function HeroCanvas() {
   const canvasRef = useRef(null);
@@ -1218,6 +1355,7 @@ export default function Home() {
       <Header scrolled={navScrolled} navItems={navItems} ctaHref="#contacto" ctaLabel={t('nav.ctaContacto')} />
 
       <section id="hero">
+        <HeroGlow />
         <HeroCanvas />
         <div className="hero-content">
           <p className="hero-eyebrow">{t('hero.eyebrow')}</p>
@@ -1226,7 +1364,7 @@ export default function Home() {
             {t('hero.h1Line2')}<LineBreak />
             <em>{t('hero.h1Em')}</em>
           </h1>
-          <p className="hero-sub">
+          <p className="hero-sub sr-only">
             {t('hero.sub')}
           </p>
           <div className="hero-actions">
@@ -1378,7 +1516,7 @@ export default function Home() {
         wave="🌊"
         label="Pronto para surfar?"
         title={<>O seu próximo movimento<LineBreak />começa aqui.</>}
-        titleStyle={{ fontSize: 'clamp(2rem,5vw,4rem)' }}
+        titleClassName="cta-title-impact"
         sub="Conte-nos como a sua empresa funciona hoje. Vamos identificar onde a tecnologia pode organizar, simplificar e acelerar o seu negócio."
         subStyle={{ margin: '1.5rem auto 2.5rem' }}
         buttonLabel="Falar com a Onda"
