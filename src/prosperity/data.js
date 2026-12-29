@@ -47,14 +47,20 @@ export const MATERIAL = {
   items: ['Clientes', 'Vendas', 'Contratos', 'Pagamentos', 'Poupança', 'Património', 'Liberdade financeira'],
 }
 
-export const LOOP = ['OPPORTUNITY', 'ATTRACTION', 'CREATION', 'CONVERSION', 'RECEIVING', 'RETENTION', 'EXPANSION', 'NEW SOURCE', 'SOURCE']
+// HYPERSIGIL GEOMETRY V1.1 — os oito medalhões exteriores são as oito etapas
+// da ETERNAL CURRENT, no sentido dos ponteiros a partir do topo. Não são
+// forças planetárias. O oitavo, NEW SOURCE, devolve o ciclo a THE SOURCE (Sol).
+// As etapas 2 a 7 coincidem com os seis domínios.
+export const STAGES = ['OPPORTUNITY', 'ATTRACTION', 'CREATION', 'CONVERSION', 'RECEIVING', 'RETENTION', 'EXPANSION', 'NEW SOURCE']
+export const LOOP = [...STAGES, 'SOURCE']
 
 export const LAYERS = [
-  { n: 1, name: 'Eternal Boundary', desc: 'O círculo que contém e protege o sistema.' },
-  { n: 2, name: 'Seven Force Nodes', desc: 'As forças que alimentam o movimento.' },
-  { n: 3, name: 'Six Domains', desc: 'Os gestos pelos quais a intenção se torna obra.' },
-  { n: 4, name: 'Revenue Orbit', desc: 'A órbita das fontes: estabelecidas, em aproximação e desconhecidas.' },
-  { n: 5, name: 'Infinite Current', desc: 'FLOW e WEALTH numa única corrente contínua.' },
-  { n: 6, name: 'Alchemical Heart', desc: 'O lugar onde o que está parado se transforma.' },
-  { n: 7, name: 'Source', desc: 'O Sol central, origem de tudo o que circula.' },
+  { id: 'boundary', name: 'Eternal Boundary', desc: 'O círculo que contém e protege o sistema.' },
+  { id: 'eternal', name: 'Eight Eternal Current Nodes', desc: 'As oito etapas do circuito. A última abre novas fontes e regressa à origem.' },
+  { id: 'forces', name: 'Seven Force Nodes', desc: 'Os motores arquetípicos que alimentam o movimento.' },
+  { id: 'domains', name: 'Six Domains', desc: 'Os campos operacionais onde a intenção se torna obra.' },
+  { id: 'revenue', name: 'Revenue Orbit', desc: 'A órbita das fontes: estabelecidas, em aproximação e desconhecidas.' },
+  { id: 'infinite', name: 'Infinite Current', desc: 'FLOW e WEALTH numa única corrente contínua.' },
+  { id: 'heart', name: 'Alchemical Heart', desc: 'O lugar onde o que está parado se transforma.' },
+  { id: 'source', name: 'The Source', desc: 'O Sol central, origem e destino de tudo o que circula.' },
 ]

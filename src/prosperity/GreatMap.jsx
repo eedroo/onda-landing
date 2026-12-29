@@ -66,7 +66,7 @@ export default function GreatMap({ renderReal }) {
       </aside>
 
       <div className="px-loop">
-        <p className="rx-kicker">INFINITE LOOP</p>
+        <p className="rx-kicker">THE ETERNAL CURRENT</p>
         <ol>{LOOP.map((l, i) => <li key={l} style={{ '--i': i }}>{l}</li>)}</ol>
       </div>
     </div>

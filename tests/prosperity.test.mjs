@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import * as S from '../src/prosperity/store.js'
 import { buildRite } from '../src/prosperity/rites.js'
+import { STAGES, DOMAINS, FORCES, LAYERS } from '../src/prosperity/data.js'
 import { privateContent } from '../lib/prosperityContent.js'
 
 process.env.SESSION_SECRET = 'segredo-de-teste'
@@ -103,6 +104,15 @@ test('fontes: hierarquia, grupo herdado e proteção ao apagar', () => {
   assert.equal(S.canDelete(state, 'onda'), false)
   assert.equal(S.canDelete(state, 'web'), false)
   assert.equal(S.canDelete(state, 'sayo'), true)
+})
+
+test('geometria V1.1: 8 etapas, 7 forças, 6 domínios; rituais só citam camadas reais', () => {
+  assert.deepEqual([STAGES.length, FORCES.length, DOMAINS.length], [8, 7, 6])
+  assert.deepEqual(STAGES.slice(1, 7), DOMAINS.map((d) => d.name))
+  for (const r of Object.values(privateContent.rites)) {
+    for (const s of r.steps || []) if (s.layer) assert.ok(LAYERS.some((l) => l.id === s.layer), s.layer)
+  }
+  assert.deepEqual(privateContent.rites.consecration.steps.map((s) => s.layer).filter(Boolean), LAYERS.map((l) => l.id))
 })
 
 test('todos os rituais se constroem sem variáveis por preencher', () => {

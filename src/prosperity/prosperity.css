@@ -45,8 +45,11 @@
 .px-orbit .px-orbiter.is-green { fill: #b6ffd6; stroke: rgba(127, 240, 178, .3); }
 .px-current { fill: none; stroke: #ffe3a0; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 70 930; opacity: .75; animation: px-current 14s linear infinite; }
 .px-current.is-green { stroke: var(--px-green-hi); animation-delay: -7s; }
-.px-layer { fill: none; stroke: #d8ffe8; animation: px-layer 4.5s ease-in-out infinite; filter: drop-shadow(0 0 14px var(--px-green)); }
+.px-sigil .px-layer { mix-blend-mode: normal; fill: none; stroke: #d8ffe8; animation: px-layer 4.5s ease-in-out infinite; filter: drop-shadow(0 0 14px var(--px-green)); }
 .px-layer .is-filled { fill: rgba(127, 240, 178, .16); }
+.px-layer .is-disc { fill: #06140c; }
+.px-layer text { text-anchor: middle; font: 400 31px var(--rx-mono); fill: #f4fff8; stroke: #040705; stroke-width: 9; paint-order: stroke; stroke-linejoin: round; }
+.px-layer .is-glyph { font: 46px 'Segoe UI Symbol', 'Noto Sans Symbols', serif; fill: var(--rx-gold-hi); stroke: none; }
 .px-layer .is-soft { stroke: rgba(127, 240, 178, .3); }
 
 /* antes da consagração o sigilo dorme: visível, mas contido */
@@ -60,7 +63,7 @@
 @keyframes px-sun { 0%, 100% { opacity: .35; transform: scale(.92); } 50% { opacity: .95; transform: scale(1.08); } }
 @keyframes px-pulse { 0%, 45%, 100% { opacity: .12; } 20% { opacity: .85; } }
 @keyframes px-current { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
-@keyframes px-layer { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes px-layer { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
 
 /* na coluna do painel o sigilo nunca passa a largura disponível */
 .px-sigil-panel .px-sigil { width: min(var(--size), 100%); }

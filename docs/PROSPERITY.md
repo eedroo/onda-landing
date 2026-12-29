@@ -26,9 +26,23 @@ A imagem é a matriz original, só convertida para WebP à mesma resolução
 (1254 × 1254). Nunca é rodada nem deformada: Sol, órbitas, nós e corrente são
 um SVG transparente por cima (`Sigil.jsx`).
 
-Nota: a especificação fala em sete Force Nodes e seis domínios; a imagem tem
-oito círculos periféricos e oito pétalas. Por isso os nós pulsam sem nome, e
-não se atribui um planeta a cada um.
+### Geometria V1.1 (oficial)
+Substitui a lista de camadas da V1.0. Três estruturas independentes, à volta
+do Sol central (THE SOURCE):
+
+- **8 Eternal Current Nodes** — os oito medalhões exteriores, a partir do topo
+  e no sentido dos ponteiros: OPPORTUNITY, ATTRACTION, CREATION, CONVERSION,
+  RECEIVING, RETENTION, EXPANSION, NEW SOURCE. Não são forças planetárias.
+- **7 Force Nodes** — forças arquetípicas.
+- **6 Domains** — domínios operacionais; coincidem com as etapas 2 a 7.
+
+NEW SOURCE é a abertura de novas fontes e o regresso do ciclo a THE SOURCE.
+Eternal Current (circuito exterior) não é o mesmo que Infinite Current (o
+infinito central, FLOW/WEALTH).
+
+A obra original não tem divisões de sete nem de seis: essas duas camadas são
+desenhadas por cima, só quando abertas. Os glifos dos medalhões são
+decorativos e não têm significado atribuído.
 
 ## Ativação e permanência
 A consagração faz-se uma vez (`activatedAt`) e o estado passa a HYPERSIGIL

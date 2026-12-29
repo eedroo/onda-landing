@@ -147,10 +147,10 @@ function SigilPanel({ state }) {
         <p className="rx-fine">{state.activatedAt ? `Ativo desde ${S.formatDay(state.activatedAt)}` : 'À espera do ato de consagração'}</p>
       </div>
       <ol className="px-layers">
-        {LAYERS.map((l) => (
-          <li key={l.n}>
-            <button className={layer === l.n ? 'is-on' : ''} aria-pressed={layer === l.n} onClick={() => setLayer(layer === l.n ? null : l.n)}>
-              <span>{l.n}</span><b>{l.name}</b><small>{l.desc}</small>
+        {LAYERS.map((l, i) => (
+          <li key={l.id}>
+            <button className={layer === l.id ? 'is-on' : ''} aria-pressed={layer === l.id} onClick={() => setLayer(layer === l.id ? null : l.id)}>
+              <span>{i + 1}</span><b>{l.name}</b><small>{l.desc}</small>
             </button>
           </li>
         ))}
