@@ -28,6 +28,8 @@ export default defineConfig({
         // RESIDENCY.exe — aplicação independente em /residency (identidade
         // própria, sem o design system da Onda). Servida por cleanUrls.
         residency: resolve(__dirname, 'residency.html'),
+        // PROSPERITY.exe — segundo terminal ritual, em /prosperity.
+        prosperity: resolve(__dirname, 'prosperity.html'),
       },
     },
   },

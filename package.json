@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/generate-seo-files.mjs && node scripts/prerender.mjs",
     "build:vite-only": "vite build",
     "preview": "vite preview",
+    "test:prosperity": "node --test tests/prosperity.test.mjs",
     "get-refresh-token": "node scripts/get-refresh-token.mjs"
   },
   "dependencies": {

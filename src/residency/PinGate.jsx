@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clr', '0', 'ok']
 
-export default function PinGate({ onSuccess, onClose }) {
+export default function PinGate({ onSuccess, onClose, endpoint = '/api/residency/auth' }) {
   const [pin, setPin] = useState('')
   const [state, setState] = useState('idle') // idle | checking | denied | error
   const inputRef = useRef(null)
@@ -26,7 +26,7 @@ export default function PinGate({ onSuccess, onClose }) {
     if (pin.length < 4 || state === 'checking') return
     setState('checking')
     try {
-      const r = await fetch('/api/residency/auth', {
+      const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
