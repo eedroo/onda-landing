@@ -148,7 +148,7 @@
   "privacidadePage": {
     "eyebrow": "Legal",
     "h1": "Política de Privacidade",
-    "updated": "Última atualização: 21 de dezembro de 2026",
+    "updated": "Última atualização: 30 de dezembro de 2026",
     "intro": "Esta política explica que dados pessoais a Onda recolhe através do site onda.work, para que os usa e que direitos tem sobre eles. Tratamos apenas os dados necessários para responder a pedidos e marcar reuniões.",
     "sections": [
       {
@@ -162,6 +162,7 @@
         "p": [
           "Agendamento de reuniões (/agendar): nome, email e as notas que decidir escrever, bem como o horário escolhido.",
           "Formulário de contacto: os dados que preencher (nome, email, telefone, empresa, website, setor, objetivo e mensagem).",
+          "Usamos o Vercel Web Analytics para medir visitas de forma agregada e sem cookies (páginas visitadas, origem da visita, tipo de dispositivo, país).",
           "Dados de navegação: se a medição de audiência estiver ativa, o Google Analytics recolhe dados técnicos e de utilização (páginas visitadas, tipo de dispositivo, localização aproximada). O alojamento (Vercel) regista dados técnicos como o endereço IP para garantir a segurança e o funcionamento do site."
         ]
       },
@@ -189,7 +190,7 @@
       {
         "h": "6. Com quem partilhamos",
         "p": [
-          "Usamos fornecedores que tratam dados em nosso nome: Google (Calendar, Meet e Analytics) e Vercel (alojamento). Alguns destes serviços podem tratar dados fora da União Europeia, ao abrigo das garantias previstas no RGPD."
+          "Usamos fornecedores que tratam dados em nosso nome: Google (Calendar, Meet e Analytics) e Vercel (alojamento e medição de audiência). Alguns destes serviços podem tratar dados fora da União Europeia, ao abrigo das garantias previstas no RGPD."
         ]
       },
       {

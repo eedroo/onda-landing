@@ -2,5 +2,15 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/en/contacto", "destination": "/en/contact", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/:app(residency|prosperity)/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/api/:app(residency|prosperity)/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
   ]
 }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { LanguageProvider } from './i18n/LanguageProvider.jsx'
 import { initAnalytics, trackPageview } from './analytics.js'
 import { detectLangFromPath } from './i18n/LanguageProvider.jsx'
@@ -77,6 +78,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </LanguageProvider>
+      <Analytics />
     </BrowserRouter>
   )
 }
