@@ -148,7 +148,7 @@
   "privacidadePage": {
     "eyebrow": "Legal",
     "h1": "Privacy Policy",
-    "updated": "Last updated: 21 December 2026",
+    "updated": "Last updated: 30 December 2026",
     "intro": "This policy explains what personal data Onda collects through onda.work, what we use it for and what rights you have over it. We only process the data needed to answer requests and schedule meetings.",
     "sections": [
       {
@@ -162,6 +162,7 @@
         "p": [
           "Meeting scheduling (/agendar): your name, email, any notes you choose to write, and the time slot you pick.",
           "Contact form: the details you fill in (name, email, phone, company, website, sector, goal and message).",
+          "We use Vercel Web Analytics to measure visits in aggregate and without cookies (pages visited, visit source, device type, country).",
           "Browsing data: if audience measurement is enabled, Google Analytics collects technical and usage data (pages visited, device type, approximate location). Our host (Vercel) logs technical data such as IP addresses to keep the site secure and running."
         ]
       },
@@ -189,7 +190,7 @@
       {
         "h": "6. Who we share it with",
         "p": [
-          "We use providers that process data on our behalf: Google (Calendar, Meet and Analytics) and Vercel (hosting). Some of these services may process data outside the European Union, under the safeguards provided for in the GDPR."
+          "We use providers that process data on our behalf: Google (Calendar, Meet and Analytics) and Vercel (hosting and audience measurement). Some of these services may process data outside the European Union, under the safeguards provided for in the GDPR."
         ]
       },
       {
